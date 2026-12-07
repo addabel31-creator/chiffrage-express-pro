@@ -108,4 +108,4 @@ Signatures
 - Le client à distance : il ouvre le devis reçu, touche « ✍️ Signer ce
   devis », signe, puis l'enregistre en PDF et vous le renvoie.
 
-Le mode d'emploi complet est dans l'application : « ❓ Mode d'emploi ».
+Le mode d'emploi complet est dans l'application : « ⚙️ Mon entreprise », tout en bas, « ❓ Ouvrir le mode d'emploi ».

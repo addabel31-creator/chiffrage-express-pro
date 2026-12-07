@@ -304,7 +304,6 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
       <button data-go="p-clients">👥 Mes clients</button>
       <button data-go="p-liste">📋 Liste des travaux</button>
       <button data-go="p-entreprise">⚙️ Mon entreprise</button>
-      <button data-go="p-aide">❓ Mode d'emploi</button>
     </nav>
   </div>
 </header>
@@ -519,13 +518,18 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <p class="hint" id="bk-info"></p>
     <p class="hint">Rien n'est effacé : les devis et factures des deux appareils sont <b>ajoutés ensemble</b>. Si le même devis existe des deux côtés, c'est la version la plus récente qui est gardée.</p>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 6</b> (7 décembre 2026)</p>
+  <div class="card">
+    <h2>❓ Mode d'emploi</h2>
+    <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
+    <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
+  </div>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 7</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
 <section class="page" id="p-aide">
 <div class="guide">
-  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-devis">← Aller au devis</button></div>
+  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-entreprise">← Mon entreprise</button></div>
   <div class="page-intro">Faire un devis prend <b>moins d'une minute</b>. Voici comment faire, étape par étape.</div>
 
   <div class="step"><div class="n">1</div><div>
@@ -1324,7 +1328,7 @@ function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.classNam
 /* ================= Pages ================= */
 function go(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || (id === "p-aide" && b.dataset.go === "p-entreprise")));
   if (id === "p-liste") { fillSelects(); renderCatalogue(); }
   if (id === "p-clients") { renderClients(); bkInfo(); }
   if (id === "p-entreprise") bkInfo();
