@@ -519,7 +519,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <p class="hint" id="bk-info"></p>
     <p class="hint">Rien n'est effacé : les devis et factures des deux appareils sont <b>ajoutés ensemble</b>. Si le même devis existe des deux côtés, c'est la version la plus récente qui est gardée.</p>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil.</p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 5</b> (7 décembre 2026)</p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -826,6 +826,14 @@ Pose poste de travail (2 PC + 2 RJ45)|u|1.5|45`],
 Pose point lumineux + interrupteur simple allumage|u|1.5|35
 Pose point lumineux en va-et-vient|u|2|45
 Pose point lumineux sur télérupteur (3 boutons-poussoirs)|u|3|80
+Pose point lumineux DCL complet (boîte + douille + fiche DCL)|u|1.2|18
+Pose prise DCL plafond (point de centre)|u|0.6|8
+Pose prise DCL applique murale|u|0.6|8
+Boîte DCL à encastrer (plafond ou mur)|u|0.3|3
+Douille DCL E27 avec fiche DCL|u|0.2|6
+Fiche DCL seule|u|0.1|2
+Remplacement ancien point lumineux par DCL|u|0.5|10
+Pose luminaire sur DCL existant|u|0.4|0
 Pose interrupteur simple|u|0.5|8
 Pose interrupteur va-et-vient|u|0.75|10
 Pose interrupteur double|u|0.75|14
@@ -1057,6 +1065,10 @@ Câble réseau cat. 6A S/FTP au mètre|ml|0.045|1.1
 Câble réseau cat. 7 S/FTP au mètre|ml|0.05|1.5
 Câble coaxial TV 17 VaTC au mètre|ml|0.04|0.8
 Prise RJ45 cat. 6A blindée complète (mécanisme + plaque)|u|0.75|30
+Prise RJ45 femelle cat. 6 complète (mécanisme + plaque)|u|0.6|15
+Prise RJ45 femelle cat. 6 mécanisme seul|u|0.5|10
+Prise RJ45 femelle en saillie|u|0.5|14
+Embase RJ45 femelle keystone cat. 6|u|0.15|6
 Double prise RJ45 cat. 6 complète|u|0.9|35
 Noyau / module RJ45 keystone cat. 6|u|0.15|6
 Noyau / module RJ45 keystone cat. 6A blindé|u|0.2|12
@@ -1379,7 +1391,7 @@ const itemMO = it => isBlank(it.mo) ? r2(num(it.h) * taux()) : num(it.mo);
 const itemF = it => r2(num(it.f) * (1 + maj()));
 
 /* Recherche : chaque mot tapé doit correspondre ; priorité au début des mots */
-const SYN = { pc: "prise", id: "differentiel", interdiff: "differentiel", ve: "borne", irve: "borne", wallbox: "borne", clim: "climatisation", cumulus: "chauffe", ballon: "chauffe", ups: "onduleur", lumiere: "eclairage", ssi: "incendie", ge: "groupe", td: "divisionnaire" };
+const SYN = { rg45: "rj45", rg: "rj", pc: "prise", id: "differentiel", interdiff: "differentiel", ve: "borne", irve: "borne", wallbox: "borne", clim: "climatisation", cumulus: "chauffe", ballon: "chauffe", ups: "onduleur", lumiere: "eclairage", ssi: "incendie", ge: "groupe", td: "divisionnaire" };
 function wordStart(s, t) { let i = s.indexOf(t); while (i !== -1) { if (i === 0 || !/[a-z0-9]/.test(s[i - 1])) return i; i = s.indexOf(t, i + 1); } return -1; }
 function tokens(q) { return norm(q).split(/[^a-z0-9²]+/).filter(Boolean); }
 function tokScore(it, t) {
@@ -2448,6 +2460,12 @@ const DC_TECH_BEFORE = new Set("type courbe cat categorie catégorie ø diametre
 function dictParse(text) {
   const SEP = /\s*(?:[,;]\s+|\.\s+|\n+|\s(?:et puis|et|puis|ensuite|aussi|plus)\s)\s*/i;
   let s = " " + text.toLowerCase().replace(/[’`]/g, "'").replace(/[ \t]+/g, " ") + " ";
+  // Mots techniques souvent mal entendus par le téléphone
+  s = s.replace(/\brendez[- ]?vous\b/g, "r2v").replace(/\b(r|air|erre|ère|hair)[ -]?(2|deux|de)[ -]?(v|vé|vè|ve|vie)\b/g, "r2v")
+       .replace(/\b(r|air|erre|ère)?[ -]?(j|g|ji|gi)[ -]?(45|quarante[- ]cinq)\b/g, " rj45").replace(/\br[jg]45\b/g, "rj45")
+       .replace(/\b(d[ .-]?c[ .-]?l|dé[ -]?cé[ -]?(l|elle|aile))\b/g, "dcl")
+       .replace(/\bi[ .-]?c[ .-]?t[ .-]?a\b/g, "icta").replace(/\b(h|ache)[ -]?(0|zéro)[ -]?7\b/g, "h07")
+       .replace(/\b(\S+) (m[èe]tres?) et demie?\b/g, "$1 virgule 5 $2").replace(/\b(\S+) et demie?\b/g, "$1 virgule 5");
   s = s.replace(/\b(vingt|trente|quarante|cinquante|soixante) et (un|une|onze)\b/g, "$1-$2").replace(/\bva et vient\b/g, "va-et-vient")
        .replace(/(\d)\s*p\s*plus\s*n\b/g, "$1p+n").replace(/\bphase plus neutre\b/g, "1p+n");
   const out = [], ignored = [];
@@ -2643,7 +2661,13 @@ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfor
 let installEvt = null;
 if (enLigne) {
   const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.json"; document.head.appendChild(l);
-  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  if ("serviceWorker" in navigator) {
+    const avait = !!navigator.serviceWorker.controller;
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {}));
+    // Nouvelle version installée : on recharge une fois pour l'afficher tout de suite (rien n'est perdu, tout est enregistré)
+    let recharge = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (avait && !recharge) { recharge = true; location.reload(); } });
+  }
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("btn-install").hidden = false; });
   addEventListener("appinstalled", () => { $("btn-install").hidden = true; toast("Application installée ✓ Retrouvez-la sur votre écran d'accueil"); });
   if (isIOS && !installee) $("btn-install").hidden = false;
