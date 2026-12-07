@@ -126,7 +126,9 @@ a.btn{text-decoration:none}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 @media (max-width:520px){.quick{grid-template-columns:1fr}}
 .browse{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
-.browse button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;min-height:52px}
+.browse button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:60px;display:flex;align-items:center;gap:12px;line-height:1.25}
+.browse .ci{flex:none;width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:26px;line-height:1}
+.browse .cn{flex:1;min-width:0}
 .browse button:hover{background:var(--sky)}
 .browse button.mine{border-color:var(--link)}
 .browse small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
@@ -523,7 +525,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 7</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 8</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -1304,6 +1306,20 @@ Mise en service et essais|forfait|2|0
 Formation de l'utilisateur|h|1|0`]
 ];
 const MY_CAT = "Mes travaux ajoutés";
+// Pictogrammes des catégories (plus faciles à repérer d'un coup d'œil)
+const CAT_ICON = {
+  "Dépannage & diagnostic": "🔧", "Mise en sécurité & conformité": "🛡️", "Tableaux & protections": "🗄️",
+  "Disjoncteurs & différentiels": "⚡", "Prises & circuits": "🔌", "Éclairage intérieur": "💡", "Éclairage extérieur": "🌙",
+  "Câbles & cheminements": "🧵", "Câbles, fils & gaines au mètre": "📏", "Rénovation & installation complète": "🏠",
+  "Chauffage & eau chaude": "🔥", "Ventilation, clim & électroménager": "❄️", "Bornes de recharge (IRVE)": "🚗",
+  "Photovoltaïque & stockage": "☀️", "Réseau, VDI & télécom": "📡", "RJ45, prises réseau & baies de brassage": "🌐",
+  "Triphasé : prises & circuits": "🏭", "Interphonie & contrôle d'accès": "🔔", "Alarme & vidéosurveillance": "📹",
+  "Sécurité incendie": "🧯", "Domotique & automatismes": "📱", "Tertiaire & industrie : distribution": "🏢",
+  "HTA, secours & onduleurs": "🔋", "Établissements de santé": "🏥", "Industrie : moteurs & automatismes": "⚙️",
+  "Contrôles, mesures & documents": "🔍", "Branchement & raccordement": "🔗", "Extérieur, piscine & dépendances": "🏊",
+  "Main-d'œuvre, location & divers": "👷", "Mes travaux ajoutés": "⭐"
+};
+const catIcon = c => CAT_ICON[c] || "📦";
 const UNITES = ["u", "forfait", "h", "jour", "ml", "m²", "lot", "kWc", "ens."];
 const THEME_ACCENT = { clair: "#1f5fbf", marine: "#0b2545", vert: "#1f4d3a", ardoise: "#334155", sombre: "#0b2545" };
 
@@ -1551,7 +1567,7 @@ let activeCat = "", suggItems = [], suggIdx = 0;
 function renderBrowse() {
   $("browse").innerHTML = allCats().map(c => {
     const n = CAT.filter(it => it.cat === c).length;
-    return `<button data-cat="${esc(c)}" class="${c === MY_CAT ? "mine" : ""}">${c === MY_CAT ? "⭐ " : ""}${esc(c)}<small>${n} travaux</small></button>`;
+    return `<button data-cat="${esc(c)}" class="${c === MY_CAT ? "mine" : ""}"><span class="ci" aria-hidden="true">${catIcon(c)}</span><span class="cn">${esc(c)}<small>${n} travaux</small></span></button>`;
   }).join("");
 }
 $("btn-browse").onclick = () => { const b = $("browse"); b.hidden = !b.hidden; if (!b.hidden) renderBrowse(); };
@@ -1573,12 +1589,12 @@ function showSugg() {
   } else {
     suggItems = search(q, activeCat, activeCat ? 500 : 40);
     head = activeCat
-      ? `<span>${esc(activeCat)} · ${suggItems.length}</span><button class="linkbtn" data-allcats="1">✕ Toutes les catégories</button>`
+      ? `<span>${catIcon(activeCat)} ${esc(activeCat)} · ${suggItems.length}</span><button class="linkbtn" data-allcats="1">✕ Toutes les catégories</button>`
       : `<span>${suggItems.length >= 40 ? "40+" : suggItems.length} résultat${suggItems.length > 1 ? "s" : ""}</span>`;
   }
   suggIdx = 0;
   let html = `<div class="sg-h">${head}</div>` + suggItems.map((it, i) => `<button class="sg${i === 0 ? " act" : ""}" data-i="${i}" role="option">
-      <span class="t">${highlight(it.nom, toks)}<span class="c">${esc(it.cat)}</span></span>
+      <span class="t">${highlight(it.nom, toks)}<span class="c">${catIcon(it.cat)} ${esc(it.cat)}</span></span>
       <span class="m">Main-d'œuvre <b>${eur(itemMO(it))}</b><br>Matériel <b>${eur(itemF(it))}</b></span></button>`).join("");
   if (!suggItems.length) html += `<div class="sg-empty">Rien trouvé avec « ${esc(q)} ».</div>`;
   if (q) html += `<button class="sg free" data-free="1">+ Ajouter « ${esc(q)} » à ma liste et au devis</button>`;
@@ -2239,7 +2255,7 @@ document.querySelectorAll("#tva-seg button").forEach(b => b.onclick = () => { se
 /* ================= Page « Liste des travaux » ================= */
 function fillSelects() {
   const cur = $("ccat").value;
-  $("ccat").innerHTML = `<option value="">Toutes les catégories</option>` + allCats().map(c => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("ccat").innerHTML = `<option value="">Toutes les catégories</option>` + allCats().map(c => `<option value="${esc(c)}"${c === cur ? " selected" : ""}>${catIcon(c)}  ${esc(c)}</option>`).join("");
   $("a-unite").innerHTML = UNITES.map(u => `<option>${esc(u)}</option>`).join("");
 }
 function renderCatalogue() {
@@ -2247,7 +2263,7 @@ function renderCatalogue() {
   const shown = list.slice(0, 60);
   $("cat-count").textContent = `(${CAT.length} travaux)`;
   $("plist").innerHTML = shown.map(it => `<div class="pr" data-id="${esc(it.id)}">
-    <div class="nm"><span class="lab">Travail</span><input data-k="nom" value="${esc(it.nom)}" aria-label="Nom"><small class="${it.mine ? "mine" : ""}">${it.mine ? "⭐ " : ""}${esc(it.cat)}${it.mod ? " · prix modifié" : ""}</small></div>
+    <div class="nm"><span class="lab">Travail</span><input data-k="nom" value="${esc(it.nom)}" aria-label="Nom"><small class="${it.mine ? "mine" : ""}">${catIcon(it.cat)} ${esc(it.cat)}${it.mod ? " · prix modifié" : ""}</small></div>
     <label class="un"><span class="lab">Unité</span><select data-k="unite">${UNITES.concat(UNITES.includes(it.unite) ? [] : [it.unite]).map(u => `<option${u === it.unite ? " selected" : ""}>${esc(u)}</option>`).join("")}</select></label>
     <label><span class="lab">Main-d'œuvre</span><div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(itemMO(it), 2))}"><span>€</span></div></label>
     <label><span class="lab">Matériel</span><div class="unit"><input data-k="f" inputmode="decimal" value="${esc(nf(it.f, 2))}"><span>€</span></div></label>
