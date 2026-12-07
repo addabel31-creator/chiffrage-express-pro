@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chiffrage">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Chiffrage Express Pro</title>
+<style>
+/* ---------- Couleurs ---------- */
+:root,[data-theme="marine"]{
+  --head:#0b2545; --pri:#0b2545; --pri2:#13315c; --ink:#0b2545; --link:#1d4e89; --sky:#e8eef7;
+  --bg:#f3f5f9; --card:#fff; --text:#1a2333; --muted:#5b6678; --line:#d6dde8; --soft:#edf0f5;
+}
+[data-theme="vert"]{
+  --head:#1f4d3a; --pri:#1f4d3a; --pri2:#2c6650; --ink:#1f4d3a; --link:#2f7a5c; --sky:#e4f1ea;
+  --bg:#f2f6f3; --card:#fff; --text:#1c2a24; --muted:#5a6b63; --line:#d3e0d8; --soft:#e9f0ec;
+}
+[data-theme="ardoise"]{
+  --head:#334155; --pri:#3b5573; --pri2:#4a6788; --ink:#2b3a4f; --link:#3b6aa0; --sky:#e9eef4;
+  --bg:#f4f5f7; --card:#fff; --text:#1f2733; --muted:#5f6b7a; --line:#d9dee6; --soft:#eef1f5;
+}
+[data-theme="sombre"]{
+  --head:#0e1520; --pri:#2f5d94; --pri2:#3a6dab; --ink:#cfe0ff; --link:#8db8ff; --sky:#22314a;
+  --bg:#121821; --card:#1a222e; --text:#e4e9f0; --muted:#9aa6b8; --line:#2d3848; --soft:#232d3b;
+}
+:root{--ok:#17784a; --okbg:#e7f5ee; --warn:#b42318; --warnbg:#fdecea; --r:12px}
+[data-theme="sombre"]{--ok:#5fd39a; --okbg:#173326; --warn:#ff8a7a; --warnbg:#3a1d1a}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+
+/* ---------- En-tête ---------- */
+.top{background:var(--head);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-weight:700;font-size:19px;white-space:nowrap;cursor:pointer}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.install{appearance:none;border:0;background:#f6c344;color:#111;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;min-height:38px;margin-left:12px}
+.install[hidden]{display:none}
+.nav button{appearance:none;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:46px}
+.nav button:hover{background:rgba(255,255,255,.12)}
+.nav button.on{background:#fff;color:#111;border-color:#fff}
+@media (max-width:900px){
+  .top-in{flex-wrap:wrap;padding:8px 10px}
+  .nav{margin-left:0;width:100%}
+  .nav button{flex:1;padding:6px 4px;font-size:14px}
+}
+
+main{max-width:1280px;margin:0 auto;padding:16px}
+.page{display:none}
+.page.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:84px}
+@media (max-width:980px){.side{position:static}}
+@media (max-width:700px){main{padding:10px}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.card h2 .n{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-size:16px}
+.card .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.hint{font-size:14px;color:var(--muted)}
+.page-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.page-head h1{margin:0;font-size:24px;color:var(--ink);flex:1}
+.page-intro{background:var(--sky);color:var(--ink);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;font-size:16px}
+
+label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:600;color:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 14px}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:17px;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:50px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 22%,transparent)}
+input:disabled{background:var(--soft);color:var(--muted)}
+.unit{position:relative}
+.unit input{padding-right:36px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:15px;pointer-events:none}
+
+/* ---------- Boutons ---------- */
+a.btn{text-decoration:none}
+.btn{appearance:none;border:1.5px solid var(--pri);background:var(--pri);color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:12px 16px;min-height:54px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px}
+.btn:hover{background:var(--pri2)}
+.btn.big{min-height:64px;font-size:20px}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--sky)}
+.btn.sm{min-height:48px;padding:8px 14px;font-size:16px;width:auto}
+.btn.danger{border-color:#e6b4ae;color:var(--warn);background:var(--card)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.bk-steps{margin:6px 0 0;padding-left:22px;line-height:1.6}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px;cursor:pointer;min-height:48px;font-weight:600;color:var(--ink)}
+.chk input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--pri)}
+.chk.small{font-size:14.5px;min-height:40px;font-weight:500;color:var(--muted)}
+.chk.small input{width:22px;height:22px}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--sky);border:1.5px solid var(--link);border-radius:var(--r);padding:12px 16px;margin-bottom:16px;color:var(--ink);font-weight:600}
+.banner span{flex:1;min-width:200px}
+
+/* ---------- Recherche ---------- */
+.search{position:relative}
+.search input{font-size:19px;min-height:62px;padding-left:50px;border-width:2px;border-color:var(--pri)}
+.search .ico{position:absolute;left:17px;top:20px;width:20px;height:20px;pointer-events:none;color:var(--ink)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1.5px solid var(--pri);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);max-height:min(60vh,520px);overflow:auto;z-index:25;display:none}
+.sugg.on{display:block}
+.sg-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:8px 14px;font-weight:700;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--soft)}
+.sg{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--soft);background:var(--card);color:var(--text);font:inherit;padding:11px 14px;cursor:pointer;min-height:58px}
+.sg:last-child{border-bottom:0}
+.sg.act,.sg:hover{background:var(--sky)}
+.sg .t{flex:1;min-width:0}
+.sg .t b{color:var(--link)}
+.sg .c{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.sg .m{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.sg .m b{color:var(--ink);font-size:15px}
+.sg.free{color:var(--link);font-weight:700}
+.sg-empty{padding:14px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--link);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:6px 4px;min-height:40px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:520px){.quick{grid-template-columns:1fr}}
+.browse{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.browse button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;min-height:52px}
+.browse button:hover{background:var(--sky)}
+.browse button.mine{border-color:var(--link)}
+.browse small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+
+/* ---------- Lignes du devis ---------- */
+.allmat{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;margin-bottom:12px;background:var(--soft)}
+.lines{display:flex;flex-direction:column;gap:12px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+.ln{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.ln-top{display:flex;gap:8px;align-items:center}
+.ln-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ln-nom{border:1.5px solid transparent;padding:6px;min-height:44px;font-weight:600;font-size:17px;background:transparent}
+.ln-nom:hover{border-color:var(--line)}
+.ln-del{flex:none;width:46px;height:46px;border:0;background:transparent;color:var(--muted);font-size:21px;cursor:pointer;border-radius:8px}
+.ln-del:hover{background:var(--warnbg);color:var(--warn)}
+.ln-body{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px 14px;align-items:end;margin-top:10px;padding-left:38px}
+.qty-w{font-size:13px;font-weight:600;color:var(--muted)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-top:5px}
+.qty button{width:48px;height:48px;border:0;background:var(--sky);color:var(--ink);font-size:24px;font-weight:700;cursor:pointer}
+.qty input{width:64px;border:0;border-radius:0;text-align:center;min-height:48px;padding:4px;font-weight:700}
+.qty .u{padding:0 10px 0 2px;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.price label{font-size:13px;color:var(--muted)}
+.price input{font-weight:700}
+.ln-tot{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-bottom:6px}
+.ln-tot small{display:block;color:var(--muted);font-size:12.5px}
+.ln-tot b{font-size:19px;color:var(--ink)}
+.ln-foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding-left:38px;margin-top:4px}
+.ln-foot .est{font-size:13px;color:var(--muted)}
+@media (max-width:900px){
+  .ln-body{grid-template-columns:1fr 1fr;padding-left:0}
+  .ln-body .qty-w{grid-column:1/-1}
+  .ln-tot{grid-column:1/-1;text-align:left;padding:0}
+  .ln-foot{padding-left:0}
+}
+
+/* ---------- Total ---------- */
+.tot .row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;gap:10px}
+.tot .lbl{color:var(--muted)}
+.tot .val{font-weight:700;font-variant-numeric:tabular-nums;font-size:18px;white-space:nowrap}
+.tot .row.ht{border-top:1px solid var(--soft);margin-top:4px;padding-top:10px}
+.tot .row.ht .val{font-size:20px}
+.tot .ttc{background:var(--pri);color:#fff;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 14px}
+.tot .ttc .val{font-size:30px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;min-height:48px;flex:1;max-width:210px}
+.seg button{flex:1;border:0;background:var(--card);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
+details.more{margin-top:12px}
+details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8px 0;min-height:46px;display:flex;align-items:center}
+
+/* ---------- Liste des travaux ---------- */
+.cat-filters{display:grid;grid-template-columns:1fr 260px;gap:10px;margin-bottom:12px}
+@media (max-width:700px){.cat-filters{grid-template-columns:1fr}}
+.addform{display:grid;grid-template-columns:2fr 120px 150px 150px auto;gap:10px;align-items:end}
+@media (max-width:860px){.addform{grid-template-columns:1fr 1fr}.addform .f:first-child{grid-column:1/-1}}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 150px 46px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pr .nm small{display:block;font-size:12.5px;color:var(--muted);padding-left:2px}
+.pr .nm small.mine{color:var(--ok);font-weight:700}
+.pr input,.pr select{min-height:46px;font-size:16px;padding:6px 8px}
+.pr .lab{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.pr .del{width:46px;height:46px;border:0;background:transparent;color:var(--muted);font-size:19px;cursor:pointer;border-radius:8px}
+.pr .del:hover{background:var(--warnbg);color:var(--warn)}
+@media (max-width:760px){.pr{grid-template-columns:1fr 1fr 46px}.pr .nm{grid-column:1/-1}.pr .un{grid-column:1/-1}}
+
+/* ---------- Couleurs ---------- */
+.themes{display:flex;gap:12px;flex-wrap:wrap}
+.th{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:600;padding:8px 14px 8px 8px;border-radius:30px;cursor:pointer;min-height:50px}
+.th i{width:30px;height:30px;border-radius:50%;display:block}
+.th[aria-pressed="true"]{border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 25%,transparent)}
+
+/* ---------- Mode d'emploi ---------- */
+.guide{max-width:820px;margin:0 auto}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.step .n{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+.step h2{margin:2px 0 6px;font-size:19px;color:var(--ink)}
+.step p{margin:0 0 6px}
+.step .ex{display:inline-block;background:var(--sky);color:var(--ink);border-radius:6px;padding:1px 8px;font-weight:600}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;margin-bottom:10px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--ink);padding:12px 0;min-height:48px;display:flex;align-items:center}
+.qa p{margin:0 0 14px}
+
+.logo-prev{max-height:60px;max-width:200px;display:block;margin-top:6px}
+.sigm{position:fixed;inset:0;z-index:70;background:rgba(10,15,25,.7);display:flex;align-items:center;justify-content:center;padding:12px}
+.sig-box{background:var(--card);border-radius:14px;padding:18px;width:min(720px,100%)}
+#sig-c{width:100%;height:240px;border:2px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;display:block;margin-top:10px;cursor:crosshair}
+.sigprev{border:1.5px dashed var(--line);border-radius:10px;min-height:100px;display:grid;place-items:center;background:#fff;color:#888;padding:8px}
+.sigprev img{max-height:100px;max-width:100%}
+.sigdone{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ok);border-radius:10px;padding:6px 10px;background:#fff;color:#17784a;font-weight:600}
+.sigdone img{height:46px;max-width:130px}
+.sigdone span{flex:1}
+.sigdone #csig-img{flex:none}
+.preview{position:fixed;inset:0;z-index:60;background:rgba(10,15,25,.75);display:flex;flex-direction:column}
+.pv-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--head)}
+.pv-bar .pv-t{flex:1;color:#fff;font-weight:700;font-size:18px}
+.pv-bar .btn.ghost{background:#fff;color:#111;border-color:#fff}
+.preview iframe{flex:1;border:0;width:100%;background:#eef1f6}
+@media (max-width:600px){.pv-bar .pv-t{display:none}.pv-bar .btn{flex:1}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--head);color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:#b42318}
+/* ---------- Mes clients ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:var(--text);cursor:pointer;min-height:96px}
+.kpi:hover{background:var(--sky)}
+.kpi[aria-pressed="true"]{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.kpi .k{display:block;font-size:13.5px;color:var(--muted);font-weight:700}
+.kpi .v{display:block;font-size:clamp(20px,5vw,28px);font-weight:800;color:var(--ink);line-height:1.2}
+.kpi .s{display:block;font-size:14.5px;color:var(--muted);font-weight:600}
+.kpi.warn{border-color:#e9a23b}.kpi.warn .v{color:#d97706}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;padding:6px 12px;border-radius:999px;min-height:42px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chips button small{opacity:.75;font-weight:700;margin-left:3px}
+.dv{border:1.5px solid var(--line);border-left-width:7px;border-radius:12px;padding:14px;background:var(--card);margin-bottom:12px}
+.dv-top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.dv-top .who{flex:1;min-width:180px}
+.dv-top .who b{font-size:18px;color:var(--ink);margin-right:6px}
+.dv-top .who small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.dv-top .amt{font-size:21px;font-weight:800;color:var(--ink);white-space:nowrap}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;vertical-align:middle}
+.dv-mid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-top:10px}
+@media (max-width:640px){.dv-mid{grid-template-columns:minmax(0,1fr)}}
+.mailrow{display:flex;gap:6px}
+.mailrow input,.dv select{min-height:46px;font-size:16px}
+.mailrow .btn.sm{flex:none;min-height:46px}
+.dv .rl{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.dv .rl b{font-weight:700}
+.dv .toolbar{margin-top:10px;gap:8px}
+.dv .toolbar .btn.sm{min-height:44px;font-size:15px;padding:6px 12px}
+.cl-empty{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}
+/* ---------- Emails ---------- */
+.mx-box{width:min(900px,100%);max-height:94vh;overflow:auto}
+.mx-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.mx-head h2{margin:0;flex:1;color:var(--ink);font-size:21px}
+.mx-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.mx-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mx-g>span{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;min-width:130px}
+.mx-g button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;padding:6px 12px;border-radius:999px;min-height:42px;cursor:pointer}
+.mx-g button:hover{background:var(--sky)}
+.mx-g button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.mx-body{border:1.5px solid var(--line);border-radius:10px;padding:20px 22px;background:#fff;color:#1f2937;min-height:240px;margin-top:6px;outline:none}
+.mx-body:focus{border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 22%,transparent)}
+.mx-ph{margin:8px 0 0;font-size:14.5px;font-weight:600;color:#a16207}
+@media (max-width:640px){.mx-g>span{min-width:100%}.mx-body{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" data-go="p-devis">Chiffrage Express Pro</div>
+    <button id="btn-install" class="install" hidden>📲 Installer l'appli</button>
+    <nav class="nav">
+      <button data-go="p-devis" class="on">📝 Mon devis</button>
+      <button data-go="p-clients">👥 Mes clients</button>
+      <button data-go="p-liste">📋 Liste des travaux</button>
+      <button data-go="p-entreprise">⚙️ Mon entreprise</button>
+      <button data-go="p-aide">❓ Mode d'emploi</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- =================== MON DEVIS =================== -->
+<section class="page on" id="p-devis">
+  <div class="banner" id="first-banner" hidden>
+    <span>👋 Première fois ? Commencez par écrire le nom de votre entreprise : il apparaîtra en haut de vos devis.</span>
+    <button class="btn sm" data-go="p-entreprise">Mon entreprise</button>
+  </div>
+<div class="grid">
+<div>
+  <div class="card">
+    <h2><span class="n">1</span>Quels travaux ?</h2>
+    <p class="sub">Tapez quelques lettres, puis touchez le travail proposé.</p>
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Exemple : pri, tableau, borne…" aria-label="Rechercher un travail">
+      <div class="sugg" id="sugg" role="listbox"></div>
+    </div>
+    <div class="quick">
+      <button class="btn ghost" id="btn-browse">📂 Voir par catégorie</button>
+      <button class="btn ghost" id="btn-free">✏️ Écrire une ligne moi-même</button>
+    </div>
+    <div class="browse" id="browse" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>Vérifiez les prix</h2>
+    <p class="sub">Les prix sont proposés : changez-les librement. La main-d'œuvre et le matériel sont séparés.</p>
+    <div class="allmat" id="allmat-w" hidden>
+      <label class="chk"><input type="checkbox" id="allmat"> Le client fournit tout le matériel (je facture seulement la main-d'œuvre)</label>
+    </div>
+    <div class="lines" id="lines"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>Le client <span class="hint" style="font-weight:400">(facultatif)</span></h2>
+    <div class="fields" style="margin-top:10px">
+      <label class="f">Nom du client<input id="c-nom" type="text" placeholder="Vous pouvez laisser vide" autocomplete="off"></label>
+      <label class="f">Email du client<input id="c-email" type="email" inputmode="email" placeholder="Facultatif" autocomplete="off"></label>
+    </div>
+    <details class="more">
+      <summary>+ Adresse, chantier, date… (facultatif)</summary>
+      <div class="fields" style="margin-top:8px">
+        <label class="f full">Adresse<textarea id="c-adresse"></textarea></label>
+        <label class="f full">Objet des travaux<input id="c-objet" type="text" placeholder="Si vide : Travaux d'électricité"></label>
+        <label class="f full">Description du chantier<textarea id="c-desc"></textarea></label>
+        <label class="f">N° de devis<input id="d-num" type="text" readonly></label>
+        <label class="f">Date<input id="d-date" type="date"></label>
+      </div>
+    </details>
+  </div>
+</div>
+
+<aside class="side">
+  <div class="card tot">
+    <h2><span class="n">4</span>Total et envoi</h2>
+    <div class="row" style="margin-top:8px"><span class="lbl">Main-d'œuvre HT</span><span class="val" id="r-mo">0,00 €</span></div>
+    <div class="row"><span class="lbl">Matériel HT</span><span class="val" id="r-f">0,00 €</span></div>
+    <div class="row ht"><span class="lbl">Total HT</span><span class="val" id="r-ht">0,00 €</span></div>
+    <div class="row" style="align-items:center"><span class="lbl">TVA</span>
+      <div class="seg" id="tva-seg" role="group" aria-label="Taux de TVA">
+        <button type="button" data-tva="0" aria-pressed="false">0 %</button>
+        <button type="button" data-tva="10" aria-pressed="true">10 %</button>
+        <button type="button" data-tva="20" aria-pressed="false">20 %</button>
+      </div>
+      <span class="val" id="r-tva">0,00 €</span></div>
+    <div class="ttc"><span>Total TTC</span><span class="val" id="r-ttc">0,00 €</span></div>
+    <div class="stack">
+      <button class="btn big" id="btn-dl">⬇ Télécharger le devis</button>
+      <button class="btn ghost" id="btn-gen">👁 Voir / Imprimer</button>
+      <button class="btn ghost" id="btn-mails">✉️ Email pour le client</button>
+      <button class="btn ghost" id="btn-csig">✍️ Faire signer le client</button>
+      <div class="sigdone" id="csig-done" hidden><span id="csig-img"></span><span>Signé par le client ✓</span><button class="linkbtn" id="csig-del">Effacer</button></div>
+      <p class="hint" id="mysig-hint" style="margin:0"></p>
+      <button class="btn ghost" id="btn-new">➕ Nouveau devis</button>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+
+<!-- =================== MES CLIENTS =================== -->
+<section class="page" id="p-clients">
+  <div class="page-head"><h1>👥 Mes clients</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-intro">Chaque devis que vous <b>téléchargez</b> arrive ici tout seul. Changez son statut, notez vos relances, et faites la <b>facture</b> quand le client accepte.
+    <div class="toolbar" style="margin-top:8px"><button class="btn ghost sm" id="bk-save2">💾 Sauvegarder</button><button class="btn ghost sm" id="bk-load2">📂 Reprendre une sauvegarde</button><span class="hint" id="bk-info2"></span></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <input id="cl-q" type="search" placeholder="🔍 Chercher un client, un email, un n° de devis…" autocomplete="off" aria-label="Chercher">
+    <div class="chips" id="cl-chips" aria-label="Filtrer par statut"></div>
+    <div class="chips" id="cl-view" aria-label="Affichage" style="margin-top:0">
+      <button data-v="devis" aria-pressed="true">📄 Par devis</button>
+      <button data-v="clients" aria-pressed="false">👤 Par client</button>
+    </div>
+    <div id="cl-list"></div>
+  </div>
+</section>
+
+<!-- =================== LISTE DES TRAVAUX =================== -->
+<section class="page" id="p-liste">
+  <div class="page-head"><h1>📋 Liste des travaux</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-intro">C'est la liste qui s'affiche quand vous cherchez un travail dans votre devis. Ici, vous pouvez <b>changer les prix proposés</b>, <b>ajouter vos propres travaux</b>, ou <b>retirer</b> ceux que vous ne faites pas.</div>
+  <div class="card">
+    <h2>Ajouter un travail à la liste</h2>
+    <div class="addform" style="margin-top:10px">
+      <label class="f">Nom du travail<input id="a-nom" type="text" placeholder="Exemple : Pose prise de sol"></label>
+      <label class="f">Unité<select id="a-unite"></select></label>
+      <label class="f">Main-d'œuvre<div class="unit"><input id="a-mo" inputmode="decimal" placeholder="0"><span>€</span></div></label>
+      <label class="f">Matériel<div class="unit"><input id="a-f" inputmode="decimal" placeholder="0"><span>€</span></div></label>
+      <button class="btn sm" id="a-add" style="min-height:50px">+ Ajouter</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Trouver un travail <span class="hint" style="font-weight:400" id="cat-count"></span></h2>
+    <p class="sub">Tapez quelques lettres ou un mot. Les changements sont enregistrés tout seuls.</p>
+    <div class="cat-filters">
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="cq" type="search" placeholder="Exemple : prise, borne, VMC…" autocomplete="off">
+      </div>
+      <select id="ccat" aria-label="Catégorie"></select>
+    </div>
+    <div class="plist" id="plist"></div>
+    <p class="hint" id="pt-more"></p>
+    <div class="toolbar"><button class="btn danger sm" id="pt-reset">Remettre les prix d'origine</button><span class="hint">Les travaux que vous avez ajoutés sont gardés.</span></div>
+  </div>
+</section>
+
+<!-- =================== MON ENTREPRISE =================== -->
+<section class="page" id="p-entreprise">
+  <div class="page-head"><h1>⚙️ Mon entreprise</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-intro">À remplir une seule fois. Ces informations apparaissent en haut de chaque devis.</div>
+  <div class="card">
+    <h2>Mes coordonnées</h2>
+    <div class="fields" style="margin-top:10px">
+      <label class="f full">Nom de l'entreprise<input id="p-nom" type="text" placeholder="Exemple : Dupont Électricité"></label>
+      <label class="f full">Adresse<textarea id="p-adresse" placeholder="5 avenue de la République, 69001 Lyon"></textarea></label>
+      <label class="f full">Votre prénom et nom <span class="hint" style="font-weight:400">(pour signer vos emails)</span><input id="p-signom" type="text" placeholder="Exemple : Jean Dupont" autocomplete="off"></label>
+      <label class="f">Téléphone<input id="p-tel" type="tel" placeholder="06 12 34 56 78"></label>
+      <label class="f">Email<input id="p-email" type="email" placeholder="contact@entreprise.fr"></label>
+      <label class="f">N° SIRET<input id="p-siret" type="text" inputmode="numeric" placeholder="123 456 789 00012"></label>
+      <label class="f">Assurance décennale<input id="p-assur" type="text" placeholder="Assureur et n° de contrat"></label>
+      <div class="f full">Logo (facultatif)
+        <div class="toolbar" style="margin-top:0">
+          <label class="btn ghost sm" style="cursor:pointer">🖼 Choisir une image<input type="file" id="p-logo-file" accept="image/*" hidden></label>
+          <button class="btn danger sm" id="p-logo-del" hidden>Retirer le logo</button>
+        </div>
+        <span id="logo-wrap"></span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Mes prix</h2>
+    <p class="sub">Ils servent seulement à <b>proposer</b> des prix. Vous pouvez toujours les changer dans le devis.</p>
+    <div class="fields">
+      <label class="f">Mon prix de l'heure<div class="unit"><input id="p-taux" inputmode="decimal"><span>€/h</span></div><span class="hint" style="font-weight:400">Pour proposer la main-d'œuvre</span></label>
+      <label class="f">Majoration du matériel<div class="unit"><input id="p-maj" inputmode="decimal"><span>%</span></div><span class="hint" style="font-weight:400">0 % = prix du matériel sans majoration</span></label>
+      <label class="f">Frais de déplacement<div class="unit"><input id="p-dep" inputmode="decimal"><span>€</span></div><span class="hint" style="font-weight:400">Ajoutés à chaque nouveau devis (0 = non)</span></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Ma signature</h2>
+    <p class="sub">Signez une seule fois : votre signature sera mise automatiquement sur tous vos devis.</p>
+    <div class="sigprev" id="my-sig-prev"></div>
+    <div class="toolbar">
+      <button class="btn sm" id="my-sig-draw">✍️ Signer avec le doigt</button>
+      <button class="btn ghost sm" id="my-sig-type">⌨️ Écrire mon nom à la place</button>
+      <button class="btn danger sm" id="my-sig-del" hidden>Effacer</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="p-sigauto"> Mettre ma signature automatiquement sur mes devis</label>
+  </div>
+  <div class="card">
+    <h2>Couleurs de l'application</h2>
+    <div class="themes" style="margin-top:10px">
+      <button class="th" data-theme="marine"><i style="background:#0b2545"></i>Bleu marine</button>
+      <button class="th" data-theme="vert"><i style="background:#2c6650"></i>Vert</button>
+      <button class="th" data-theme="ardoise"><i style="background:#5a6f8c"></i>Ardoise</button>
+      <button class="th" data-theme="sombre"><i style="background:linear-gradient(135deg,#121821 50%,#2f5d94 50%)"></i>Sombre (repose les yeux)</button>
+    </div>
+  </div>
+  <div class="card">
+    <details class="more" style="margin:0">
+      <summary>+ Réglages avancés (acompte, validité, relances, factures, mentions légales)</summary>
+      <div class="fields" style="margin-top:8px">
+        <label class="f">Acompte à la signature<div class="unit"><input id="p-acompte" inputmode="decimal"><span>%</span></div></label>
+        <label class="f">Devis valable<div class="unit"><input id="p-validite" inputmode="numeric"><span>jours</span></div></label>
+        <label class="f">Relancer un devis sans réponse après<div class="unit"><input id="p-relance" inputmode="numeric"><span>jours</span></div></label>
+        <label class="f">Factures à payer sous<div class="unit"><input id="p-delai" inputmode="numeric"><span>jours</span></div></label>
+        <label class="f full">IBAN (affiché sur les factures pour le virement)<input id="p-iban" type="text" placeholder="FR76 …" autocomplete="off"></label>
+        <label class="f full">Mentions légales (une par ligne)<textarea id="p-mentions" style="min-height:170px"></textarea></label>
+      </div>
+      <div class="toolbar"><button class="btn ghost sm" id="p-mentions-reset">Remettre les mentions d'origine</button></div>
+    </details>
+  </div>
+  <div class="card" id="bk-card">
+    <h2>💾 Mes données (ordinateur, tablette, téléphone)</h2>
+    <p class="sub">Tout est enregistré automatiquement <b>sur cet appareil</b>. Pour retrouver vos clients, factures, prix et réglages sur un <b>autre appareil</b>, ou pour garder une copie de sécurité :</p>
+    <ol class="bk-steps">
+      <li>Ici, touchez <b>💾 Sauvegarder mes données</b> : un fichier est créé.</li>
+      <li>Envoyez-vous ce fichier (WhatsApp, email, Google Drive, clé USB…).</li>
+      <li>Sur l'autre appareil, ouvrez l'application, puis touchez <b>📂 Reprendre une sauvegarde</b> et choisissez le fichier.</li>
+    </ol>
+    <div class="toolbar">
+      <button class="btn" id="bk-save">💾 Sauvegarder mes données</button>
+      <label class="btn ghost" style="cursor:pointer">📂 Reprendre une sauvegarde<input type="file" id="bk-file" accept=".json,application/json,text/plain" hidden></label>
+    </div>
+    <p class="hint" id="bk-info"></p>
+    <p class="hint">Rien n'est effacé : les devis et factures des deux appareils sont <b>ajoutés ensemble</b>. Si le même devis existe des deux côtés, c'est la version la plus récente qui est gardée.</p>
+  </div>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil.</p>
+</section>
+
+<!-- =================== MODE D'EMPLOI =================== -->
+<section class="page" id="p-aide">
+<div class="guide">
+  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-devis">← Aller au devis</button></div>
+  <div class="page-intro">Faire un devis prend <b>moins d'une minute</b>. Voici comment faire, étape par étape.</div>
+
+  <div class="step"><div class="n">1</div><div>
+    <h2>Une seule fois : votre entreprise</h2>
+    <p>Touchez <span class="ex">⚙️ Mon entreprise</span> en haut. Écrivez le nom de votre entreprise, votre adresse, votre téléphone et votre prix de l'heure.</p>
+    <p class="hint">C'est enregistré pour toujours sur cet appareil. Vous n'aurez plus à le refaire.</p>
+  </div></div>
+
+  <div class="step"><div class="n">2</div><div>
+    <h2>Choisissez les travaux</h2>
+    <p>Dans <span class="ex">📝 Mon devis</span>, tapez quelques lettres dans la grande case. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
+    <p>Touchez le travail voulu : il s'ajoute au devis. Recommencez pour en ajouter d'autres.</p>
+    <p class="hint">Vous ne trouvez pas ? Touchez <b>✏️ Écrire une ligne moi-même</b> et écrivez ce que vous voulez.</p>
+  </div></div>
+
+  <div class="step"><div class="n">3</div><div>
+    <h2>Vérifiez les prix</h2>
+    <p>Chaque ligne a <b>deux prix</b> : la <b>main-d'œuvre</b> et le <b>matériel</b>. Ils sont déjà remplis : touchez un prix pour le changer.</p>
+    <p>Utilisez <span class="ex">−</span> et <span class="ex">+</span> pour la quantité.</p>
+    <p>Le client a acheté son matériel ? Cochez <b>« Matériel fourni par le client »</b> : vous facturez seulement la main-d'œuvre.</p>
+  </div></div>
+
+  <div class="step"><div class="n">4</div><div>
+    <h2>Envoyez le devis</h2>
+    <p>Choisissez la TVA (0, 10 ou 20 %), puis touchez <span class="ex">⬇ Télécharger le devis</span>. Envoyez ce fichier au client par email (avec le trombone 📎).</p>
+    <p>Le devis est enregistré dans vos <b>Téléchargements</b>. Joignez-le à un email ou à un message. Le client l'ouvre d'un simple clic et peut l'imprimer.</p>
+    <p class="hint">Pour un autre client, touchez <b>➕ Nouveau devis</b>.</p>
+  </div></div>
+
+  <h2 style="color:var(--ink);margin:24px 0 10px">Questions fréquentes</h2>
+  <details class="qa"><summary>Quelle TVA choisir ?</summary><p><b>10 %</b> : travaux dans un logement de plus de 2 ans. <b>20 %</b> : logement neuf, bureaux, commerces. <b>0 %</b> : si vous êtes auto-entrepreneur sans TVA.</p></details>
+  <details class="qa"><summary>Comment signer mes devis ?</summary><p>Une seule fois : dans <b>⚙️ Mon entreprise</b>, rubrique « Ma signature », touchez <b>✍️ Signer avec le doigt</b> (ou écrivez votre nom). Votre signature sera ensuite mise toute seule sur chaque devis.</p></details>
+  <details class="qa"><summary>Comment faire signer le client ?</summary><p><b>Sur place</b> : touchez <b>✍️ Faire signer le client</b>, donnez la tablette au client, il signe avec le doigt. Puis téléchargez le devis : il est signé.<br><b>À distance</b> : envoyez le devis. Le client l'ouvre, touche « ✍️ Signer ce devis », signe, puis l'enregistre en PDF et vous le renvoie.</p></details>
+  <details class="qa"><summary>Où retrouver mes devis envoyés ?</summary><p>Dans <b>👥 Mes clients</b>. Chaque devis téléchargé y arrive tout seul, avec le statut « Envoyé ». Les cases en haut montrent d'un coup d'œil ce qui attend une réponse, ce qu'il faut relancer, facturer, et ce qui est payé. Touchez une case pour ne voir que ces devis.</p></details>
+  <details class="qa"><summary>Comment changer le statut d'un devis ?</summary><p>Dans <b>👥 Mes clients</b>, choisissez le statut dans la liste du devis : En préparation, Envoyé, À relancer, Accepté, Refusé, Facturé, Payé. Si le client signe sur la tablette, le devis passe tout seul en « Accepté ».</p></details>
+  <details class="qa"><summary>Comment relancer un client ?</summary><p>Sans réponse après 7 jours, le devis passe tout seul en <b>« À relancer »</b> (en orange). Touchez <b>✉️ Email de relance</b> : le message est prêt, copiez-le, collez-le dans votre messagerie et envoyez. Puis touchez <b>✓ J'ai relancé aujourd'hui</b> : le rappel repart pour 7 jours. Le nombre de jours se change dans ⚙️ Mon entreprise, réglages avancés.</p></details>
+  <details class="qa"><summary>Comment écrire au client (devis, relance, facture…) ?</summary><p>Touchez <b>✉️ Emails</b> sur un devis dans <b>👥 Mes clients</b>, ou <b>✉️ Email pour le client</b> dans « Mon devis ». Choisissez le message : envoi du devis, relance, merci, acompte, rendez-vous, fin des travaux, facture, rappel de paiement, remerciement, demande d'avis. Celui marqué ★ est conseillé.<br>Complétez les passages en <b>jaune</b>, puis touchez <b>📋 Copier le message</b> et collez-le dans votre email (Ctrl+V). Votre signature est en bas (avec votre logo, seulement si vous en avez ajouté un).<br>Pour signer avec votre nom : ⚙️ Mon entreprise, « Votre prénom et nom ».</p></details>
+  <details class="qa"><summary>Comment faire une facture ?</summary><p>Quand le devis est <b>Accepté</b>, touchez <b>🧾 Faire la facture</b>. Le numéro et la date sont déjà mis. Si le client a versé un acompte, cochez la case et vérifiez le montant : il sera déduit. Touchez <b>⬇ Télécharger la facture</b>. Quand le client a payé, touchez <b>💶 Marquer payée</b>.<br>Pour que votre IBAN apparaisse sur les factures : ⚙️ Mon entreprise, réglages avancés.</p></details>
+  <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👥 Mes clients</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Mon devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
+  <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
+  <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Chiffrage apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
+  <details class="qa"><summary>Comment retrouver mes clients sur un autre appareil ?</summary><p>Chaque appareil garde ses propres données. Pour passer de l'un à l'autre : sur le premier, <b>⚙️ Mon entreprise</b> → <b>💾 Sauvegarder mes données</b>, envoyez-vous le fichier (WhatsApp, email, Drive…). Sur l'autre, <b>📂 Reprendre une sauvegarde</b> et choisissez le fichier. Rien n'est effacé : les devis des deux appareils sont ajoutés ensemble. Les boutons sont aussi en haut de <b>👥 Mes clients</b>.</p></details>
+  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>📋 Liste des travaux</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
+  <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
+  <details class="qa"><summary>Comment enlever une ligne du devis ?</summary><p>Touchez la croix <b>✕</b> à droite de la ligne.</p></details>
+  <details class="qa"><summary>Comment faire un PDF ?</summary><p>Touchez <b>👁 Voir / Imprimer</b>, puis « 🖨 Imprimer / PDF », et choisissez « Enregistrer au format PDF ».</p></details>
+  <details class="qa"><summary>Comment changer les couleurs ?</summary><p>Dans <b>⚙️ Mon entreprise</b>, rubrique « Couleurs de l'application ».</p></details>
+  <details class="qa"><summary>Mes devis sont-ils perdus si je ferme ?</summary><p>Non. Tout reste sur cet appareil, même après l'avoir éteint. Seul un « effacement des données de navigation » ou un changement de navigateur les fait disparaître : <b>faites une sauvegarde 💾 de temps en temps</b> (⚙️ Mon entreprise), c'est votre copie de sécurité. Les devis et factures téléchargés restent aussi dans votre dossier Téléchargements.</p></details>
+  <div class="toolbar"><button class="btn" data-go="p-devis" style="max-width:360px">J'ai compris, je fais mon devis →</button></div>
+</div>
+</section>
+</main>
+
+<div class="preview" id="preview" hidden role="dialog" aria-label="Aperçu du devis">
+  <div class="pv-bar">
+    <button class="btn sm ghost" id="pv-close">← Fermer l'aperçu</button>
+    <span class="pv-t">Aperçu du devis</span>
+    <button class="btn sm ghost" id="pv-print">🖨 Imprimer / PDF</button>
+    <button class="btn sm" id="pv-dl">⬇ Télécharger</button>
+  </div>
+  <iframe id="pv-frame" title="Aperçu du devis"></iframe>
+</div>
+
+<div class="sigm" id="sigm" hidden role="dialog" aria-label="Signature">
+  <div class="sig-box">
+    <h2 id="sig-title" style="margin:0 0 4px;color:var(--ink)">Signature</h2>
+    <p class="sub" id="sig-sub" style="margin:0 0 8px;color:var(--muted)"></p>
+    <input id="sig-name" type="text" placeholder="Votre prénom et nom" hidden>
+    <canvas id="sig-c" aria-label="Cadre de signature"></canvas>
+    <div class="toolbar">
+      <button class="btn danger sm" id="sig-clear">Effacer</button>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="sig-cancel">Annuler</button>
+      <button class="btn sm" id="sig-ok">✓ Valider</button>
+    </div>
+  </div>
+</div>
+
+<div class="sigm" id="mailx" hidden role="dialog" aria-label="Emails pour le client">
+  <div class="sig-box mx-box">
+    <div class="mx-head"><h2>✉️ Emails pour <span id="mx-who"></span></h2><button class="btn ghost sm" id="mx-close">Fermer</button></div>
+    <p class="hint" style="margin:0 0 10px">Choisissez le message. ★ = conseillé pour ce devis.</p>
+    <div id="mx-list" class="mx-list"></div>
+    <label class="f">Objet de l'email<div class="mailrow"><input id="mx-subj" type="text"><button class="btn ghost sm" id="mx-csubj">📋 Copier</button></div></label>
+    <div class="f" style="margin-top:12px">Message <span class="hint" style="font-weight:400">— vous pouvez l'écrire autrement ici avant de le copier</span></div>
+    <div id="mx-body" class="mx-body" contenteditable="true" spellcheck="true" aria-label="Message"></div>
+    <p class="mx-ph" id="mx-ph">✏️ Complétez les passages en jaune avant de copier.</p>
+    <div class="toolbar">
+      <button class="btn sm" id="mx-copy">📋 Copier le message</button>
+      <button class="btn ghost sm" id="mx-to">📋 Copier l'email du client</button>
+      <button class="btn ghost sm" id="mx-plain">Copier en texte simple</button>
+      <button class="btn ghost sm" id="mx-sent" hidden>✓ Noter la relance comme envoyée</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Ensuite : dans votre messagerie, collez l'objet et le message (Ctrl+V), ajoutez le fichier avec le trombone 📎, vérifiez et envoyez.</p>
+  </div>
+</div>
+
+<div class="sigm" id="facm" hidden role="dialog" aria-label="Facture">
+  <div class="sig-box" style="max-height:94vh;overflow:auto">
+    <h2 style="margin:0 0 4px;color:var(--ink)">🧾 Faire la facture</h2>
+    <p class="sub" id="fac-sub" style="margin:0 0 12px;color:var(--muted)"></p>
+    <div class="fields">
+      <label class="f">N° de facture<input id="f-num" type="text"></label>
+      <label class="f">Date de la facture<input id="f-date" type="date"></label>
+      <label class="f">Travaux terminés le<input id="f-exec" type="date"></label>
+      <label class="f">À payer sous<div class="unit"><input id="f-delai" inputmode="numeric"><span>jours</span></div></label>
+    </div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="f-acpt-on"> Le client a déjà versé un acompte</label>
+    <label class="f" id="f-acpt-w" style="max-width:260px">Montant de l'acompte versé<div class="unit"><input id="f-acpt" inputmode="decimal"><span>€</span></div></label>
+    <p id="f-recap" style="margin:12px 0 0;font-size:16px;color:var(--ink)"></p>
+    <div class="toolbar">
+      <button class="btn ghost sm" id="f-cancel">Annuler</button>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="f-view">👁 Voir</button>
+      <button class="btn sm" id="f-dl">⬇ Télécharger la facture</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const CATALOGUE = [
+["Dépannage & diagnostic", "depannage panne urgence recherche defaut disjoncte coupure saute sav reparation", `
+Déplacement + 1re heure de dépannage|forfait|1|0
+Heure de dépannage supplémentaire|h|1|0
+Majoration intervention urgente (soir, week-end, férié)|forfait|1|0
+Recherche de panne / défaut d'isolement|u|1.5|0
+Recherche de court-circuit|u|1.5|0
+Diagnostic complet de l'installation électrique|u|2.5|0
+Remplacement disjoncteur divisionnaire|u|0.5|18
+Remplacement interrupteur différentiel 30 mA 40 A|u|0.75|65
+Remplacement disjoncteur de branchement|u|1|120
+Remplacement prise défectueuse|u|0.5|8
+Remplacement interrupteur défectueux|u|0.5|8
+Remplacement fusible / cartouche|u|0.25|3
+Remplacement contacteur jour/nuit|u|0.75|35
+Remplacement télérupteur|u|0.75|30
+Remplacement minuterie d'escalier|u|0.75|40
+Remplacement thermostat d'ambiance|u|0.75|45
+Remplacement résistance de chauffe-eau|u|1.5|45
+Remplacement thermostat de chauffe-eau|u|1|25
+Réparation câble sectionné (boîte de dérivation)|u|1|15
+Remise en service après sinistre (dégât des eaux, incendie)|forfait|3|50
+Mise en sécurité provisoire (consignation, protection)|forfait|1|15`],
+
+["Mise en sécurité & conformité", "securite conformite norme nfc15100 mise aux normes vetuste terre danger", `
+Mise en sécurité selon diagnostic (logement < 50 m²)|forfait|8|350
+Mise en sécurité selon diagnostic (logement 50 à 100 m²)|forfait|12|550
+Mise en sécurité selon diagnostic (logement > 100 m²)|forfait|16|800
+Création prise de terre (piquet de terre)|u|2|60
+Mesure de la résistance de prise de terre|u|0.5|0
+Liaison équipotentielle principale|u|2|40
+Liaison équipotentielle supplémentaire salle de bain|u|1.5|20
+Remplacement conducteurs non protégés (fils tissu)|ml|0.15|2
+Pose obturateurs / cache-bornes (contacts directs)|u|0.25|3
+Remplacement prises sans terre par prises 2P+T|u|0.5|10
+Pose différentiel 30 mA en tête d'installation|u|1|70
+Mise en conformité salle de bain (volumes)|forfait|4|120
+Suppression matériel vétuste (douilles, interrupteurs porcelaine)|u|0.3|5
+Levée d'anomalies diagnostic immobilier (vente, location)|forfait|6|250
+Repérage et étiquetage des circuits|forfait|1|10`],
+
+["Tableaux & protections", "tableau coffret disjoncteur differentiel protection rangee modulaire parafoudre", `
+Remplacement tableau électrique 1 rangée|u|4|250
+Remplacement tableau électrique 2 rangées|u|6|450
+Remplacement tableau électrique 3 rangées|u|8|650
+Remplacement tableau électrique 4 rangées|u|10|850
+Création tableau divisionnaire (garage, annexe)|u|4|220
+Pose gaine technique logement (GTL)|u|3|180
+Ajout disjoncteur divisionnaire|u|0.5|15
+Ajout interrupteur différentiel 30 mA type AC|u|0.75|55
+Ajout interrupteur différentiel 30 mA type A|u|0.75|85
+Ajout interrupteur différentiel 30 mA type F|u|0.75|120
+Pose parafoudre avec protection associée|u|1|120
+Pose contacteur heures creuses|u|0.75|30
+Pose délesteur|u|1.5|150
+Pose télérupteur modulaire|u|0.5|30
+Pose minuterie modulaire|u|0.5|35
+Pose horloge programmable modulaire|u|0.75|60
+Pose disjoncteur d'abonné|u|1|110
+Pose prise modulaire de tableau|u|0.3|15
+Pose compteur d'énergie divisionnaire (sous-comptage)|u|1|90
+Pose relais / contacteur modulaire|u|0.5|30
+Pose coffret électrique extérieur étanche|u|2|80
+Peignage et repérage complet du tableau|forfait|1.5|15`],
+
+["Disjoncteurs & différentiels", "disjoncteur differentiel inter interrupteur diff id 30ma 300ma type a ac f b hi si s selectif 25a 40a 63a 100a bipolaire 2p 1p+n tetra tetrapolaire 4p 3p+n triphase courbe c d peigne contacteur sectionneur", `
+Interrupteur différentiel 2P 25 A 30 mA type AC|u|0.6|35
+Interrupteur différentiel 2P 40 A 30 mA type AC|u|0.6|40
+Interrupteur différentiel 2P 63 A 30 mA type AC|u|0.6|60
+Interrupteur différentiel 2P 25 A 30 mA type A|u|0.6|70
+Interrupteur différentiel 2P 40 A 30 mA type A|u|0.6|75
+Interrupteur différentiel 2P 63 A 30 mA type A|u|0.6|110
+Interrupteur différentiel 2P 40 A 30 mA type F|u|0.6|120
+Interrupteur différentiel 2P 63 A 30 mA type F|u|0.6|160
+Interrupteur différentiel 2P 40 A 30 mA type Hi / Si (immunisé)|u|0.6|110
+Interrupteur différentiel 2P 63 A 30 mA type Hi / Si (immunisé)|u|0.6|150
+Interrupteur différentiel 2P 40 A 30 mA type B (borne VE, photovoltaïque)|u|0.75|350
+Interrupteur différentiel 2P 63 A 30 mA type B (borne VE, photovoltaïque)|u|0.75|450
+Interrupteur différentiel 2P 63 A 300 mA type S sélectif (tête d'installation)|u|0.75|170
+Interrupteur différentiel tétra 4P 25 A 30 mA type AC|u|1|140
+Interrupteur différentiel tétra 4P 40 A 30 mA type AC|u|1|150
+Interrupteur différentiel tétra 4P 63 A 30 mA type AC|u|1|170
+Interrupteur différentiel tétra 4P 40 A 30 mA type A|u|1|210
+Interrupteur différentiel tétra 4P 63 A 30 mA type A|u|1|240
+Interrupteur différentiel tétra 4P 40 A 30 mA type F|u|1|330
+Interrupteur différentiel tétra 4P 63 A 30 mA type Hi / Si (immunisé)|u|1|300
+Interrupteur différentiel tétra 4P 40 A 30 mA type B|u|1.25|650
+Interrupteur différentiel tétra 4P 63 A 30 mA type B|u|1.25|800
+Interrupteur différentiel tétra 4P 63 A 300 mA type S sélectif|u|1|300
+Interrupteur différentiel tétra 4P 100 A 300 mA type S sélectif|u|1.25|420
+Disjoncteur 1P+N 2 A courbe C|u|0.3|14
+Disjoncteur 1P+N 10 A courbe C|u|0.3|12
+Disjoncteur 1P+N 16 A courbe C|u|0.3|12
+Disjoncteur 1P+N 20 A courbe C|u|0.3|12
+Disjoncteur 1P+N 25 A courbe C|u|0.3|14
+Disjoncteur 1P+N 32 A courbe C|u|0.3|15
+Disjoncteur 1P+N 40 A courbe C|u|0.3|25
+Disjoncteur 1P+N 16 A courbe D|u|0.3|30
+Disjoncteur 1P+N 32 A courbe D|u|0.3|38
+Disjoncteur 1P+N à connexion automatique (embrochable)|u|0.25|22
+Disjoncteur différentiel monobloc 1P+N 16 A 30 mA type A|u|0.4|70
+Disjoncteur différentiel monobloc 1P+N 20 A 30 mA type A|u|0.4|75
+Disjoncteur différentiel monobloc 1P+N 32 A 30 mA type A|u|0.4|80
+Disjoncteur triphasé 3P+N 10 A courbe C|u|0.6|60
+Disjoncteur triphasé 3P+N 16 A courbe C|u|0.6|60
+Disjoncteur triphasé 3P+N 20 A courbe C|u|0.6|65
+Disjoncteur triphasé 3P+N 32 A courbe C|u|0.6|75
+Disjoncteur triphasé 3P+N 40 A courbe C|u|0.6|110
+Disjoncteur triphasé 3P+N 63 A courbe C|u|0.75|150
+Disjoncteur triphasé 3P 16 A courbe D (moteur)|u|0.6|90
+Disjoncteur triphasé 3P 32 A courbe D (moteur)|u|0.6|110
+Disjoncteur triphasé 3P 63 A courbe D (moteur)|u|0.75|190
+Disjoncteur différentiel triphasé 3P+N 32 A 30 mA (bloc Vigi)|u|1|250
+Disjoncteur moteur magnéto-thermique 3P réglable|u|0.75|110
+Disjoncteur boîtier moulé 3P 100 A|u|2|400
+Disjoncteur boîtier moulé 3P 160 A|u|3|600
+Disjoncteur boîtier moulé 3P 250 A|u|4|900
+Disjoncteur d'abonné triphasé 4P 10-60 A 500 mA sélectif|u|1.5|280
+Interrupteur-sectionneur tétra 4P 63 A|u|0.5|60
+Interrupteur-sectionneur tétra 4P 100 A|u|0.75|110
+Contacteur tétrapolaire 4P 25 A|u|0.6|80
+Contacteur tétrapolaire 4P 40 A|u|0.75|120
+Contacteur tétrapolaire 4P 63 A|u|0.75|180
+Parafoudre triphasé type 2 avec protection associée|u|1.25|300
+Peigne d'alimentation monophasé 13 modules|u|0.2|10
+Peigne d'alimentation triphasé 13 modules|u|0.25|25
+Répartiteur / bornier tétrapolaire 125 A|u|0.75|70
+Remplacement tableau électrique triphasé 4 rangées|u|14|1300
+Création tableau triphasé (atelier, garage, local technique)|u|6|450`],
+
+["Prises & circuits", "prise pc circuit specialise courant 16a 20a 32a electromenager cuisine usb", `
+Installation prise 16 A (sur circuit existant)|u|1|15
+Installation prise 16 A en saillie|u|0.75|12
+Installation prise double 16 A|u|1|22
+Installation prise 16 A avec chargeur USB|u|1|35
+Installation prise 16 A étanche extérieure|u|1.25|20
+Création circuit prises 16 A (jusqu'à 8 prises)|u|5|180
+Création circuit spécialisé 20 A (lave-linge, lave-vaisselle, four)|u|2.5|60
+Création circuit spécialisé 32 A (plaque de cuisson)|u|3|90
+Création circuit spécialisé chauffe-eau (avec contacteur)|u|3|80
+Création circuit triphasé 20 A|u|3.5|120
+Pose sortie de câble 32 A (plaque de cuisson)|u|0.75|10
+Pose prise 32 A cuisson|u|1|15
+Pose prise industrielle 2P+T 16/32 A (P17)|u|1.25|40
+Pose prise industrielle 3P+N+T 16/32 A|u|1.5|60
+Déplacement d'une prise existante|u|1|10
+Ajout prise par repiquage (encastrée, avec saignée)|u|1.5|15
+Pose prise en plinthe / goulotte|u|0.75|15
+Pose prise rasoir salle de bain|u|1|35
+Pose prise commandée|u|1|25
+Pose bloc-prises escamotable plan de travail|u|1.5|90
+Pose boîte de sol avec prises (tertiaire)|u|2|120
+Pose colonne de distribution (bureaux)|u|2.5|350
+Pose poste de travail (2 PC + 2 RJ45)|u|1.5|45`],
+
+["Éclairage intérieur", "lumiere luminaire lampe eclairage interrupteur spot led plafonnier applique variateur detecteur", `
+Pose point lumineux + interrupteur simple allumage|u|1.5|35
+Pose point lumineux en va-et-vient|u|2|45
+Pose point lumineux sur télérupteur (3 boutons-poussoirs)|u|3|80
+Pose interrupteur simple|u|0.5|8
+Pose interrupteur va-et-vient|u|0.75|10
+Pose interrupteur double|u|0.75|14
+Pose bouton-poussoir|u|0.5|10
+Pose interrupteur connecté|u|0.75|45
+Pose variateur de lumière|u|0.75|40
+Pose détecteur de présence / mouvement|u|1|45
+Pose luminaire fourni par le client|u|0.75|0
+Pose plafonnier LED|u|0.75|45
+Pose suspension / lustre|u|1|0
+Pose lustre lourd (> 10 kg, avec renfort)|u|2|15
+Pose spot LED encastré|u|0.5|20
+Pose applique murale|u|0.75|35
+Pose réglette LED (cuisine, garage)|u|0.5|25
+Pose ruban LED avec alimentation|ml|0.3|15
+Pose rail d'éclairage|ml|0.5|40
+Pose dalle LED 600 x 600 (faux plafond)|u|0.5|45
+Remplacement tubes fluorescents par tubes LED|u|0.3|15
+Relamping LED (remplacement lampes)|u|0.15|8
+Pose minuterie d'éclairage parties communes|u|2|90
+Pose hublot (cave, parties communes)|u|0.75|30
+Pose luminaire industriel LED grande hauteur (high bay)|u|1|180`],
+
+["Éclairage extérieur", "exterieur jardin facade terrasse projecteur borne lumineuse candelabre parking crepusculaire", `
+Pose applique extérieure|u|1|45
+Pose projecteur LED avec détecteur|u|1.25|55
+Pose borne lumineuse de jardin|u|1.5|90
+Pose spot encastré de sol / terrasse|u|1|60
+Pose guirlande / éclairage de terrasse|ml|0.2|8
+Pose lampadaire / candélabre|u|3|450
+Réalisation massif béton pour candélabre|u|2|60
+Pose interrupteur crépusculaire|u|0.75|35
+Pose horloge astronomique|u|1|90
+Remplacement lanterne d'éclairage public par LED|u|1|350
+Éclairage de parking : mât + projecteur LED|u|4|900
+Pose balisage LED (allée, escalier)|u|0.5|30`],
+
+["Câbles & cheminements", "cable fil gaine goulotte saignee tranchee chemin de cables tube ml metre tirage passage fourreau", `
+Tirage câble 3G1,5 sous gaine encastrée|ml|0.08|1.2
+Tirage câble 3G2,5 sous gaine encastrée|ml|0.08|1.6
+Tirage câble 3G6 sous gaine|ml|0.1|4
+Tirage câble 5G2,5|ml|0.1|3
+Tirage câble 5G6|ml|0.12|7
+Tirage câble 5G10|ml|0.15|11
+Tirage câble 5G16|ml|0.18|17
+Tirage câble 5G25|ml|0.22|26
+Tirage câble U1000 R2V forte section (35 à 95 mm²)|ml|0.3|45
+Tirage câble U1000 R2V très forte section (120 à 240 mm²)|ml|0.45|110
+Tirage câble armé enterré|ml|0.15|12
+Pose gaine ICTA Ø 20|ml|0.05|0.5
+Tirage fils H07V-U dans gaine existante|ml|0.04|0.6
+Pose moulure / goulotte PVC|ml|0.2|6
+Pose goulotte de distribution (bureau)|ml|0.3|25
+Pose tube IRL en apparent|ml|0.15|3
+Pose chemin de câbles dalle perforée|ml|0.3|18
+Pose chemin de câbles en fil|ml|0.25|12
+Pose échelle à câbles|ml|0.45|35
+Saignée murale avec rebouchage|ml|0.3|2
+Saignée dans béton|ml|0.5|3
+Carottage / percement mur épais|u|0.5|5
+Tranchée + fourreau TPC + grillage avertisseur|ml|0.4|6
+Pose fourreau TPC Ø 63 / 90|ml|0.1|3
+Calfeutrement coupe-feu de traversée|u|0.5|25
+Pose boîte de dérivation|u|0.3|4`],
+
+["Câbles, fils & gaines au mètre", "cable fil gaine ml metre longueur r2v u1000 rvfv ar2v h07v h07rn souple rigide icta irl tpc conduit preguide prefile section mm2 3g 4g 5g alu aluminium", `
+Câble U1000 R2V 3G1,5 fourni posé|ml|0.08|0.9
+Câble U1000 R2V 3G2,5 fourni posé|ml|0.08|1.4
+Câble U1000 R2V 3G4 fourni posé|ml|0.09|2.2
+Câble U1000 R2V 3G6 fourni posé|ml|0.1|3.2
+Câble U1000 R2V 3G10 fourni posé|ml|0.12|5.5
+Câble U1000 R2V 3G16 fourni posé|ml|0.14|8.5
+Câble U1000 R2V 4G1,5 fourni posé|ml|0.09|1.2
+Câble U1000 R2V 4G2,5 fourni posé|ml|0.09|1.8
+Câble U1000 R2V 5G1,5 fourni posé|ml|0.1|1.5
+Câble U1000 R2V 5G2,5 fourni posé|ml|0.1|2.3
+Câble U1000 R2V 5G4 fourni posé|ml|0.11|3.6
+Câble U1000 R2V 5G6 fourni posé|ml|0.12|5.2
+Câble U1000 R2V 5G10 fourni posé|ml|0.14|8.5
+Câble U1000 R2V 5G16 fourni posé|ml|0.16|13
+Câble U1000 R2V 5G25 fourni posé|ml|0.2|20
+Câble U1000 R2V 5G35 fourni posé|ml|0.24|28
+Câble U1000 R2V 1x35 (par conducteur)|ml|0.1|6
+Câble U1000 R2V 1x50 (par conducteur)|ml|0.12|8.5
+Câble U1000 R2V 1x95 (par conducteur)|ml|0.15|16
+Câble souple H07RN-F 3G1,5|ml|0.08|1.8
+Câble souple H07RN-F 3G2,5|ml|0.08|2.6
+Câble souple H07RN-F 5G2,5|ml|0.1|4
+Câble souple H07RN-F 5G6|ml|0.12|8
+Câble armé U1000 RVFV 3G6 (enterré)|ml|0.12|7
+Câble armé U1000 RVFV 3G10 (enterré)|ml|0.14|9
+Câble armé U1000 RVFV 5G10 (enterré)|ml|0.15|14
+Câble armé U1000 RVFV 5G16 (enterré)|ml|0.17|20
+Câble aluminium AR2V 4x35|ml|0.15|5
+Câble aluminium AR2V 4x50|ml|0.17|7
+Câble aluminium AR2V 4x95|ml|0.2|11
+Fil rigide H07V-U 1,5 mm² (tirage sous gaine)|ml|0.03|0.25
+Fil rigide H07V-U 2,5 mm² (tirage sous gaine)|ml|0.03|0.35
+Fil rigide H07V-R 6 mm²|ml|0.035|0.8
+Fil rigide H07V-R 10 mm²|ml|0.04|1.3
+Fil rigide H07V-R 16 mm²|ml|0.045|2
+Fil rigide H07V-R 25 mm²|ml|0.05|3.2
+Fil souple H07V-K 1,5 mm² (câblage tableau)|ml|0.03|0.3
+Fil souple H07V-K 2,5 mm² (câblage tableau)|ml|0.03|0.45
+Fil souple H07V-K 6 mm²|ml|0.035|1
+Fil souple H07V-K 10 mm²|ml|0.04|1.6
+Fil souple H07V-K 16 mm²|ml|0.045|2.4
+Fil souple H07V-K 25 mm²|ml|0.05|3.8
+Fil souple H07V-K 35 mm²|ml|0.06|5.2
+Gaine ICTA Ø 16|ml|0.04|0.35
+Gaine ICTA Ø 25|ml|0.05|0.7
+Gaine ICTA Ø 32|ml|0.06|1
+Gaine ICTA Ø 40|ml|0.07|1.5
+Gaine ICTA préfilée 3G1,5 Ø 16|ml|0.06|1.4
+Gaine ICTA préfilée 3G2,5 Ø 20|ml|0.06|1.9
+Gaine ICTA préfilée 2x1,5 (commande, va-et-vient) Ø 16|ml|0.06|1.1
+Conduit IRL Ø 16 en apparent|ml|0.12|1.5
+Conduit IRL Ø 20 en apparent|ml|0.12|1.8
+Conduit IRL Ø 25 en apparent|ml|0.14|2.5
+Conduit IRL Ø 32 en apparent|ml|0.15|3.5
+Gaine TPC Ø 40 (enterrée)|ml|0.08|1.5
+Gaine TPC Ø 63 (enterrée)|ml|0.09|2
+Gaine TPC Ø 90 (enterrée)|ml|0.1|3
+Gaine TPC Ø 110 (enterrée)|ml|0.11|4
+Gaine TPC Ø 160 (enterrée)|ml|0.13|7
+Moulure PVC 20x12|ml|0.15|2
+Goulotte PVC 60x40 avec couvercle|ml|0.25|9`],
+
+["Rénovation & installation complète", "renovation complete neuf maison appartement logement m2 refection studio t2 t3 t4 cuisine salle de bain", `
+Rénovation électrique complète appartement (au m²)|m²|1|45
+Rénovation électrique complète maison (au m²)|m²|1.1|50
+Installation électrique neuve maison individuelle (au m²)|m²|0.9|40
+Rénovation électrique complète studio|forfait|30|1600
+Rénovation électrique complète T2|forfait|40|2200
+Rénovation électrique complète T3|forfait|55|3000
+Rénovation électrique complète T4 / T5|forfait|70|4000
+Installation électrique cuisine complète|forfait|12|450
+Installation électrique salle de bain complète|forfait|8|300
+Installation électrique garage / atelier|forfait|8|350
+Installation électrique combles aménagés|forfait|10|400
+Installation électrique extension / véranda|forfait|8|300
+Installation électrique local commercial (au m²)|m²|0.8|45
+Dépose de l'ancienne installation|forfait|4|0
+Installation de chantier (coffret provisoire)|forfait|3|250`],
+
+["Chauffage & eau chaude", "chauffage radiateur convecteur seche serviette plancher chauffant chauffe eau ballon cumulus thermostat pac fil pilote", `
+Fourniture et pose radiateur à inertie 1500 W|u|2|450
+Fourniture et pose convecteur 1000 W|u|1.5|90
+Pose radiateur fourni par le client|u|1.5|0
+Fourniture et pose sèche-serviettes électrique|u|2|250
+Pose sortie de câble avec fil pilote|u|0.75|8
+Création circuit radiateur|u|2|40
+Plancher chauffant électrique (au m²)|m²|0.5|45
+Plafond rayonnant électrique (au m²)|m²|0.6|55
+Pose gestionnaire d'énergie / programmateur fil pilote|u|2|180
+Pose thermostat d'ambiance programmable|u|1|90
+Pose thermostat connecté|u|1.5|180
+Remplacement chauffe-eau électrique 100 L|u|3|350
+Remplacement chauffe-eau électrique 200 L|u|3.5|500
+Remplacement chauffe-eau électrique 300 L|u|4|650
+Raccordement chauffe-eau thermodynamique|u|3|80
+Raccordement électrique pompe à chaleur|u|3|120
+Raccordement électrique chaudière|u|1.5|30
+Dépose et évacuation d'anciens radiateurs|u|0.5|0
+Entretien / détartrage chauffe-eau électrique|u|1.5|25`],
+
+["Ventilation, clim & électroménager", "vmc ventilation extracteur clim climatisation hotte raccordement four plaque lave volet", `
+Fourniture et pose VMC simple flux autoréglable|u|4|250
+Fourniture et pose VMC simple flux hygroréglable|u|5|400
+Fourniture et pose VMC double flux|u|12|2200
+Remplacement moteur de VMC|u|2|180
+Pose extracteur d'air salle de bain|u|1.5|60
+Pose bouche d'extraction|u|0.5|25
+Raccordement électrique climatisation (circuit dédié)|u|3|90
+Raccordement hotte aspirante|u|1|15
+Raccordement plaque de cuisson|u|0.75|0
+Raccordement four / lave-vaisselle / lave-linge|u|0.5|0
+Raccordement volet roulant / store électrique|u|1|15`],
+
+["Bornes de recharge (IRVE)", "borne recharge voiture vehicule electrique ve irve wallbox green up parking", `
+Fourniture et pose prise renforcée 3,7 kW|u|3|180
+Fourniture et pose borne de recharge 7,4 kW monophasée|u|5|950
+Fourniture et pose borne de recharge 11 kW triphasée|u|6|1300
+Fourniture et pose borne de recharge 22 kW triphasée|u|7|1800
+Borne double 2 x 22 kW (parking entreprise)|u|10|4500
+Borne de recharge rapide DC 50 kW|u|24|25000
+Borne en copropriété (raccordement individuel)|u|8|1300
+Pré-équipement parking collectif (par point de charge)|u|2|250
+Pose gestionnaire de charge / délestage dynamique|u|2|350
+Pose pied / support de borne|u|1.5|250
+Mise en service, paramétrage et badges|forfait|1|0`],
+
+["Photovoltaïque & stockage", "solaire photovoltaique panneau onduleur batterie autoconsommation kwc ombriere", `
+Installation photovoltaïque 3 kWc en autoconsommation|forfait|24|4500
+Installation photovoltaïque 6 kWc|forfait|36|8000
+Installation photovoltaïque 9 kWc|forfait|48|11500
+Pose panneau photovoltaïque|u|1.5|180
+Pose micro-onduleur|u|0.5|160
+Pose onduleur central|u|3|1200
+Pose batterie de stockage 5 kWh|u|4|3500
+Coffret de protection AC / DC|u|2|300
+Raccordement au réseau (démarches + mise en service)|forfait|4|0
+Centrale photovoltaïque toiture tertiaire (au kWc)|kWc|6|950
+Ombrière photovoltaïque de parking (au kWc)|kWc|8|1400
+Installation kit solaire prêt-à-brancher|u|2|600`],
+
+["Réseau, VDI & télécom", "rj45 ethernet internet fibre telephone tv antenne reseau informatique vdi wifi baie brassage coaxial", `
+Pose prise RJ45 cat. 6|u|0.75|20
+Pose prise TV|u|0.75|15
+Pose prise téléphone|u|0.5|10
+Pose coffret de communication grade 2 TV|u|3|250
+Pose baie de brassage 19"|u|4|800
+Pose panneau de brassage 24 ports|u|2|90
+Raccordement port RJ45 sur panneau|u|0.3|3
+Tirage câble réseau cat. 6 / 6A|ml|0.05|1
+Tirage fibre optique intérieure|ml|0.06|1.5
+Raccordement / soudure fibre optique|u|0.5|15
+Recette et certification de lien cuivre|u|0.2|0
+Pose borne Wi-Fi / point d'accès|u|1|180
+Installation antenne TNT|u|3|120
+Installation parabole satellite|u|3|150
+Pose répartiteur / amplificateur TV|u|1|60
+Raccordement box internet / déport|u|1|20`],
+
+["RJ45, prises réseau & baies de brassage", "rj45 reseau ethernet informatique noyau keystone module plastron boitier encastrement saillie cordon brassage baie coffret 19 10 pouces u panneau switch cat6 cat6a cat7 ftp utp sftp grade fibre tiroir optique", `
+Câble réseau cat. 6 U/UTP au mètre|ml|0.04|0.45
+Câble réseau cat. 6 F/UTP au mètre|ml|0.04|0.6
+Câble réseau cat. 6A S/FTP au mètre|ml|0.045|1.1
+Câble réseau cat. 7 S/FTP au mètre|ml|0.05|1.5
+Câble coaxial TV 17 VaTC au mètre|ml|0.04|0.8
+Prise RJ45 cat. 6A blindée complète (mécanisme + plaque)|u|0.75|30
+Double prise RJ45 cat. 6 complète|u|0.9|35
+Noyau / module RJ45 keystone cat. 6|u|0.15|6
+Noyau / module RJ45 keystone cat. 6A blindé|u|0.2|12
+Plastron 45x45 pour noyau RJ45 (1 ou 2 ports)|u|0.1|4
+Module RJ45 45x45 double pour goulotte|u|0.4|18
+Boîtier d'encastrement simple (prise RJ45)|u|0.3|1.5
+Boîtier d'encastrement double|u|0.4|3
+Boîte d'encastrement pour cloison placo|u|0.25|1.2
+Boîtier RJ45 en saillie 1 ou 2 ports|u|0.4|8
+Fiche RJ45 mâle à sertir|u|0.1|1
+Cordon de brassage RJ45 cat. 6 (0,5 à 2 m)|u|0.05|3
+Cordon de brassage RJ45 cat. 6A (0,5 à 2 m)|u|0.05|5
+Coffret réseau 10 pouces 6U|u|2|150
+Baie de brassage murale 19 pouces 9U|u|3|230
+Baie de brassage murale 19 pouces 12U|u|3|280
+Baie de brassage murale 19 pouces 15U|u|4|350
+Baie de brassage au sol 19 pouces 22U|u|5|600
+Baie de brassage au sol 19 pouces 42U|u|6|1100
+Panneau de brassage 12 ports cat. 6|u|1.2|50
+Panneau de brassage 24 ports cat. 6A blindé|u|2.5|180
+Panneau de brassage 48 ports cat. 6|u|4|200
+Panneau de brassage nu 24 ports (pour noyaux keystone)|u|1|40
+Passe-câbles / guide-cordons 1U|u|0.3|18
+Bandeau de prises électriques 19 pouces 8 prises|u|0.5|60
+Étagère 19 pouces|u|0.3|30
+Ventilation de toit de baie|u|1|90
+Switch réseau 8 ports|u|0.5|40
+Switch réseau 24 ports en rack|u|1.5|250
+Switch PoE 8 ports|u|0.75|120
+Brassage d'un port (cordon + repérage)|u|0.1|3
+Repérage / étiquetage d'une prise ou d'un port|u|0.05|0.5
+Tiroir optique 19 pouces 12 fibres|u|2|150
+Prise terminale optique (PTO)|u|1|30
+Coffret de communication grade 3TV|u|4|450`],
+
+["Triphasé : prises & circuits", "triphase tri 400v 3p+n prise industrielle p17 maréchal atelier machine moteur pompe compresseur four professionnel", `
+Création circuit triphasé 400 V en 5G2,5 (jusqu'à 15 m)|u|4|120
+Création circuit triphasé 400 V en 5G6 (jusqu'à 15 m)|u|5|220
+Création circuit triphasé 400 V en 5G10 (jusqu'à 15 m)|u|6|330
+Prise triphasée 3P+N+T 20 A encastrée|u|1.5|45
+Prise triphasée 3P+N+T 32 A encastrée|u|1.5|65
+Prise industrielle P17 3P+N+T 16 A|u|1.2|35
+Prise industrielle P17 3P+N+T 32 A|u|1.2|55
+Prise industrielle P17 3P+N+T 63 A|u|1.5|120
+Coffret prises de chantier / atelier triphasé|u|3|350
+Raccordement appareil triphasé (four pro, compresseur, pompe)|u|1.5|20
+Passage du monophasé au triphasé (côté installation)|forfait|8|450
+Équilibrage des phases du tableau|forfait|2|0`],
+
+["Interphonie & contrôle d'accès", "interphone visiophone portier digicode badge controle acces gache serrure ventouse platine", `
+Fourniture et pose visiophone (maison)|u|3|250
+Fourniture et pose interphone audio|u|2|120
+Interphonie collective : platine de rue|u|6|1200
+Interphonie collective : poste intérieur (par logement)|u|1|90
+Pose clavier à code / digicode|u|2|150
+Pose lecteur de badges|u|2|250
+Pose gâche électrique|u|1.5|80
+Pose ventouse électromagnétique|u|1.5|120
+Pose bouton de sortie / bris de glace|u|0.75|40
+Centrale de contrôle d'accès|u|4|900
+Programmation des badges et paramétrage|forfait|1|0
+Alimentation porte automatique|u|2|60`],
+
+["Alarme & vidéosurveillance", "alarme intrusion camera video surveillance detecteur sirene enregistreur fumee daaf co", `
+Fourniture et pose centrale d'alarme sans fil|u|3|450
+Pose détecteur de mouvement|u|0.5|50
+Pose détecteur d'ouverture|u|0.4|35
+Pose sirène intérieure / extérieure|u|1|90
+Pose caméra IP|u|1.5|180
+Pose enregistreur vidéo NVR|u|2|300
+Tirage câble pour caméra|ml|0.06|1
+Système de vidéosurveillance 4 caméras|forfait|10|1200
+Paramétrage et accès à distance (smartphone)|forfait|1.5|0
+Pose détecteur de fumée (DAAF)|u|0.25|20
+Pose détecteur de monoxyde de carbone|u|0.25|35`],
+
+["Sécurité incendie", "incendie ssi baes baeh desenfumage alarme securite erp detection evacuation issue secours", `
+Pose BAES d'évacuation|u|0.75|60
+Pose BAES d'ambiance / anti-panique|u|0.75|75
+Pose BAEH (habitation)|u|0.75|45
+Pose télécommande de mise au repos BAES|u|1|120
+Remplacement batterie de BAES|u|0.3|20
+Pose équipement d'alarme incendie type 4|u|2|180
+Pose déclencheur manuel|u|0.75|40
+Pose diffuseur sonore / flash|u|0.75|60
+Pose détecteur optique de fumée (SSI)|u|0.75|60
+Centrale SSI catégorie A|u|16|4500
+Tirage câble résistant au feu CR1 / C1|ml|0.08|3
+Asservissement porte coupe-feu (ventouse)|u|2|150
+Commande de désenfumage / coffret relais|u|3|300
+Vérification annuelle de l'éclairage de sécurité|forfait|2|0`],
+
+["Domotique & automatismes", "domotique connecte volet roulant portail motorisation automatisme store knx garage", `
+Motorisation volet roulant existant|u|2|180
+Pose interrupteur de volet roulant|u|0.5|20
+Centralisation des volets roulants|forfait|3|150
+Motorisation portail battant|u|5|550
+Motorisation portail coulissant|u|5|600
+Motorisation porte de garage|u|4|450
+Pose box domotique|u|2|250
+Pose micromodule domotique encastré|u|0.75|50
+Programmation / scénarios domotiques|forfait|2|0
+Installation KNX (par point de commande)|u|1.5|150
+Raccordement store banne électrique|u|1.5|20
+Raccordement électrovannes d'arrosage|u|1|20`],
+
+["Tertiaire & industrie : distribution", "tgbt armoire distribution tertiaire industriel canalis gaine a barres triphase puissance bureaux entrepot erp m2 colonne", `
+Fourniture et pose TGBT jusqu'à 250 A|u|24|6000
+Fourniture et pose TGBT 400 à 630 A|u|40|15000
+Fourniture et pose TGBT 800 à 1600 A|u|80|35000
+Armoire divisionnaire d'étage|u|12|2500
+Coffret divisionnaire (petit tertiaire)|u|6|900
+Disjoncteur boîtier moulé 100 à 250 A|u|2|600
+Disjoncteur ouvert 630 à 1600 A|u|6|6000
+Inverseur de sources normal / secours|u|8|3000
+Gaine à barres (canalisation préfabriquée)|ml|0.8|180
+Boîte de dérivation sur gaine à barres|u|1|250
+Colonne montante (par niveau)|u|6|800
+Batterie de compensation d'énergie réactive|u|6|3500
+Centrale de mesure / analyseur de réseau|u|2|600
+Installation électrique plateau de bureaux (au m²)|m²|0.6|38
+Installation électrique entrepôt / atelier (au m²)|m²|0.3|20
+Installation électrique surface commerciale (au m²)|m²|0.5|35
+Installation électrique établissement de santé (au m²)|m²|1.2|75
+Installation électrique établissement scolaire (au m²)|m²|0.7|45
+Installation électrique hôtel (par chambre)|u|10|600`],
+
+["HTA, secours & onduleurs", "hta haute tension poste transformateur groupe electrogene onduleur ups secours batterie cellule", `
+Poste de transformation HTA/BT préfabriqué 400 kVA|u|60|45000
+Poste de transformation HTA/BT 1000 kVA|u|90|75000
+Cellule HTA (arrivée / protection)|u|16|12000
+Transformateur sec 630 kVA|u|16|22000
+Consignation / déconsignation HTA|forfait|4|0
+Maintenance de poste HTA|forfait|8|300
+Groupe électrogène 20 kVA|u|16|12000
+Groupe électrogène 100 kVA|u|30|35000
+Groupe électrogène 500 kVA|u|60|120000
+Onduleur (UPS) 3 kVA|u|2|1200
+Onduleur (UPS) 20 kVA triphasé|u|8|9000
+Onduleur (UPS) 100 kVA|u|24|35000
+Remplacement des batteries d'onduleur|lot|4|1500
+Essai de basculement sur source de secours|forfait|3|0`],
+
+["Établissements de santé", "hopital hospitalier clinique ehpad medical bloc operatoire it medical appel malade sante chambre patient", `
+Tableau IT médical (transformateur d'isolement + CPI)|u|24|9000
+Contrôleur permanent d'isolement (CPI)|u|3|1500
+Report d'alarme IT médical|u|2|400
+Prise de courant médicale (réseau secouru, détrompée)|u|1|35
+Gaine tête de lit (par chambre)|u|4|1200
+Raccordement bras plafonnier / colonne de bloc opératoire|u|8|200
+Raccordement scialytique de bloc opératoire|u|6|100
+Système d'appel malade (par chambre)|u|3|450
+Centrale d'appel malade / infirmière|u|12|4000
+Éclairage chambre patient (lecture, veilleuse, examen)|u|3|350
+Prise équipotentielle (salle à usage médical)|u|0.75|30
+Liaison équipotentielle salle à usage médical|u|4|150
+Alimentation dédiée salle de radiologie|u|16|2500
+Contrôle annuel IT médical et réseaux secourus|forfait|8|0`],
+
+["Industrie : moteurs & automatismes", "moteur variateur automate api machine industriel pompe armoire commande arret urgence capteur", `
+Raccordement moteur triphasé|u|1.5|30
+Démarreur moteur (contacteur + relais thermique)|u|2|180
+Variateur de vitesse jusqu'à 7,5 kW|u|4|900
+Variateur de vitesse 11 à 45 kW|u|8|3500
+Démarreur progressif|u|3|800
+Armoire de commande / automatisme (par départ)|u|6|500
+Automate programmable (fourniture + câblage)|u|12|1800
+Programmation automate|h|1|0
+Pose arrêt d'urgence coup de poing|u|1|60
+Pose capteur / détecteur industriel|u|0.75|80
+Raccordement machine-outil|u|3|60
+Pose coffret de prises industrielles|u|2.5|350
+Raccordement pompe de relevage|u|2|60
+Raccordement pompe / surpresseur|u|2|60
+Éclairage d'atelier LED (au m²)|m²|0.08|12`],
+
+["Contrôles, mesures & documents", "controle mesure verification consuel doe plan schema attestation rapport thermographie isolement maintenance", `
+Constitution du dossier Consuel (attestation de conformité)|forfait|2|0
+Accompagnement visite Consuel|forfait|2|0
+Mesures d'isolement et de continuité|forfait|1.5|0
+Test des dispositifs différentiels|forfait|1|0
+Thermographie infrarouge des tableaux|u|1|0
+Réalisation du schéma unifilaire|forfait|3|0
+Plans d'exécution / DOE|forfait|8|0
+Note de calcul (sections, sélectivité)|forfait|4|0
+Levée de réserves du bureau de contrôle|forfait|4|0
+Visite de maintenance annuelle|forfait|4|0
+Vérification installation électrique tertiaire|forfait|4|0
+Étiquetage réglementaire (tableaux, câbles)|forfait|2|20`],
+
+["Branchement & raccordement", "branchement raccordement enedis compteur linky coffret coupe circuit puissance triphase monophase", `
+Pose coffret de branchement / coupe-circuit principal|u|3|250
+Liaison souterraine coffret – tableau|ml|0.3|12
+Tranchée et liaison coffret – tableau (jusqu'à 30 m)|forfait|8|300
+Pose platine / panneau de comptage|u|1.5|80
+Passage monophasé en triphasé (partie privative)|forfait|6|350
+Augmentation de puissance (adaptation du tableau)|forfait|2|60
+Démarches de raccordement Enedis|forfait|2|0
+Branchement provisoire de chantier (coffret forain)|u|2|450
+Séparation de compteurs (division de logements)|u|8|600`],
+
+["Extérieur, piscine & dépendances", "piscine jardin abri garage portail exterieur spa jacuzzi pompe filtration dependance", `
+Alimentation électrique abri de jardin / dépendance|forfait|6|250
+Alimentation électrique portail (câble enterré)|forfait|4|150
+Coffret électrique piscine (filtration + éclairage)|u|4|450
+Raccordement pompe de filtration piscine|u|1.5|20
+Pose projecteur LED de piscine|u|2|250
+Pose transformateur d'éclairage piscine 12 V|u|1|120
+Alimentation spa / jacuzzi (circuit dédié)|u|4|200
+Pose prise extérieure sur piquet|u|1.5|60
+Raccordement pompe à chaleur de piscine|u|2|80`],
+
+["Main-d'œuvre, location & divers", "heure main oeuvre journee astreinte nacelle location evacuation dechets nettoyage frais etude reunion", `
+Heure de main-d'œuvre électricien|h|1|0
+Heure d'aide / apprenti (60 % du taux)|h|0.6|0
+Journée de main-d'œuvre électricien (7 h)|jour|7|0
+Heure de nuit / week-end (majorée 50 %)|h|1.5|0
+Astreinte|forfait|2|0
+Location nacelle (journée)|jour|0|250
+Location échafaudage roulant (journée)|jour|0|80
+Location mini-pelle (journée)|jour|0|250
+Évacuation des déchets / gravats|forfait|1|60
+Recyclage DEEE (matériel déposé)|forfait|0.5|30
+Nettoyage de fin de chantier|forfait|1|0
+Petites fournitures et consommables|forfait|0|25
+Études et conception|h|1|0
+Réunion / coordination de chantier|h|1|0
+Mise en service et essais|forfait|2|0
+Formation de l'utilisateur|h|1|0`]
+];
+const MY_CAT = "Mes travaux ajoutés";
+const UNITES = ["u", "forfait", "h", "jour", "ml", "m²", "lot", "kWc", "ens."];
+const THEME_ACCENT = { marine: "#0b2545", vert: "#1f4d3a", ardoise: "#334155", sombre: "#0b2545" };
+
+/* ================= Utilitaires ================= */
+const $ = id => document.getElementById(id);
+const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+const num = v => { const n = parseFloat(String(v ?? "").replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
+const isBlank = v => v == null || String(v).trim() === "";
+const eur = n => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n || 0);
+const nf = (n, d = 2) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: d }).format(n || 0);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nl2br = s => esc(s).replace(/\n/g, "<br>");
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const fmtDate = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
+const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const load = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let toastT;
+function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.className = "on" + (err ? " err" : ""); clearTimeout(toastT); toastT = setTimeout(() => t.className = "", 2400); }
+
+/* ================= Pages ================= */
+function go(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id));
+  if (id === "p-liste") { fillSelects(); renderCatalogue(); }
+  if (id === "p-clients") { renderClients(); bkInfo(); }
+  if (id === "p-entreprise") bkInfo();
+  if (id === "p-devis") { renderLines(); $("first-banner").hidden = !!profil.nom.trim(); }
+  scrollTo(0, 0);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
+/* ================= Couleurs ================= */
+let theme = load("cep_theme", "marine");
+function setTheme(t) {
+  theme = THEME_ACCENT[t] ? t : "marine";
+  document.documentElement.dataset.theme = theme;
+  document.querySelectorAll(".th").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--head").trim();
+  save("cep_theme", theme);
+}
+document.querySelectorAll(".th").forEach(b => b.onclick = () => setTheme(b.dataset.theme));
+setTheme(theme);
+
+/* ================= Profil ================= */
+const DEFAULT_MENTIONS = [
+  "Devis gratuit.",
+  "Paiement du solde à réception de la facture, par virement ou chèque.",
+  "En cas de retard de paiement : pénalités au taux de 3 fois le taux d'intérêt légal ; pour les professionnels, indemnité forfaitaire de 40 € pour frais de recouvrement.",
+  "Travaux réalisés conformément à la norme NF C 15-100.",
+  "Tout travail supplémentaire non prévu au présent devis fera l'objet d'un devis complémentaire.",
+  "Contrat conclu hors établissement : le client dispose d'un délai de rétractation de 14 jours (art. L221-18 du Code de la consommation)."
+].join("\n");
+const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", assur: "", logo: "", taux: 48, maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
+let profil = Object.assign({}, DEFAULT_PROFIL, load("cep_profil", {}));
+const taux = () => num(profil.taux);
+const maj = () => num(profil.maj) / 100;
+
+/* ================= Liste des travaux ================= */
+let over = load("cep_over", {});
+let hidden = load("cep_hidden", []);
+let custom = load("cep_custom", []);
+let usage = load("cep_usage", {});
+// Reprise des anciennes versions (prix unique « p ») : il devient la main-d'œuvre
+custom.forEach(c => { if (c.mo === undefined) { c.mo = isBlank(c.p) ? null : Math.max(0, num(c.p) - num(c.f)); delete c.p; } c.cat = MY_CAT; });
+Object.values(over).forEach(o => { if ("p" in o) delete o.p; });
+const BASE = [], CATS = [];
+CATALOGUE.forEach(([cat, kw, txt]) => {
+  const ci = CATS.push(cat) - 1;
+  const rows = txt.trim().split("\n");
+  rows.forEach((line, pos) => {
+    const [nom, unite, h, f] = line.split("|").map(s => s.trim());
+    const pop = (CATALOGUE.length - ci) * 0.5 + (1 - pos / rows.length) * 6;
+    BASE.push({ id: "b:" + norm(nom).replace(/[^a-z0-9]+/g, "-"), cat, kw, nom, unite, h: +h, f: +f, mo: null, pop });
+  });
+});
+let CAT = [];
+function buildCatalogue() {
+  const hid = new Set(hidden);
+  CAT = custom.map(c => Object.assign({ kw: "", mine: true, pop: 10, h: 0, f: 0, mo: null, cat: MY_CAT }, c))
+    .concat(BASE.filter(b => !hid.has(b.id)).map(b => Object.assign({}, b, over[b.id] || {}, { mod: !!over[b.id] })));
+  CAT.forEach(it => { it.nn = norm(it.nom); it.cn = norm(it.cat); it.hay = norm(it.cat + " " + it.kw); });
+}
+const byId = id => CAT.find(x => x.id === id);
+const allCats = () => (custom.length ? [MY_CAT] : []).concat(CATS);
+// Prix proposés : main-d'œuvre = heures × prix de l'heure ; matériel = prix du matériel (+ majoration éventuelle)
+const itemMO = it => isBlank(it.mo) ? r2(num(it.h) * taux()) : num(it.mo);
+const itemF = it => r2(num(it.f) * (1 + maj()));
+
+/* Recherche : chaque mot tapé doit correspondre ; priorité au début des mots */
+const SYN = { pc: "prise", id: "differentiel", interdiff: "differentiel", ve: "borne", irve: "borne", wallbox: "borne", clim: "climatisation", cumulus: "chauffe", ballon: "chauffe", ups: "onduleur", lumiere: "eclairage", ssi: "incendie", ge: "groupe", td: "divisionnaire" };
+function wordStart(s, t) { let i = s.indexOf(t); while (i !== -1) { if (i === 0 || !/[a-z0-9]/.test(s[i - 1])) return i; i = s.indexOf(t, i + 1); } return -1; }
+function tokens(q) { return norm(q).split(/[^a-z0-9²]+/).filter(Boolean); }
+function tokScore(it, t) {
+  let s;
+  if (it.nn.startsWith(t)) s = 51;
+  else if (wordStart(it.nn, t) >= 0) s = 50;
+  else if (t.length > 1 && it.nn.includes(t)) s = 20;
+  else if (wordStart(it.hay, t) >= 0 || (t.length > 2 && it.hay.includes(t))) s = 5;
+  else return -1;
+  if (wordStart(it.cn, t) >= 0) s += 10;
+  if (wholeWord(it.nn, t)) s += 7;   // mot exact (ex. « type a » avant « type ac »)
+  return s;
+}
+function wholeWord(s, t) {
+  let i = s.indexOf(t);
+  while (i !== -1) {
+    if ((i === 0 || !/[a-z0-9]/.test(s[i - 1])) && !/[a-z0-9]/.test(s[i + t.length] || "")) return true;
+    i = s.indexOf(t, i + 1);
+  }
+  return false;
+}
+function scoreItem(it, toks) {
+  let s = 0;
+  for (const t of toks) {
+    const best = Math.max(tokScore(it, t), SYN[t] ? tokScore(it, SYN[t]) : -1);
+    if (best < 0) return -1;
+    s += best;
+  }
+  for (let i = 1; i < toks.length; i++) if (wholeWord(it.nn, toks[i - 1] + " " + toks[i])) s += 8;   // mots qui se suivent (ex. « type a »)
+  return s + it.pop + Math.min((usage[it.id] || 0) * 4, 40) + (it.mine ? 8 : 0);
+}
+function search(q, cat, limit = 40) {
+  const toks = tokens(q);
+  const list = cat ? CAT.filter(it => it.cat === cat) : CAT;
+  if (!toks.length) return list.slice(0, limit);
+  return list.map(it => [scoreItem(it, toks), it]).filter(x => x[0] >= 0)
+    .sort((a, b) => b[0] - a[0] || a[1].nom.length - b[1].nom.length).slice(0, limit).map(x => x[1]);
+}
+function highlight(name, toks) {
+  const n = norm(name);
+  if (n.length !== name.length || !toks.length) return esc(name);
+  const mark = new Array(name.length).fill(false);
+  toks.concat(toks.map(t => SYN[t]).filter(Boolean)).forEach(t => { let i = wordStart(n, t); if (i < 0) i = n.indexOf(t); if (i >= 0) for (let k = i; k < i + t.length; k++) mark[k] = true; });
+  let out = "", open = false;
+  for (let i = 0; i < name.length; i++) {
+    if (mark[i] && !open) { out += "<b>"; open = true; }
+    if (!mark[i] && open) { out += "</b>"; open = false; }
+    out += esc(name[i]);
+  }
+  return out + (open ? "</b>" : "");
+}
+
+/* ================= Devis en cours ================= */
+let draft = load("cep_devis3", null);
+let lines = [];   // {id, nom, unite, q, mo, f, h, client}
+let tva = 10;
+function nextNumber() {
+  const y = new Date().getFullYear();
+  let c = load("cep_compteur", { y, n: 0 });
+  if (c.y !== y) c = { y, n: 0 };
+  let n;   // jamais deux fois le même numéro (même après une reprise de sauvegarde)
+  do { c.n++; n = `DEV-${y}-${String(c.n).padStart(4, "0")}`; } while (typeof suivi !== "undefined" && suivi.some(r => r.num === n));
+  save("cep_compteur", c);
+  return n;
+}
+function compute() {
+  let moT = 0, fT = 0;
+  const lignes = lines.map(l => {
+    const q = num(l.q), mo = num(l.mo), f = l.client ? 0 : num(l.f);
+    const tMo = r2(mo * q), tF = r2(f * q);
+    moT += tMo; fT += tF;
+    return { lib: l.nom.trim() || "Travaux", qte: q, unite: l.unite, mo, f, client: !!l.client, total: r2(tMo + tF) };
+  });
+  moT = r2(moT); fT = r2(fT);
+  const ht = r2(moT + fT), tvaAmt = r2(ht * tva / 100);
+  return { lignes, moT, fT, ht, tvaAmt, ttc: r2(ht + tvaAmt) };
+}
+function render() {
+  const c = compute();
+  $("r-mo").textContent = eur(c.moT);
+  $("r-f").textContent = eur(c.fT);
+  $("r-ht").textContent = eur(c.ht);
+  $("r-tva").textContent = eur(c.tvaAmt);
+  $("r-ttc").textContent = eur(c.ttc);
+  document.querySelectorAll("#lines .ln").forEach((el, i) => { const lg = c.lignes[i]; if (lg) el.querySelector(".ln-tot b").textContent = eur(lg.total); });
+  const nClient = lines.filter(l => l.client).length, all = $("allmat");
+  $("allmat-w").hidden = !lines.length;
+  all.checked = lines.length > 0 && nClient === lines.length;
+  all.indeterminate = nClient > 0 && nClient < lines.length;
+  saveDraft();
+}
+
+/* ================= Lignes ================= */
+function renderLines() {
+  const box = $("lines");
+  if (!lines.length) {
+    box.innerHTML = `<div class="empty">Aucun travail pour l'instant.<br>Tapez quelques lettres dans la case de l'étape 1.</div>`;
+  } else {
+    box.innerHTML = lines.map((l, i) => `<div class="ln" data-i="${i}">
+      <div class="ln-top"><span class="ln-n">${i + 1}</span><input class="ln-nom" data-k="nom" value="${esc(l.nom)}" placeholder="Écrivez le travail (ex. : Mise en service)" aria-label="Nom du travail"><button class="ln-del" data-a="del" aria-label="Enlever cette ligne" title="Enlever cette ligne">✕</button></div>
+      <div class="ln-body">
+        <div class="qty-w">Quantité<div class="qty"><button data-a="minus" aria-label="Moins">−</button><input data-k="q" inputmode="decimal" value="${esc(nf(l.q, 3))}" aria-label="Quantité"><button data-a="plus" aria-label="Plus">+</button><span class="u">${esc(l.unite)}</span></div></div>
+        <label class="f price">Main-d'œuvre${num(l.q) !== 1 ? " (à l'unité)" : ""}<div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(l.mo, 2))}"><span>€</span></div></label>
+        <label class="f price">Matériel${num(l.q) !== 1 ? " (à l'unité)" : ""}<div class="unit"><input data-k="f" inputmode="decimal" value="${l.client ? "" : esc(nf(l.f, 2))}" placeholder="${l.client ? "Par le client" : "0"}" ${l.client ? "disabled" : ""}><span>€</span></div></label>
+        <div class="ln-tot"><small>Total HT</small><b></b></div>
+      </div>
+      <div class="ln-foot">
+        <label class="chk small"><input type="checkbox" data-k="client" ${l.client ? "checked" : ""}> Matériel fourni par le client</label>
+        ${num(l.h) ? `<span class="est">Temps estimé : ${nf(l.h)} h${l.unite !== "h" ? " / " + esc(l.unite) : ""}</span>` : ""}
+      </div>
+    </div>`).join("");
+  }
+  render();
+}
+function addLine(it) {
+  const ex = lines.find(l => it.id && l.id === it.id);
+  if (ex) { ex.q = num(ex.q) + 1; toast(`${it.nom} : quantité ${nf(ex.q)}`); }
+  else {
+    lines.push({ id: it.id, nom: it.nom, unite: it.unite, q: 1, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0 });
+    toast("Ajouté ✓ " + it.nom);
+  }
+  usage[it.id] = (usage[it.id] || 0) + 1; save("cep_usage", usage);
+  renderLines();
+}
+function focusLine(i, k) { const el = document.querySelector(`#lines .ln[data-i="${i}"] [data-k="${k}"]`); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+$("lines").addEventListener("input", e => {
+  const k = e.target.dataset.k; if (!k || k === "client") return;
+  const l = lines[+e.target.closest(".ln").dataset.i];
+  l[k] = k === "nom" ? e.target.value : num(e.target.value);
+  // Un travail ajouté par l'artisan retient ses derniers prix
+  if ((k === "mo" || k === "f") && l.id) { const c = custom.find(x => x.id === l.id); if (c) { c[k] = l[k]; save("cep_custom", custom); buildCatalogue(); } }
+  render();
+});
+$("lines").addEventListener("change", e => {
+  if (e.target.dataset.k === "client") { lines[+e.target.closest(".ln").dataset.i].client = e.target.checked; renderLines(); }
+  else if (e.target.dataset.k === "q") renderLines();
+});
+$("lines").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const i = +b.closest(".ln").dataset.i, l = lines[i];
+  if (b.dataset.a === "del") { lines.splice(i, 1); renderLines(); return; }
+  l.q = Math.max(0, r2(num(l.q) + (b.dataset.a === "plus" ? 1 : -1)));
+  renderLines();
+});
+$("allmat").addEventListener("change", e => { lines.forEach(l => l.client = e.target.checked); renderLines(); toast(e.target.checked ? "Matériel fourni par le client sur toutes les lignes" : "Matériel facturé sur toutes les lignes"); });
+$("btn-free").onclick = () => {
+  lines.push({ id: "", nom: "", unite: "forfait", q: 1, h: 0, mo: 0, f: 0, client: $("allmat").checked && lines.length > 0 });
+  renderLines(); focusLine(lines.length - 1, "nom");
+};
+
+/* ================= Recherche du devis ================= */
+let activeCat = "", suggItems = [], suggIdx = 0;
+function renderBrowse() {
+  $("browse").innerHTML = allCats().map(c => {
+    const n = CAT.filter(it => it.cat === c).length;
+    return `<button data-cat="${esc(c)}" class="${c === MY_CAT ? "mine" : ""}">${c === MY_CAT ? "⭐ " : ""}${esc(c)}<small>${n} travaux</small></button>`;
+  }).join("");
+}
+$("btn-browse").onclick = () => { const b = $("browse"); b.hidden = !b.hidden; if (!b.hidden) renderBrowse(); };
+$("browse").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCat = b.dataset.cat; $("browse").hidden = true;
+  $("q").value = ""; $("q").focus({ preventScroll: true }); $("q").scrollIntoView({ block: "start", behavior: "smooth" });
+  showSugg();
+});
+function showSugg() {
+  const q = $("q").value.trim(), toks = tokens(q), box = $("sugg");
+  let head;
+  if (!q && !activeCat) {
+    const fav = Object.entries(usage).sort((a, b) => b[1] - a[1]).map(([id]) => byId(id)).filter(Boolean);
+    const mine = CAT.filter(it => it.mine && !fav.includes(it));
+    suggItems = fav.slice(0, 8).concat(mine).slice(0, 15);
+    if (!suggItems.length) { box.classList.remove("on"); return; }
+    head = `<span>Vos travaux habituels</span>`;
+  } else {
+    suggItems = search(q, activeCat, activeCat ? 500 : 40);
+    head = activeCat
+      ? `<span>${esc(activeCat)} · ${suggItems.length}</span><button class="linkbtn" data-allcats="1">✕ Toutes les catégories</button>`
+      : `<span>${suggItems.length >= 40 ? "40+" : suggItems.length} résultat${suggItems.length > 1 ? "s" : ""}</span>`;
+  }
+  suggIdx = 0;
+  let html = `<div class="sg-h">${head}</div>` + suggItems.map((it, i) => `<button class="sg${i === 0 ? " act" : ""}" data-i="${i}" role="option">
+      <span class="t">${highlight(it.nom, toks)}<span class="c">${esc(it.cat)}</span></span>
+      <span class="m">Main-d'œuvre <b>${eur(itemMO(it))}</b><br>Matériel <b>${eur(itemF(it))}</b></span></button>`).join("");
+  if (!suggItems.length) html += `<div class="sg-empty">Rien trouvé avec « ${esc(q)} ».</div>`;
+  if (q) html += `<button class="sg free" data-free="1">+ Ajouter « ${esc(q)} » à ma liste et au devis</button>`;
+  box.innerHTML = html;
+  box.classList.add("on");
+}
+function pick(i) {
+  const it = suggItems[i]; if (!it) return;
+  addLine(it);
+  $("q").value = ""; activeCat = "";
+  $("sugg").classList.remove("on");
+}
+function addFree() {
+  const nom = $("q").value.trim(); if (!nom) return;
+  const it = { id: "c:" + Date.now().toString(36), cat: MY_CAT, nom, unite: "u", h: 0, f: 0, mo: 0 };
+  custom.unshift(it); save("cep_custom", custom); buildCatalogue();
+  addLine(byId(it.id));
+  $("q").value = ""; activeCat = ""; $("sugg").classList.remove("on");
+  toast("Ajouté à votre liste ✓ Tapez maintenant son prix");
+  focusLine(lines.length - 1, "mo");
+}
+$("q").addEventListener("input", showSugg);
+$("q").addEventListener("focus", showSugg);
+$("q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("q")) $("sugg").classList.remove("on"); }, 150));
+$("q").addEventListener("keydown", e => {
+  const items = $("sugg").querySelectorAll(".sg[data-i]");
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); if (!items.length) return;
+    suggIdx = (suggIdx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((el, i) => el.classList.toggle("act", i === suggIdx));
+    items[suggIdx].scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter") { e.preventDefault(); if (suggItems.length) pick(suggIdx); else addFree(); }
+  else if (e.key === "Escape") { $("sugg").classList.remove("on"); activeCat = ""; }
+});
+$("sugg").addEventListener("pointerdown", e => e.preventDefault()); // garde le clavier ouvert
+$("sugg").addEventListener("click", e => {
+  if (e.target.closest("[data-allcats]")) { activeCat = ""; showSugg(); return; }
+  const b = e.target.closest(".sg"); if (!b) return;
+  if (b.dataset.free) addFree(); else pick(+b.dataset.i);
+});
+document.addEventListener("click", e => { if (!e.target.closest(".search") && !e.target.closest("#browse") && !e.target.closest("#btn-browse")) $("sugg").classList.remove("on"); });
+
+/* ================= Le devis (fichier) ================= */
+function devisData() {
+  const c = compute();
+  return {
+    num: $("d-num").value, date: $("d-date").value || todayISO(),
+    client: $("c-nom").value.trim(), email: $("c-email").value.trim(), adresse: $("c-adresse").value.trim(), desc: $("c-desc").value.trim(),
+    objet: $("c-objet").value.trim() || "Travaux d'électricité",
+    lignes: c.lignes, moT: c.moT, fT: c.fT, ht: c.ht, tva, tvaAmt: c.tvaAmt, ttc: c.ttc,
+    clientSig
+  };
+}
+function profilPublic() {
+  const { nom, adresse, tel, email, siret, assur, logo, acompte, validite, mentions, iban } = profil;
+  const sig = profil.sig && profil.sigAuto !== false ? profil.sig : "";
+  return { nom, adresse, tel, email, siret, assur, logo, acompte, validite, mentions, iban, sig, accent: THEME_ACCENT[theme] };
+}
+// F (facultatif) = informations de facture : le même modèle sert pour le devis et la facture
+function devisHTML(P, D, F) {
+  const A = P.accent || "#0b2545";
+  const validite = Math.max(1, Math.round(num(P.validite) || 90));
+  const fin = addDays(D.date || todayISO(), validite);
+  const acompte = num(P.acompte);
+  const mentions = [];
+  if (F) {
+    mentions.push(`Facture établie suivant le devis n° ${D.num} du ${fmtDate(D.date)}. Travaux réalisés le ${fmtDate(F.exec)}.`);
+    mentions.push(F.delai > 0 ? `Paiement au plus tard le ${fmtDate(F.echeance)}, par virement ou chèque. Pas d'escompte pour paiement anticipé.` : "Paiement à réception de la facture, par virement ou chèque. Pas d'escompte pour paiement anticipé.");
+    mentions.push("En cas de retard de paiement : pénalités au taux de 3 fois le taux d'intérêt légal, exigibles dès le lendemain de l'échéance ; pour les professionnels, indemnité forfaitaire de 40 € pour frais de recouvrement (art. L441-10 du Code de commerce).");
+  } else {
+    mentions.push(`Devis valable ${validite} jours, jusqu'au ${fmtDate(fin)}.`);
+    if (acompte > 0) mentions.push(`Acompte de ${nf(acompte, 1)} % à la signature, soit ${eur(r2(D.ttc * acompte / 100))} TTC.`);
+  }
+  if (D.lignes.some(l => l.client)) mentions.push("Matériel fourni par le client : la garantie de l'entreprise porte uniquement sur la main-d'œuvre et la pose.");
+  if (D.tva === 0) mentions.push("TVA non applicable, art. 293 B du CGI.");
+  if (D.tva === 10) mentions.push("TVA au taux réduit de 10 % (art. 279-0 bis du CGI) applicable aux travaux d'amélioration et d'entretien d'un logement achevé depuis plus de 2 ans ; le client certifie remplir ces conditions.");
+  if (P.assur) mentions.push(`Assurance responsabilité civile décennale : ${P.assur}.`);
+  if (!F) String(P.mentions || "").split("\n").map(s => s.trim()).filter(Boolean).forEach(s => mentions.push(s));
+  const DOC = F ? "Facture" : "Devis";
+  const head = F
+    ? `<tr><td>N°</td><td>${esc(F.num)}</td></tr><tr><td>Date</td><td>${fmtDate(F.date)}</td></tr><tr><td>À payer avant le</td><td>${fmtDate(F.echeance)}</td></tr><tr><td>Devis n°</td><td>${esc(D.num)}</td></tr>`
+    : `<tr><td>N°</td><td>${esc(D.num)}</td></tr><tr><td>Date</td><td>${fmtDate(D.date)}</td></tr><tr><td>Valable jusqu'au</td><td>${fmtDate(fin)}</td></tr>`;
+  const due = F ? (F.acompte > 0
+    ? `<tr class="s"><td>Total TTC</td><td>${eur(D.ttc)}</td></tr><tr><td>Acompte déjà versé</td><td>− ${eur(F.acompte)}</td></tr><tr class="g"><td>Reste à payer</td><td>${eur(F.reste)}</td></tr>`
+    : `<tr class="g"><td>Net à payer TTC</td><td>${eur(D.ttc)}</td></tr>`)
+    : `<tr class="g"><td>Total TTC</td><td>${eur(D.ttc)}</td></tr>`;
+  const payBox = F ? `<div class="pay"><b>Règlement</b>
+    <div>Montant à régler : <strong>${eur(F.acompte > 0 ? F.reste : D.ttc)}</strong></div>
+    <div>${F.delai > 0 ? `Avant le <strong>${fmtDate(F.echeance)}</strong>` : "À réception de la facture"}, par virement ou chèque${P.nom ? ` à l'ordre de ${esc(P.nom)}` : ""}.</div>
+    ${P.iban ? `<div>IBAN : <strong>${esc(P.iban)}</strong></div>` : ""}
+    <div>Merci d'indiquer le n° de facture <strong>${esc(F.num)}</strong> avec votre paiement.</div></div>` : "";
+
+  const rows = D.lignes.map((l, i) => `<tr><td class="i">${i + 1}</td><td>${esc(l.lib)}</td><td class="n">${nf(l.qte, 3)} ${esc(l.unite)}</td><td class="n">${eur(l.mo)}</td><td class="n">${l.client ? `<span class="fc">Fourni par le client</span>` : eur(l.f)}</td><td class="n b">${eur(l.total)}</td></tr>`).join("")
+    || `<tr><td colspan="6" style="color:#888">Aucune ligne.</td></tr>`;
+  const contact = [P.tel && `Tél. ${esc(P.tel)}`, P.email && esc(P.email)].filter(Boolean).join(" · ");
+  const foot = [esc(P.nom), P.siret && `SIRET ${esc(P.siret)}`, P.adresse && esc(P.adresse.replace(/\n/g, ", "))].filter(Boolean).join(" · ");
+
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${DOC} ${esc(F ? F.num : D.num)}${P.nom ? " – " + esc(P.nom) : ""}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1a2333}
+.bar{max-width:900px;margin:0 auto;padding:16px 16px 0;display:flex;justify-content:flex-end}
+.bar button{border:0;background:${A};color:#fff;font:inherit;font-weight:700;padding:12px 18px;border-radius:8px;cursor:pointer}
+.sheet{max-width:900px;margin:16px auto 40px;background:#fff;padding:48px 52px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+header{display:flex;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:3px solid ${A}}
+.co img{max-height:64px;max-width:220px;display:block;margin-bottom:10px}
+.co .name{font-size:19px;font-weight:800;color:${A}}
+.co div{color:#4a5568;font-size:13px}
+.ttl{text-align:right}
+.ttl h1{margin:0;font-size:30px;letter-spacing:4px;color:${A}}
+.ttl table{margin-left:auto;margin-top:8px;font-size:13px;border-collapse:collapse}
+.ttl td{padding:2px 0 2px 14px}.ttl td:first-child{color:#6b7689}.ttl td:last-child{font-weight:600}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.blk{border:1px solid #d6dde8;border-radius:6px;padding:12px 14px}
+h2{margin:0 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:${A};opacity:.85}
+.sec{margin:0 0 14px}.obj{font-weight:700;font-size:15px;color:${A}}
+table.l{width:100%;border-collapse:collapse;margin-top:6px}
+table.l th{background:${A};color:#fff;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;text-align:left;padding:9px 8px}
+table.l td{padding:9px 8px;border-bottom:1px solid #e3e8f0;vertical-align:top}
+table.l tr{page-break-inside:avoid}
+.i{color:#6b7689;width:30px}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.b{font-weight:700}
+.fc{font-style:italic;color:#6b7689;font-size:12px}
+table.l th.n{text-align:right}
+.end{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:16px;align-items:start;page-break-inside:avoid}
+.tot{width:100%;border-collapse:collapse}
+.tot td{padding:5px 10px}.tot tr td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tot .s td{border-top:1px solid #d6dde8;font-weight:700}
+.tot .g td{background:${A};color:#fff;font-size:17px;font-weight:800}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sign div{border:1px solid #b9c3d3;border-radius:6px;padding:8px 10px;min-height:96px;font-size:12px}
+.sign b{display:block;color:${A};margin-bottom:2px}.sign i{display:block;color:#6b7689;font-size:10.5px}
+.sign img.sg{display:block;max-height:62px;max-width:100%;margin:2px 0}
+.pay{border:1px solid #b9c3d3;border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.6}
+.pay b{display:block;color:${A};margin-bottom:2px;font-size:13px}
+.sbtn{margin-top:8px;border:1.5px solid ${A};background:#fff;color:${A};font:inherit;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer}
+.hint2{font-size:11px;color:#17784a;font-weight:600;margin:6px 0 0}
+.pv .nop{display:none!important}
+.spad{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}
+.spad.on{display:flex}
+.spad>div{background:#fff;border-radius:12px;padding:16px;width:min(640px,100%)}
+.spad canvas{width:100%;height:220px;border:2px dashed #b9c3d3;border-radius:8px;touch-action:none;display:block;margin:10px 0;background:#fff}
+.spad button{border:1.5px solid #b9c3d3;background:#fff;font:inherit;font-weight:700;padding:10px 14px;border-radius:8px;cursor:pointer;margin-right:6px}
+.spad button.ok{background:${A};border-color:${A};color:#fff}
+.ment{margin-top:20px;padding-top:8px;border-top:1px solid #d6dde8;font-size:8.5px;line-height:1.35;color:#6b7689;columns:2;column-gap:22px}
+.ment p{margin:0 0 3px;break-inside:avoid}
+.ment .t{font-weight:700;color:#4a5568;text-transform:uppercase;letter-spacing:.8px}
+footer{margin-top:8px;text-align:center;font-size:9.5px;color:#6b7689}
+@media (max-width:700px){.sheet{padding:24px 14px}header{flex-direction:column}.ttl{text-align:left}.ttl table{margin-left:0}.blocks,.end{grid-template-columns:1fr}.ment{columns:1}table.l{font-size:12px}}
+@media print{body{background:#fff}.bar,.nop{display:none!important}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}@page{size:A4;margin:12mm}
+table.l th,.tot .g td{-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>
+<div class="sheet">
+<header>
+  <div class="co">${P.logo ? `<img src="${esc(P.logo)}" alt="" onerror="this.remove()">` : ""}
+    <div class="name">${esc(P.nom || "Votre entreprise")}</div>
+    ${P.adresse ? `<div>${nl2br(P.adresse)}</div>` : ""}${contact ? `<div>${contact}</div>` : ""}
+    ${P.siret ? `<div>SIRET : ${esc(P.siret)}</div>` : ""}
+  </div>
+  <div class="ttl"><h1>${DOC.toUpperCase()}</h1>
+    <table>${head}</table>
+  </div>
+</header>
+<div class="blocks">
+  <div class="blk"><h2>Client</h2><strong>${esc(D.client || "—")}</strong>${D.adresse ? `<div>${nl2br(D.adresse)}</div>` : ""}${D.email ? `<div>${esc(D.email)}</div>` : ""}</div>
+  <div class="blk"><h2>Chantier</h2>${D.desc ? nl2br(D.desc) : "—"}</div>
+</div>
+<div class="sec"><h2>Objet</h2><div class="obj">${esc(D.objet)}</div></div>
+<table class="l"><thead><tr><th>N°</th><th>Désignation</th><th class="n">Qté</th><th class="n">Main-d'œuvre<br>unit. HT</th><th class="n">Matériel<br>unit. HT</th><th class="n">Total HT</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="end">
+${F ? payBox : `<div class="sign">
+  <div><b>L'entreprise</b>${P.sig ? `<img class="sg" src="${esc(P.sig)}" alt="Signature de l'entreprise"><i>Signé le ${fmtDate(D.date)}</i>` : `<i>Date et signature</i>`}</div>
+  <div id="csig"><b>Le client</b>${D.clientSig
+    ? `<i>Bon pour accord</i><img class="sg" src="${esc(D.clientSig.img)}" alt="Signature du client"><i>Signé le ${fmtDate(D.clientSig.date)}</i>`
+    : `<i>Date et signature, précédées de « Bon pour accord »</i><button class="sbtn nop" onclick="sigOpen()">✍️ Signer ce devis</button>`}</div>
+</div>`}
+<table class="tot">
+  <tr><td>Total main-d'œuvre HT</td><td>${eur(D.moT)}</td></tr>
+  <tr><td>Total matériel HT</td><td>${eur(D.fT)}</td></tr>
+  <tr class="s"><td>Total HT</td><td>${eur(D.ht)}</td></tr>
+  <tr><td>TVA ${D.tva} %</td><td>${eur(D.tvaAmt)}</td></tr>
+  ${due}
+</table>
+</div>
+<div class="ment"><p class="t">Conditions</p>${mentions.map(m => `<p>${esc(m)}</p>`).join("")}</div>
+<footer>${foot}</footer>
+</div>
+${D.clientSig || F ? "" : `<div class="spad nop" id="spad"><div>
+<b>Signature du client — « Bon pour accord »</b><br><small>Signez avec le doigt ou la souris dans le cadre.</small>
+<canvas id="sc"></canvas>
+<button onclick="sigClear()">Effacer</button><button onclick="sigClose()">Annuler</button><button class="ok" onclick="sigOk()">✓ Valider</button>
+</div></div>
+<script>
+var c,x,dn=false,dirty=false;
+function pt(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function sigOpen(){document.getElementById("spad").classList.add("on");c=document.getElementById("sc");var r=c.getBoundingClientRect(),p=Math.min(window.devicePixelRatio||1,2);c.width=r.width*p;c.height=r.height*p;x=c.getContext("2d");x.setTransform(p,0,0,p,0,0);x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0b2545";dirty=false;
+c.onpointerdown=function(e){dn=true;c.setPointerCapture(e.pointerId);var q=pt(e);x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[0]+.1,q[1]+.1);x.stroke();dirty=true};
+c.onpointermove=function(e){if(!dn)return;var q=pt(e);x.lineTo(q[0],q[1]);x.stroke()};
+c.onpointerup=c.onpointercancel=function(){dn=false}}
+function sigClear(){x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.restore();dirty=false}
+function sigClose(){document.getElementById("spad").classList.remove("on")}
+function sigOk(){if(!dirty){alert("Signez dans le cadre avant de valider.");return}
+var t=new Date(),j=("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)+"/"+t.getFullYear();
+document.getElementById("csig").innerHTML='<b>Le client</b><i>Bon pour accord</i><img class="sg" alt="Signature du client" src="'+c.toDataURL("image/png")+'"><i>Signé le '+j+'</i><p class="nop hint2">Devis signé ✓ Pour le renvoyer : touchez « Imprimer / Enregistrer en PDF » en haut, puis envoyez le PDF à l’entreprise.</p>';
+sigClose()}
+<\/script>`}
+</body></html>`;
+}
+function fileName(d) {
+  const client = norm(d.client).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `Devis-${d.num}${client ? "-" + client : ""}.html`;
+}
+function devisFile() {
+  const d = devisData();
+  return { d, name: fileName(d), blob: new Blob([devisHTML(profilPublic(), d)], { type: "text/html;charset=utf-8" }) };
+}
+function checkLines() { if (!lines.length) { toast("Ajoutez d'abord au moins un travail (étape 1).", true); $("q").focus(); return false; } return true; }
+// Aperçu affiché directement dans l'application (aucune nouvelle fenêtre)
+let pvDl = null;
+function showPreview(html, title, dl) {
+  $("pv-frame").srcdoc = html.replace('<div class="bar">', '<div class="bar" style="display:none">').replace("<body>", '<body class="pv">');
+  document.querySelector("#preview .pv-t").textContent = title;
+  pvDl = dl;
+  $("preview").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+$("btn-gen").onclick = () => {
+  if (!checkLines()) return;
+  showPreview(devisHTML(profilPublic(), devisData()), "Aperçu du devis", () => $("btn-dl").click());
+};
+function closePreview() { $("preview").hidden = true; document.body.style.overflow = ""; $("pv-frame").srcdoc = ""; }
+$("pv-close").onclick = closePreview;
+$("pv-dl").onclick = () => { if (pvDl) pvDl(); };
+$("pv-print").onclick = () => {
+  try { $("pv-frame").contentWindow.focus(); $("pv-frame").contentWindow.print(); }
+  catch { toast("Impression impossible ici : téléchargez le devis puis imprimez-le.", true); }
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("preview").hidden) closePreview(); });
+function downloadFile(f) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(f.blob); a.download = f.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+$("btn-dl").onclick = () => {
+  if (!checkLines()) return;
+  const f = devisFile();
+  downloadFile(f);
+  recordDevis(f.d);
+  toast(`Devis téléchargé et ajouté à 👥 Mes clients ✓`);
+};
+
+/* ================= Mes clients : suivi des devis, relances, factures ================= */
+let suivi = load("cep_suivi", []);
+// Chaque devis garde la date de sa dernière modification (« modif ») :
+// à la reprise d'une sauvegarde, c'est la version la plus récente qui gagne.
+const recKey = r => { const { modif, ...rest } = r; return JSON.stringify(rest); };
+let suiviSnap = new Map();
+const snapSuivi = () => { suiviSnap = new Map(suivi.map(r => [r, recKey(r)])); };
+const saveSuivi = () => {
+  const now = Date.now();
+  suivi.forEach(r => { const k = recKey(r); if (suiviSnap.get(r) !== k) r.modif = now; });
+  snapSuivi(); save("cep_suivi", suivi);
+};
+const STATUTS = {
+  prep: ["En préparation", "#64748b"], envoye: ["Envoyé", "#2563eb"], relancer: ["À relancer", "#d97706"],
+  accepte: ["Accepté", "#16a34a"], refuse: ["Refusé", "#dc2626"], facture: ["Facturé", "#7c3aed"], paye: ["Payé", "#0f766e"]
+};
+const ORDRE = ["relancer", "accepte", "facture", "envoye", "prep", "paye", "refuse"];
+const slugify = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+const lastContact = r => [r.envoyeLe, r.vuLe, ...(r.relances || [])].filter(Boolean).sort().pop() || r.date;
+const relanceDays = () => Math.max(1, Math.round(num(profil.relance)) || 7);
+// « À relancer » se calcule tout seul : envoyé et sans nouvelles depuis X jours
+function statutOf(r) {
+  if (r.statut === "envoye" && daysBetween(lastContact(r), todayISO()) >= relanceDays()) return "relancer";
+  return r.statut;
+}
+const enRetard = r => r.statut === "facture" && r.facture && r.facture.echeance < todayISO();
+function recordDevis(d) {
+  let r = suivi.find(x => x.num === d.num);
+  if (!r) { r = { num: d.num, statut: "envoye", envoyeLe: todayISO(), relances: [] }; suivi.unshift(r); }
+  Object.assign(r, { date: d.date, client: d.client, email: d.email, adresse: d.adresse, objet: d.objet, ttc: d.ttc, data: d, lines: JSON.parse(JSON.stringify(lines)), tva });
+  if (r.statut === "prep") { r.statut = "envoye"; r.envoyeLe = todayISO(); }
+  if (d.clientSig && ["envoye", "relancer"].includes(r.statut)) r.statut = "accepte";
+  saveSuivi();
+}
+function copyText(t, msg) {
+  const done = () => toast(msg);
+  const old = () => { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch { toast("Copie impossible sur cet appareil", true); } ta.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
+}
+
+/* ================= Emails pour le client =================
+   Chaque modèle : g = rubrique, t = titre, best = statuts où il est conseillé,
+   ok = s'il a du sens pour ce devis, f = contenu (objet, paragraphes, formule de fin).
+   Les [crochets] sont des passages à compléter, surlignés en jaune. */
+const MAIL_GROUPS = [["devis", "Devis"], ["chantier", "Chantier"], ["facture", "Facture"], ["apres", "Après le chantier"]];
+function mailCtx(r) {
+  const P = profil, F = r.facture || null, d = r.data || {};
+  const pct = num(P.acompte), acompte = r2(num(r.ttc) * pct / 100);
+  return {
+    P, F, pct, acompte,
+    validite: addDays(r.date || todayISO(), Math.max(1, Math.round(num(P.validite) || 90))),
+    obj: r.objet && r.objet !== "Travaux d'électricité" ? `pour « ${r.objet} »` : "pour vos travaux d'électricité",
+    hello: r.client ? `Bonjour ${r.client},` : "Bonjour,",
+    tel: P.tel ? ` au ${P.tel}` : "",
+    ordre: P.nom ? ` à l'ordre de ${P.nom}` : "",
+    vir: P.iban ? `par virement (IBAN : ${P.iban})` : "par virement",
+    adr: String(d.adresse || r.adresse || "").split("\n")[0].trim()
+  };
+}
+const MAILS = [
+  { k: "envoi", g: "devis", t: "Envoyer le devis", best: ["prep", "envoye"], ok: () => true,
+    f: (r, c) => ({ s: `Votre devis n° ${r.num}${c.P.nom ? " – " + c.P.nom : ""}`, p: [
+      `Suite à notre échange, vous trouverez ci-joint le devis n° ${r.num} ${c.obj}, d'un montant de ${eur(r.ttc)} TTC.`,
+      "Chaque poste y est détaillé, avec la main-d'œuvre et le matériel séparés, pour que vous sachiez exactement ce qui est prévu.",
+      "Pour valider, ouvrez le fichier, touchez « Signer ce devis » et renvoyez-le-moi en PDF. Vous pouvez aussi l'imprimer, le signer et m'en envoyer une photo. Je vous propose ensuite une date d'intervention.",
+      `Ce devis est valable jusqu'au ${fmtDate(c.validite)}. Pour toute question sur les travaux, je suis joignable${c.tel || " par téléphone"}.`], close: "Cordialement," }) },
+  { k: "modif", g: "devis", t: "Devis modifié", best: [], ok: () => true,
+    f: (r, c) => ({ s: `Devis n° ${r.num} mis à jour`, p: [
+      `Suite à notre échange, j'ai mis à jour le devis n° ${r.num} pour qu'il corresponde exactement à vos besoins. Vous trouverez la nouvelle version en pièce jointe, d'un montant de ${eur(r.ttc)} TTC.`,
+      "Cette version remplace la précédente. Dès réception du devis signé, je vous propose une date d'intervention."], close: "Cordialement," }) },
+  { k: "relance1", g: "devis", t: "Relance du devis", best: ["relancer"], ok: () => true,
+    f: (r, c) => ({ s: `Votre devis n° ${r.num}`, p: [
+      `Je reviens vers vous au sujet du devis n° ${r.num} envoyé le ${fmtDate(r.envoyeLe || r.date)}, ${c.obj}.`,
+      "Avez-vous pu en prendre connaissance ? Si vous avez des questions sur les travaux prévus, ou si votre besoin a évolué depuis notre échange, on peut en reparler pour que le devis corresponde exactement à votre projet.",
+      `Je suis joignable${c.tel || " par téléphone"}.`], close: "Cordialement," }) },
+  { k: "relance2", g: "devis", t: "Fin de validité du devis", best: [], ok: () => true,
+    f: (r, c) => ({ s: `Devis n° ${r.num} – valable jusqu'au ${fmtDate(c.validite)}`, p: [
+      `Je vous rappelle que le devis n° ${r.num}, d'un montant de ${eur(r.ttc)} TTC, est valable jusqu'au ${fmtDate(c.validite)}.`,
+      "Pour planifier l'intervention, merci de me retourner le devis signé avant cette date. Au-delà, un nouveau devis devra être établi."], close: "Cordialement," }) },
+  { k: "refus", g: "devis", t: "Après un refus", best: ["refuse"], ok: () => true,
+    f: (r, c) => ({ s: `Suite à votre réponse – devis n° ${r.num}`, p: [
+      `Merci pour votre retour concernant le devis n° ${r.num}.`,
+      "Si votre projet évolue, ou pour tout autre besoin en électricité (dépannage, mise aux normes, rénovation), vous pouvez me recontacter."], close: "Cordialement," }) },
+  { k: "merci", g: "chantier", t: "Merci pour votre accord", best: ["accepte"], ok: () => true,
+    f: (r, c) => ({ s: `Devis n° ${r.num} validé – suite des travaux`, p: [
+      `Merci pour votre accord sur le devis n° ${r.num}.`,
+      ...(c.acompte > 0 ? [`Comme prévu au devis, un acompte de ${eur(c.acompte)} est à régler pour lancer la commande du matériel : ${c.vir}, ou par chèque${c.ordre}.`] : []),
+      "Je vous propose d'intervenir le [jour et heure]. Si cette date ne vous convient pas, indiquez-moi vos disponibilités."], close: "À bientôt," }) },
+  { k: "acompte", g: "chantier", t: "Demande d'acompte", best: [], ok: (r, c) => c.acompte > 0,
+    f: (r, c) => ({ s: `Acompte – devis n° ${r.num}`, p: [
+      `Pour réserver la date et commander le matériel, merci de bien vouloir régler l'acompte de ${eur(c.acompte)}, soit ${nf(c.pct, 1)} % du devis n° ${r.num}.`,
+      `Vous pouvez le régler ${c.vir} en indiquant « Acompte ${r.num} », ou par chèque${c.ordre}.`,
+      "Dès réception, je vous confirme la date d'intervention."], close: "Cordialement," }) },
+  { k: "rdv", g: "chantier", t: "Confirmer le rendez-vous", best: [], ok: () => true,
+    f: (r, c) => ({ s: "Confirmation de mon intervention le [date]", p: [
+      `Je vous confirme mon passage le [jour et heure]${c.adr ? `, au ${c.adr},` : ""} pour les travaux prévus au devis n° ${r.num}.`,
+      "Prévoyez environ [durée] d'intervention. Merci de laisser l'accès au tableau électrique et aux pièces concernées. Le courant sera coupé par moments pendant les travaux.",
+      `En cas d'empêchement, prévenez-moi${c.tel || ""} au moins 24 h à l'avance.`], close: "À bientôt," }) },
+  { k: "fin", g: "chantier", t: "Fin des travaux", best: [], ok: () => true,
+    f: (r, c) => ({ s: `Fin des travaux – devis n° ${r.num}`, p: [
+      "Les travaux sont terminés. Merci pour votre accueil pendant le chantier.",
+      `L'installation a été testée et vérifiée avant mon départ. Si vous constatez la moindre anomalie dans les jours qui viennent, appelez-moi${c.tel || ""} : je reviens contrôler.`,
+      "La facture vous sera envoyée très prochainement."], close: "Cordialement," }) },
+  { k: "facture", g: "facture", t: "Envoyer la facture", best: ["facture"], ok: (r, c) => !!c.F,
+    f: (r, c) => ({ s: `Facture n° ${c.F.num}${c.P.nom ? " – " + c.P.nom : ""}`, p: [
+      `Vous trouverez ci-joint la facture n° ${c.F.num} pour les travaux réalisés (devis n° ${r.num}).`,
+      `Montant à régler : ${eur(c.F.reste)}${c.F.acompte > 0 ? `, acompte de ${eur(c.F.acompte)} déjà déduit` : ""}, ${c.F.delai > 0 ? `avant le ${fmtDate(c.F.echeance)}` : "à réception"}. Vous pouvez payer ${c.vir}, ou par chèque${c.ordre}.`,
+      "Merci pour votre confiance."], close: "Cordialement," }) },
+  { k: "rappel", g: "facture", t: "Rappel avant l'échéance", best: [], ok: (r, c) => !!c.F && !c.F.payeLe,
+    f: (r, c) => ({ s: `Rappel – facture n° ${c.F.num}`, p: [
+      `Je vous rappelle que la facture n° ${c.F.num}, d'un montant de ${eur(c.F.reste)}, est à régler avant le ${fmtDate(c.F.echeance)}.`,
+      "Si le règlement a déjà été effectué, ne tenez pas compte de ce message."], close: "Cordialement," }) },
+  { k: "retard1", g: "facture", t: "Paiement en retard", best: [], ok: (r, c) => !!c.F && !c.F.payeLe,
+    f: (r, c) => ({ s: `Facture n° ${c.F.num} en attente de règlement`, p: [
+      `Sauf erreur de ma part, le règlement de la facture n° ${c.F.num} (${eur(c.F.reste)}), à échéance le ${fmtDate(c.F.echeance)}, ne m'est pas encore parvenu.`,
+      "Merci de procéder au paiement dans les meilleurs délais. Vous trouverez la facture en pièce jointe.",
+      "Si le paiement a été effectué entre-temps, ne tenez pas compte de ce message."], close: "Cordialement," }) },
+  { k: "retard2", g: "facture", t: "Relance ferme", best: [], ok: (r, c) => !!c.F && !c.F.payeLe,
+    f: (r, c) => ({ s: `Relance – facture n° ${c.F.num} impayée`, p: [
+      `Malgré mon précédent message, la facture n° ${c.F.num}, d'un montant de ${eur(c.F.reste)} et échue le ${fmtDate(c.F.echeance)}, reste impayée à ce jour.`,
+      "Je vous demande de la régler sous 8 jours. Passé ce délai, les pénalités de retard prévues sur la facture seront appliquées et une procédure de recouvrement sera engagée.",
+      `Pour toute question concernant cette facture, vous pouvez me joindre${c.tel || " par téléphone"}.`], close: "Cordialement," }) },
+  { k: "paye", g: "apres", t: "Confirmer le paiement", best: ["paye"], ok: (r, c) => !!c.F,
+    f: (r, c) => ({ s: `Paiement reçu – facture n° ${c.F.num}`, p: [
+      `Je vous confirme la bonne réception de votre règlement de ${eur(c.F.reste)} pour la facture n° ${c.F.num}. Votre dossier est soldé.`,
+      "Merci pour votre confiance. Pour vos prochains travaux d'électricité, vous savez où me trouver."], close: "Cordialement," }) },
+  { k: "avis", g: "apres", t: "Demander un avis", best: [], ok: () => true,
+    f: (r, c) => ({ s: "Votre avis sur mon intervention", p: [
+      "J'espère que votre installation vous donne entière satisfaction.",
+      "Si vous le souhaitez, vous pouvez laisser un avis sur mon intervention ici : [lien de votre page d'avis]."], close: "Merci, et à bientôt," }) }
+];
+const MAIL_RELANCE = { relance1: "devis", relance2: "devis", rappel: "facture", retard1: "facture", retard2: "facture" };
+function bestMail(r, c) {
+  const s = statutOf(r);
+  if (s === "relancer") return (r.relances || []).length ? "relance2" : "relance1";
+  if (s === "facture" && c.F) return enRetard(r) ? ((c.F.relances || []).length ? "retard2" : "retard1") : "facture";
+  return (MAILS.find(m => m.best.includes(s) && m.ok(r, c)) || MAILS[0]).k;
+}
+function mailSig(P) {
+  const A = THEME_ACCENT[theme] || "#0b2545";
+  const strong = s => `<b style="color:${A};font-size:15px">${esc(s)}</b>`;
+  const rows = [P.signom && strong(P.signom), P.nom && (P.signom ? esc(P.nom) : strong(P.nom)), P.tel && `Tél. ${esc(P.tel)}`,
+    P.email && `<a href="mailto:${esc(P.email)}" style="color:${A};text-decoration:none">${esc(P.email)}</a>`,
+    P.adresse && esc(P.adresse.replace(/\n/g, ", "))].filter(Boolean);
+  if (!rows.length) return "";
+  return `<div style="margin-top:18px;padding-top:12px;border-top:2px solid ${A}"><table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#4b5563"><tr>${P.logo ? `<td style="padding:0 16px 0 0;vertical-align:middle"><img src="${P.logo}" alt="${esc(P.nom || "Logo")}" style="max-height:60px;max-width:160px;display:block;border:0"></td>` : ""}<td style="vertical-align:middle">${rows.join("<br>")}</td></tr></table></div>`;
+}
+function mailHTML(m, c) {
+  const para = s => `<p style="margin:0 0 12px">${esc(s).replace(/\[([^\]]+)\]/g, `<span data-ph="1" style="background:#fff3bf;border-radius:3px;padding:0 3px">[$1]</span>`)}</p>`;
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1f2937;background:#ffffff">${para(c.hello)}${m.p.map(para).join("")}${para(m.close)}${mailSig(c.P)}</div>`;
+}
+let mxRec = null, mxKey = "";
+function openMails(r, key) {
+  mxRec = r; const c = mailCtx(r), best = bestMail(r, c);
+  $("mx-who").textContent = r.client || "votre client";
+  $("mx-list").innerHTML = MAIL_GROUPS.map(([g, label]) => {
+    const items = MAILS.filter(m => m.g === g && m.ok(r, c));
+    return items.length ? `<div class="mx-g"><span>${label}</span>${items.map(m => `<button data-k="${m.k}" aria-pressed="false">${m.k === best ? "★ " : ""}${m.t}</button>`).join("")}</div>` : "";
+  }).join("");
+  $("mx-to").textContent = r.email ? `📋 Copier l'email du client (${r.email})` : "📋 Copier l'email du client";
+  showMail(key && MAILS.some(m => m.k === key && m.ok(r, c)) ? key : bestMail(r, c));
+  $("mailx").hidden = false; document.body.style.overflow = "hidden";
+}
+function showMail(k) {
+  mxKey = k; const c = mailCtx(mxRec), m = MAILS.find(x => x.k === k).f(mxRec, c);
+  document.querySelectorAll("#mx-list button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+  $("mx-subj").value = m.s;
+  $("mx-body").innerHTML = mailHTML(m, c);
+  $("mx-ph").hidden = !$("mx-body").querySelector("[data-ph]");
+  const rel = MAIL_RELANCE[k];
+  $("mx-sent").hidden = !rel || !suivi.includes(mxRec);
+}
+// Version propre du message (sans les surlignages jaunes) pour la copie
+function cleanMail() {
+  const box = document.createElement("div");
+  box.innerHTML = $("mx-body").innerHTML;
+  box.querySelectorAll("[data-ph]").forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+  return box;
+}
+function mailTodo() { return /\[[^\]]+\]/.test($("mx-body").innerText); }
+function copyMail(rich) {
+  if (mailTodo() && !confirm("Il reste des passages à compléter entre [crochets], en jaune. Copier quand même ?")) return;
+  const box = cleanMail();
+  if (!rich) { box.style.cssText = "position:fixed;left:-9999px;top:0;white-space:pre-wrap"; document.body.appendChild(box); const t = box.innerText.replace(/\n{3,}/g, "\n\n").trim(); box.remove(); copyText(t, "Message copié ✓ Collez-le dans votre email (Ctrl+V)"); return; }
+  box.style.cssText = "position:fixed;left:-9999px;top:0;background:#fff";
+  document.body.appendChild(box);
+  const sel = getSelection(), range = document.createRange();
+  range.selectNodeContents(box); sel.removeAllRanges(); sel.addRange(range);
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  sel.removeAllRanges(); box.remove();
+  if (ok) toast("Message copié ✓ Collez-le dans votre email (Ctrl+V)");
+  else copyMail(false);
+}
+function closeMails() { $("mailx").hidden = true; document.body.style.overflow = ""; }
+$("mx-list").onclick = e => { const b = e.target.closest("[data-k]"); if (b) showMail(b.dataset.k); };
+$("mx-copy").onclick = () => copyMail(true);
+$("mx-plain").onclick = () => copyMail(false);
+$("mx-csubj").onclick = () => copyText($("mx-subj").value, "Objet copié ✓");
+$("mx-to").onclick = () => mxRec.email ? copyText(mxRec.email, "Email du client copié ✓") : toast("Pas d'email pour ce client : ajoutez-le dans 👥 Mes clients ou à l'étape 3", true);
+$("mx-close").onclick = closeMails;
+$("mx-body").addEventListener("input", () => { $("mx-ph").hidden = !mailTodo(); });
+$("mx-sent").onclick = () => {
+  const r = mxRec, rel = MAIL_RELANCE[mxKey];
+  if (rel === "devis") { (r.relances = r.relances || []).push(todayISO()); if (r.statut === "relancer") r.statut = "envoye"; }
+  else if (r.facture) (r.facture.relances = r.facture.relances || []).push(todayISO());
+  saveSuivi(); renderClients(); toast("Relance notée ✓"); $("mx-sent").hidden = true;
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("mailx").hidden) closeMails(); });
+// Depuis « Mon devis » : le devis à l'écran (déjà suivi s'il a été téléchargé)
+$("btn-mails").onclick = () => {
+  if (!checkLines()) return;
+  const d = devisData(), r = suivi.find(x => x.num === d.num);
+  openMails(r || { num: d.num, date: d.date, client: d.client, email: d.email, adresse: d.adresse, objet: d.objet, ttc: d.ttc, data: d, statut: "prep" });
+};
+const badge = s => { const [l, c] = STATUTS[s]; return `<span class="badge" style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${l}</span>`; };
+const docFile = (r, F) => ({
+  name: `${F ? "Facture-" + F.num : "Devis-" + r.num}${slugify(r.client) ? "-" + slugify(r.client) : ""}.html`,
+  blob: new Blob([devisHTML(profilPublic(), r.data, F)], { type: "text/html;charset=utf-8" })
+});
+
+let clFilter = "tous", clView = "devis";
+function renderClients() {
+  const st = suivi.map(r => ({ r, s: statutOf(r) }));
+  const sum = a => a.reduce((t, x) => t + num(x.r.ttc), 0);
+  const of = s => st.filter(x => x.s === s);
+  const year = todayISO().slice(0, 4);
+  const nonPaye = of("facture"), encaisse = st.filter(x => x.s === "paye" && ((x.r.facture && x.r.facture.payeLe) || "").startsWith(year));
+  const retard = nonPaye.filter(x => enRetard(x.r)).length;
+  const tiles = [
+    ["envoye", "Envoyés, en attente", of("envoye").length, eur(sum(of("envoye")))],
+    ["relancer", "À relancer", of("relancer").length, of("relancer").length ? "sans réponse" : "rien à faire ✓", of("relancer").length > 0],
+    ["accepte", "Acceptés, à facturer", of("accepte").length, eur(sum(of("accepte")))],
+    ["facture", "Factures non payées", eur(nonPaye.reduce((t, x) => t + num(x.r.facture ? x.r.facture.reste : x.r.ttc), 0)), `${nonPaye.length} facture${nonPaye.length > 1 ? "s" : ""}${retard ? ` · ${retard} en retard` : ""}`, retard > 0],
+    ["paye", `Encaissé en ${year}`, eur(sum(encaisse)), `${encaisse.length} chantier${encaisse.length > 1 ? "s" : ""} payé${encaisse.length > 1 ? "s" : ""}`]
+  ];
+  $("kpis").innerHTML = tiles.map(([f, k, v, s, w]) => `<button class="kpi${w ? " warn" : ""}" data-f="${f}" aria-pressed="${clFilter === f}"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></button>`).join("");
+  $("cl-chips").innerHTML = [["tous", "Tous", st.length]].concat(Object.keys(STATUTS).map(k => [k, STATUTS[k][0], of(k).length]))
+    .map(([k, l, n]) => `<button data-f="${k}" aria-pressed="${clFilter === k}">${l}<small>${n}</small></button>`).join("");
+  document.querySelectorAll("#cl-view button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === clView)));
+
+  const toks = tokens($("cl-q").value);
+  const rows = st.filter(x => (clFilter === "tous" || x.s === clFilter) &&
+    toks.every(t => norm([x.r.client, x.r.email, x.r.num, x.r.objet, x.r.adresse, x.r.facture && x.r.facture.num].join(" ")).includes(t)))
+    .sort((a, b) => ORDRE.indexOf(a.s) - ORDRE.indexOf(b.s) || String(b.r.date).localeCompare(String(a.r.date)));
+  if (!suivi.length) { $("cl-list").innerHTML = `<div class="cl-empty"><b>Aucun devis pour l'instant.</b><br>Faites un devis et touchez « ⬇ Télécharger le devis » : il apparaîtra ici.</div>`; return; }
+  if (!rows.length) { $("cl-list").innerHTML = `<div class="cl-empty">Aucun devis ne correspond.</div>`; return; }
+  $("cl-list").innerHTML = clView === "clients" ? clientCards(rows) : rows.map(devisCard).join("");
+}
+function devisCard({ r, s }) {
+  const i = suivi.indexOf(r), c = STATUTS[s][1], F = r.facture, nRel = (r.relances || []).length;
+  const info = [];
+  if (r.envoyeLe) info.push(`Envoyé le ${fmtDate(r.envoyeLe)}`);
+  if (nRel) info.push(`relancé ${nRel} fois (dernière fois le ${fmtDate(r.relances[nRel - 1])})`);
+  if (s === "relancer") info.push(`<b style="color:#d97706">sans réponse depuis ${daysBetween(lastContact(r), todayISO())} jours</b>`);
+  if (F) info.push(`Facture ${esc(F.num)} : ${eur(F.reste)} à payer avant le ${fmtDate(F.echeance)}`);
+  if (enRetard(r)) info.push(`<b style="color:#dc2626">paiement en retard</b>`);
+  if (F && F.relances && F.relances.length && !F.payeLe) info.push(`facture relancée ${F.relances.length} fois`);
+  if (F && F.payeLe) info.push(`payée le ${fmtDate(F.payeLe)}`);
+  const b = (a, l, main) => `<button class="btn ${main ? "" : "ghost "}sm" data-a="${a}">${l}</button>`;
+  const acts = [];
+  acts.push(b("mails", s === "relancer" ? "✉️ Email de relance" : "✉️ Emails", s === "relancer" || enRetard(r)));
+  if (s === "relancer" || s === "envoye") acts.push(b("rel", "✓ J'ai relancé aujourd'hui"));
+  if (s === "accepte" && !F) acts.push(b("fac", "🧾 Faire la facture", true));
+  if (F) acts.push(b("fview", "👁 Voir la facture"), b("fdl", "⬇ Facture"), b("fac", "✏️ Modifier la facture"));
+  if (F && s === "facture") acts.push(b("paid", "💶 Marquer payée", true));
+  acts.push(b("open", "✏️ Ouvrir le devis"), b("dl", "⬇ Devis"), `<button class="btn danger sm" data-a="del" aria-label="Supprimer">🗑</button>`);
+  return `<div class="dv" data-i="${i}" style="border-left-color:${c}">
+    <div class="dv-top"><div class="who"><b>${esc(r.client || "Client sans nom")}</b>${badge(s)}<small>Devis ${esc(r.num)} du ${fmtDate(r.date)} · ${esc(r.objet)}</small></div><div class="amt">${eur(r.ttc)}</div></div>
+    <div class="dv-mid">
+      <label class="f">Email du client<div class="mailrow"><input type="email" data-k="email" value="${esc(r.email || "")}" placeholder="Ajouter l'email" autocomplete="off"><button class="btn ghost sm" data-a="copymail" aria-label="Copier l'email">📋 Copier</button></div></label>
+      <label class="f">Statut<select data-k="statut">${Object.entries(STATUTS).map(([k, [l]]) => `<option value="${k}"${k === s ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+    </div>
+    ${info.length ? `<div class="rl">${info.join(" · ")}</div>` : ""}
+    <div class="toolbar">${acts.join("")}</div></div>`;
+}
+function clientCards(rows) {
+  const g = new Map();
+  rows.forEach(x => { const k = norm(x.r.client) || norm(x.r.email) || "?"; if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
+  return [...g.values()].map(list => {
+    const r0 = list[0].r, email = (list.find(x => x.r.email) || {}).r;
+    const signe = list.filter(x => ["accepte", "facture", "paye"].includes(x.s)).reduce((t, x) => t + num(x.r.ttc), 0);
+    const nRel = list.filter(x => x.s === "relancer").length, last = list.map(x => x.r.date).sort().pop();
+    return `<div class="dv" style="border-left-color:var(--pri)">
+      <div class="dv-top"><div class="who"><b>${esc(r0.client || "Client sans nom")}</b>${nRel ? badge("relancer") : ""}
+        <small>${email ? esc(email.email) + " · " : ""}${list.length} devis · dernier le ${fmtDate(last)}${r0.adresse ? " · " + esc(r0.adresse.split("\n")[0]) : ""}</small></div>
+        <div class="amt">${eur(signe)}<small style="display:block;font-size:13px;color:var(--muted);font-weight:600;text-align:right">signé</small></div></div>
+      <div class="toolbar">${email ? `<button class="btn ghost sm" data-copy="${esc(email.email)}">📋 Copier l'email</button>` : ""}<button class="btn sm" data-see="${esc(r0.client || r0.email || "")}">Voir ses devis →</button></div></div>`;
+  }).join("");
+}
+$("cl-q").addEventListener("input", renderClients);
+$("kpis").onclick = e => { const t = e.target.closest("[data-f]"); if (!t) return; clFilter = clFilter === t.dataset.f ? "tous" : t.dataset.f; clView = "devis"; renderClients(); };
+$("cl-chips").onclick = e => { const t = e.target.closest("[data-f]"); if (!t) return; clFilter = t.dataset.f; renderClients(); };
+$("cl-view").onclick = e => { const t = e.target.closest("[data-v]"); if (!t) return; clView = t.dataset.v; renderClients(); };
+$("cl-list").addEventListener("change", e => {
+  const card = e.target.closest(".dv[data-i]"); if (!card) return;
+  const r = suivi[+card.dataset.i], k = e.target.dataset.k;
+  if (k === "email") { r.email = e.target.value.trim(); if (r.data) r.data.email = r.email; saveSuivi(); toast("Email enregistré ✓"); return; }
+  if (k === "statut") {
+    const v = e.target.value;
+    if (v === "facture" && !r.facture) { renderClients(); openFacture(r); return; }
+    r.statut = v;
+    if (v === "envoye") { r.vuLe = todayISO(); if (!r.envoyeLe) r.envoyeLe = todayISO(); }
+    if (v === "paye" && r.facture && !r.facture.payeLe) r.facture.payeLe = todayISO();
+    saveSuivi(); renderClients(); toast(`Statut : ${STATUTS[v][0]}`);
+  }
+});
+$("cl-list").addEventListener("click", e => {
+  const cp = e.target.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy, "Email copié ✓ Collez-le dans votre messagerie"); return; }
+  const see = e.target.closest("[data-see]"); if (see) { $("cl-q").value = see.dataset.see; clView = "devis"; clFilter = "tous"; renderClients(); return; }
+  const bt = e.target.closest("[data-a]"); if (!bt) return;
+  const card = bt.closest(".dv[data-i]"), r = suivi[+card.dataset.i], a = bt.dataset.a;
+  if (a === "copymail") { if (!r.email) { toast("Pas d'email : écrivez-le dans la case", true); card.querySelector('[data-k="email"]').focus(); return; } copyText(r.email, "Email copié ✓ Collez-le dans votre messagerie"); }
+  if (a === "mails") openMails(r);
+  if (a === "rel") { (r.relances = r.relances || []).push(todayISO()); r.statut = "envoye"; saveSuivi(); renderClients(); toast("Relance notée ✓ Prochain rappel dans " + relanceDays() + " jours"); }
+  if (a === "fac") openFacture(r);
+  if (a === "fview") showPreview(devisHTML(profilPublic(), r.data, r.facture), "Aperçu de la facture", () => downloadFile(docFile(r, r.facture)));
+  if (a === "fdl") { downloadFile(docFile(r, r.facture)); toast("Facture enregistrée dans vos Téléchargements ✓"); }
+  if (a === "paid") { r.facture.payeLe = todayISO(); r.statut = "paye"; saveSuivi(); renderClients(); toast("Facture payée ✓"); }
+  if (a === "dl") { downloadFile(docFile(r)); toast("Devis enregistré dans vos Téléchargements ✓"); }
+  if (a === "open") openRecord(r);
+  if (a === "del") { if (!confirm(`Supprimer le devis ${r.num} (${r.client || "sans nom"}) de Mes clients ?\nLes fichiers déjà téléchargés ne sont pas touchés.`)) return; suivi.splice(+card.dataset.i, 1); saveSuivi(); renderClients(); toast("Devis retiré de Mes clients"); }
+});
+function openRecord(r) {
+  if (lines.length > 1 && $("d-num").value !== r.num && !confirm(`Ouvrir le devis ${r.num} ? Le devis à l'écran sera remplacé.`)) return;
+  const d = r.data || {};
+  $("d-num").value = r.num; $("d-date").value = r.date || todayISO();
+  $("c-nom").value = r.client || ""; $("c-email").value = r.email || ""; $("c-adresse").value = d.adresse || "";
+  $("c-objet").value = d.objet === "Travaux d'électricité" ? "" : (d.objet || ""); $("c-desc").value = d.desc || "";
+  lines = JSON.parse(JSON.stringify(r.lines || []));
+  $("allmat").checked = lines.length > 0 && lines.every(l => l.client);
+  clientSig = d.clientSig || null; renderCsig();
+  setTva(r.tva ?? d.tva ?? 10);
+  go("p-devis"); toast(`Devis ${r.num} ouvert : modifiez-le puis retéléchargez-le`);
+}
+
+/* Facture */
+let facRec = null;
+function nextFacNum() {
+  const y = new Date().getFullYear(); let c = load("cep_fcompteur", { y, n: 0 }); if (c.y !== y) c = { y, n: 0 };
+  return `FAC-${y}-${String(c.n + 1).padStart(4, "0")}`;
+}
+function bumpFac(n) {
+  const m = /^FAC-(\d{4})-(\d+)$/.exec(n); if (!m) return;
+  let c = load("cep_fcompteur", { y: +m[1], n: 0 }); if (c.y !== +m[1]) c = { y: +m[1], n: 0 };
+  c.n = Math.max(c.n, +m[2]); save("cep_fcompteur", c);
+}
+function openFacture(r) {
+  facRec = r; const F = r.facture || {};
+  $("fac-sub").textContent = `${r.client || "Client sans nom"} · devis ${r.num} · ${eur(r.ttc)} TTC`;
+  $("f-num").value = F.num || nextFacNum();
+  $("f-date").value = F.date || todayISO();
+  $("f-exec").value = F.exec || todayISO();
+  $("f-delai").value = F.delai ?? (Math.round(num(profil.delai)) || 30);
+  const proposé = r2(num(r.ttc) * num(profil.acompte) / 100);
+  $("f-acpt-on").checked = F.num ? F.acompte > 0 : proposé > 0;
+  $("f-acpt").value = F.acompte > 0 ? F.acompte : (proposé || "");
+  facRecap(); $("facm").hidden = false;
+}
+function facValues() {
+  const date = $("f-date").value || todayISO(), delai = Math.max(0, Math.round(num($("f-delai").value)));
+  const acompte = $("f-acpt-on").checked ? Math.min(r2(num($("f-acpt").value)), num(facRec.ttc)) : 0;
+  return { num: $("f-num").value.trim() || nextFacNum(), date, exec: $("f-exec").value || date, delai, echeance: addDays(date, delai), acompte, reste: r2(num(facRec.ttc) - acompte) };
+}
+function facRecap() {
+  $("f-acpt-w").hidden = !$("f-acpt-on").checked;
+  const v = facValues();
+  $("f-recap").innerHTML = `Total ${eur(facRec.ttc)} TTC${v.acompte ? ` − acompte ${eur(v.acompte)}` : ""} → <b>reste à payer ${eur(v.reste)}</b>${v.delai ? `, avant le ${fmtDate(v.echeance)}` : ", à réception"}.`;
+}
+["f-num", "f-date", "f-exec", "f-delai", "f-acpt"].forEach(id => $(id).addEventListener("input", facRecap));
+$("f-acpt-on").onchange = facRecap;
+function commitFacture() {
+  const v = facValues();
+  facRec.facture = Object.assign({}, facRec.facture || {}, v);
+  if (facRec.statut !== "paye") facRec.statut = "facture";
+  bumpFac(v.num); saveSuivi(); $("facm").hidden = true; renderClients();
+  return facRec;
+}
+$("f-cancel").onclick = () => { $("facm").hidden = true; renderClients(); };
+$("f-dl").onclick = () => { const r = commitFacture(); downloadFile(docFile(r, r.facture)); toast(`Facture ${r.facture.num} enregistrée dans vos Téléchargements ✓`); };
+$("f-view").onclick = () => { const r = commitFacture(); showPreview(devisHTML(profilPublic(), r.data, r.facture), "Aperçu de la facture", () => downloadFile(docFile(r, r.facture))); };
+
+const FIELD_IDS = ["d-num", "d-date", "c-nom", "c-email", "c-adresse", "c-objet", "c-desc"];
+function saveDraft() { const o = { tva, lines, clientSig }; FIELD_IDS.forEach(id => o[id] = $(id).value); save("cep_devis3", o); }
+function setTva(v) { tva = v; document.querySelectorAll("#tva-seg button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.tva === v))); }
+function newDevis() {
+  $("d-num").value = nextNumber(); $("d-date").value = todayISO();
+  ["c-nom", "c-email", "c-adresse", "c-objet", "c-desc"].forEach(id => $(id).value = "");
+  lines = [];
+  if (num(profil.dep) > 0) lines.push({ id: "", nom: "Frais de déplacement", unite: "forfait", q: 1, h: 0, mo: num(profil.dep), f: 0, client: false });
+  $("allmat").checked = false;
+  clientSig = null; renderCsig();
+  setTva(10); renderLines();
+}
+$("btn-new").onclick = () => {
+  if (lines.length > 1 && !confirm("Commencer un nouveau devis ? Le devis actuel sera effacé de l'écran (pensez à le télécharger avant).")) return;
+  newDevis(); toast(`Nouveau devis ${$("d-num").value}`); window.scrollTo(0, 0);
+};
+FIELD_IDS.forEach(id => $(id).addEventListener("input", render));
+document.querySelectorAll("#tva-seg button").forEach(b => b.onclick = () => { setTva(+b.dataset.tva); render(); });
+
+/* ================= Page « Liste des travaux » ================= */
+function fillSelects() {
+  const cur = $("ccat").value;
+  $("ccat").innerHTML = `<option value="">Toutes les catégories</option>` + allCats().map(c => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("a-unite").innerHTML = UNITES.map(u => `<option>${esc(u)}</option>`).join("");
+}
+function renderCatalogue() {
+  const list = search($("cq").value, $("ccat").value, 100000);
+  const shown = list.slice(0, 60);
+  $("cat-count").textContent = `(${CAT.length} travaux)`;
+  $("plist").innerHTML = shown.map(it => `<div class="pr" data-id="${esc(it.id)}">
+    <div class="nm"><span class="lab">Travail</span><input data-k="nom" value="${esc(it.nom)}" aria-label="Nom"><small class="${it.mine ? "mine" : ""}">${it.mine ? "⭐ " : ""}${esc(it.cat)}${it.mod ? " · prix modifié" : ""}</small></div>
+    <label class="un"><span class="lab">Unité</span><select data-k="unite">${UNITES.concat(UNITES.includes(it.unite) ? [] : [it.unite]).map(u => `<option${u === it.unite ? " selected" : ""}>${esc(u)}</option>`).join("")}</select></label>
+    <label><span class="lab">Main-d'œuvre</span><div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(itemMO(it), 2))}"><span>€</span></div></label>
+    <label><span class="lab">Matériel</span><div class="unit"><input data-k="f" inputmode="decimal" value="${esc(nf(it.f, 2))}"><span>€</span></div></label>
+    <button class="del" data-del aria-label="${it.mine ? "Supprimer" : "Retirer de la liste"}" title="${it.mine ? "Supprimer" : "Retirer de la liste"}">✕</button></div>`).join("");
+  $("pt-more").textContent = list.length > shown.length ? `Et ${list.length - shown.length} autres : tapez quelques lettres pour les trouver.` : (list.length ? "" : "Rien trouvé.");
+}
+$("cq").addEventListener("input", renderCatalogue);
+$("ccat").addEventListener("change", renderCatalogue);
+$("plist").addEventListener("change", e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const row = e.target.closest(".pr"), id = row.dataset.id;
+  let val = e.target.value.trim();
+  if (k === "mo" || k === "f") val = num(val);
+  if (k === "nom" && !val) { renderCatalogue(); return; }
+  if (id.startsWith("c:")) { const c = custom.find(x => x.id === id); c[k] = val; save("cep_custom", custom); }
+  else { over[id] = Object.assign({}, over[id] || {}, { [k]: val }); save("cep_over", over); }
+  buildCatalogue();
+  toast("Enregistré ✓ Ce prix sera proposé dans vos prochains devis");
+});
+$("plist").addEventListener("click", e => {
+  if (!e.target.closest("[data-del]")) return;
+  const id = e.target.closest(".pr").dataset.id, it = byId(id);
+  if (!confirm(`Retirer « ${it.nom} » de la liste ?`)) return;
+  if (id.startsWith("c:")) { custom = custom.filter(x => x.id !== id); save("cep_custom", custom); }
+  else { hidden.push(id); save("cep_hidden", hidden); }
+  buildCatalogue(); renderCatalogue();
+});
+$("a-add").onclick = () => {
+  const nom = $("a-nom").value.trim();
+  if (!nom) { toast("Écrivez d'abord le nom du travail.", true); $("a-nom").focus(); return; }
+  custom.unshift({ id: "c:" + Date.now().toString(36), cat: MY_CAT, nom, unite: $("a-unite").value, h: 0, mo: num($("a-mo").value), f: num($("a-f").value) });
+  save("cep_custom", custom); buildCatalogue(); fillSelects();
+  ["a-nom", "a-mo", "a-f"].forEach(id => $(id).value = "");
+  $("cq").value = ""; $("ccat").value = ""; renderCatalogue();
+  toast("Ajouté ✓ Il sera proposé quand vous ferez un devis");
+};
+$("a-nom").addEventListener("keydown", e => { if (e.key === "Enter") $("a-add").click(); });
+$("pt-reset").onclick = () => {
+  if (!confirm("Remettre tous les prix d'origine et réafficher les travaux retirés ?")) return;
+  over = {}; hidden = []; save("cep_over", over); save("cep_hidden", hidden);
+  buildCatalogue(); renderCatalogue(); toast("Prix d'origine remis");
+};
+
+/* ================= Page « Mon entreprise » ================= */
+const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-assur": "assur", "p-taux": "taux", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
+Object.entries(PMAP).forEach(([id, k]) => {
+  $(id).value = profil[k] ?? "";
+  $(id).addEventListener("input", e => { profil[k] = e.target.value; save("cep_profil", profil); if (k === "taux" || k === "maj") buildCatalogue(); });
+});
+
+/* Logo : choisi sur l'appareil et gardé dans l'application (pas besoin d'internet) */
+function logoPreview() {
+  const w = $("logo-wrap"); w.innerHTML = "";
+  $("p-logo-del").hidden = !profil.logo;
+  if (!profil.logo) return;
+  const img = new Image(); img.className = "logo-prev"; img.alt = "Aperçu du logo";
+  img.onerror = () => img.remove(); img.src = profil.logo; w.appendChild(img);
+}
+$("p-logo-file").addEventListener("change", e => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 400 / img.width, 160 / img.height);
+      const cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(img.width * s)); cv.height = Math.max(1, Math.round(img.height * s));
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      profil.logo = cv.toDataURL("image/png"); save("cep_profil", profil); logoPreview(); toast("Logo enregistré ✓");
+    };
+    img.onerror = () => toast("Cette image ne peut pas être lue.", true);
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+});
+$("p-logo-del").onclick = () => { profil.logo = ""; save("cep_profil", profil); logoPreview(); };
+
+/* ================= Signatures ================= */
+let clientSig = null; // { img, date }
+let sigCb = null, sigDirty = false, sigMode = "draw", sigDown = false;
+const sigCv = $("sig-c"), sigCtx = sigCv.getContext("2d");
+const SIG_FONT = "'Segoe Script','Brush Script MT','Lucida Handwriting','Snell Roundhand',cursive";
+function sigSetup() {
+  const r = sigCv.getBoundingClientRect(), p = Math.min(window.devicePixelRatio || 1, 2);
+  sigCv.width = r.width * p; sigCv.height = r.height * p;
+  sigCtx.setTransform(p, 0, 0, p, 0, 0);
+  sigCtx.lineCap = "round"; sigCtx.lineJoin = "round"; sigCtx.lineWidth = 2.6; sigCtx.strokeStyle = sigCtx.fillStyle = "#0b2545";
+  sigDirty = false;
+}
+function sigTyped() {
+  const r = sigCv.getBoundingClientRect(), name = $("sig-name").value.trim();
+  sigCtx.clearRect(0, 0, r.width, r.height);
+  let size = 64;
+  do { sigCtx.font = `italic ${size}px ${SIG_FONT}`; size -= 4; } while (sigCtx.measureText(name).width > r.width - 30 && size > 18);
+  sigCtx.textAlign = "center"; sigCtx.textBaseline = "middle";
+  sigCtx.fillText(name, r.width / 2, r.height / 2);
+  sigDirty = !!name;
+}
+function openSig(o) {
+  sigCb = o.onOk; sigMode = o.mode || "draw";
+  $("sig-title").textContent = o.title; $("sig-sub").textContent = o.sub;
+  $("sig-name").hidden = sigMode !== "type"; $("sig-name").value = o.name || "";
+  $("sigm").hidden = false; document.body.style.overflow = "hidden";
+  sigSetup();
+  if (sigMode === "type") { sigTyped(); $("sig-name").focus(); }
+}
+function closeSig() { $("sigm").hidden = true; document.body.style.overflow = ""; }
+const sigPt = e => { const r = sigCv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+sigCv.addEventListener("pointerdown", e => {
+  if (sigMode !== "draw") return;
+  sigDown = true; sigCv.setPointerCapture(e.pointerId);
+  const [x, y] = sigPt(e); sigCtx.beginPath(); sigCtx.moveTo(x, y); sigCtx.lineTo(x + 0.1, y + 0.1); sigCtx.stroke(); sigDirty = true;
+});
+sigCv.addEventListener("pointermove", e => { if (!sigDown) return; const [x, y] = sigPt(e); sigCtx.lineTo(x, y); sigCtx.stroke(); });
+["pointerup", "pointercancel"].forEach(ev => sigCv.addEventListener(ev, () => sigDown = false));
+$("sig-name").addEventListener("input", sigTyped);
+$("sig-clear").onclick = () => { if (sigMode === "type") { $("sig-name").value = ""; sigTyped(); $("sig-name").focus(); } else sigSetup(); };
+$("sig-cancel").onclick = closeSig;
+$("sig-ok").onclick = () => {
+  if (!sigDirty) { toast(sigMode === "type" ? "Écrivez d'abord le nom." : "Signez d'abord dans le cadre.", true); return; }
+  // image allégée à la taille affichée
+  const r = sigCv.getBoundingClientRect(), out = document.createElement("canvas");
+  out.width = Math.round(r.width); out.height = Math.round(r.height);
+  out.getContext("2d").drawImage(sigCv, 0, 0, out.width, out.height);
+  const url = out.toDataURL("image/png");
+  closeSig(); if (sigCb) sigCb(url);
+};
+
+// Signature de l'artisan (une seule fois, ajoutée automatiquement)
+function renderMySig() {
+  const box = $("my-sig-prev");
+  box.innerHTML = profil.sig ? `<img src="${esc(profil.sig)}" alt="Votre signature">` : "Pas encore de signature";
+  $("my-sig-del").hidden = !profil.sig;
+  $("p-sigauto").checked = !!profil.sig && profil.sigAuto !== false;
+  $("p-sigauto").disabled = !profil.sig;
+  $("mysig-hint").innerHTML = profil.sig && profil.sigAuto !== false
+    ? "✔ Votre signature est ajoutée automatiquement."
+    : `Votre signature n'est pas ajoutée. <button class="linkbtn" data-go="p-entreprise">Signer une fois pour toutes</button>`;
+}
+const saveMySig = url => { profil.sig = url; profil.sigAuto = true; save("cep_profil", profil); renderMySig(); toast("Signature enregistrée ✓ Elle sera sur vos devis"); };
+$("my-sig-draw").onclick = () => openSig({ title: "Votre signature", sub: "Signez avec le doigt (ou la souris) dans le cadre blanc.", onOk: saveMySig });
+$("my-sig-type").onclick = () => openSig({ title: "Votre signature écrite", sub: "Écrivez votre nom : il sera affiché comme une signature.", mode: "type", name: profil.nom, onOk: saveMySig });
+$("my-sig-del").onclick = () => { if (!confirm("Effacer votre signature ?")) return; profil.sig = ""; save("cep_profil", profil); renderMySig(); };
+$("p-sigauto").addEventListener("change", e => { profil.sigAuto = e.target.checked; save("cep_profil", profil); renderMySig(); });
+
+// Signature du client (sur la tablette, sur le chantier)
+function renderCsig() {
+  $("csig-done").hidden = !clientSig; $("btn-csig").hidden = !!clientSig;
+  $("csig-img").innerHTML = clientSig ? `<img src="${esc(clientSig.img)}" alt="Signature du client">` : "";
+}
+$("btn-csig").onclick = () => {
+  if (!checkLines()) return;
+  openSig({ title: "Signature du client", sub: "« Bon pour accord » : le client signe avec le doigt dans le cadre blanc.", onOk: url => {
+    clientSig = { img: url, date: todayISO() }; renderCsig(); saveDraft(); toast("Devis signé par le client ✓ Téléchargez-le maintenant");
+  } });
+};
+$("csig-del").onclick = () => { if (!confirm("Effacer la signature du client ?")) return; clientSig = null; renderCsig(); saveDraft(); };
+$("p-mentions-reset").onclick = () => { $("p-mentions").value = profil.mentions = DEFAULT_MENTIONS; save("cep_profil", profil); toast("Mentions d'origine remises"); };
+
+/* ================= Sauvegarde / reprise (passer d'un appareil à l'autre) ================= */
+const BK_APP = "Chiffrage Express Pro";
+function bkInfo() {
+  const d = load("cep_lastbk", "");
+  const n = d ? daysBetween(d, todayISO()) : null;
+  const t = !d ? "Aucune sauvegarde pour l'instant." : n === 0 ? "Dernière sauvegarde : aujourd'hui ✓" : `Dernière sauvegarde : il y a ${n} jour${n > 1 ? "s" : ""}${n >= 7 ? " — pensez à sauvegarder" : ""}.`;
+  $("bk-info").textContent = t;
+  $("bk-info2").textContent = suivi.length ? t : "";
+}
+function backupData() {
+  return { app: BK_APP, version: 1, date: new Date().toISOString(), data: {
+    cep_profil: profil, cep_over: over, cep_hidden: hidden, cep_custom: custom, cep_usage: usage, cep_suivi: suivi,
+    cep_compteur: load("cep_compteur", null), cep_fcompteur: load("cep_fcompteur", null)
+  } };
+}
+async function doBackup() {
+  const name = `Sauvegarde-Chiffrage-${todayISO()}.json`;
+  const blob = new Blob([JSON.stringify(backupData())], { type: "application/json" });
+  const done = msg => { save("cep_lastbk", todayISO()); bkInfo(); toast(msg); };
+  // Sur téléphone / tablette : menu « Partager » (WhatsApp, Drive, email…)
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare) {
+    try {
+      const file = new File([blob], name, { type: "application/json" });
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return done("Sauvegarde envoyée ✓"); }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  downloadFile({ blob, name });
+  done("Sauvegarde téléchargée ✓ Gardez ce fichier");
+}
+function mergeBackup(o) {
+  const d = o && o.app === BK_APP && o.data;
+  if (!d) throw new Error("pas une sauvegarde");
+  let added = 0, updated = 0;
+  const same = (a, b) => a.num === b.num && norm(a.client).trim() === norm(b.client).trim();
+  (Array.isArray(d.cep_suivi) ? d.cep_suivi : []).forEach(inc => {
+    if (!inc || !inc.num) return;
+    const loc = suivi.find(r => same(r, inc));
+    if (!loc) { suivi.push(inc); added++; }
+    else if ((inc.modif || 0) > (loc.modif || 0)) { Object.keys(loc).forEach(k => delete loc[k]); Object.assign(loc, inc); updated++; }
+  });
+  // Coordonnées et réglages : on complète ce qui n'est pas encore rempli ici
+  const P = d.cep_profil || {};
+  Object.keys(P).forEach(k => {
+    const v = profil[k];
+    if (isBlank(v) || String(v) === String(DEFAULT_PROFIL[k])) { if (!isBlank(P[k])) profil[k] = P[k]; }
+  });
+  Object.entries(d.cep_over || {}).forEach(([id, o2]) => { over[id] = Object.assign({}, o2, over[id] || {}); });
+  (d.cep_hidden || []).forEach(id => { if (!hidden.includes(id)) hidden.push(id); });
+  (d.cep_custom || []).forEach(c => { if (c && c.id && !custom.some(x => x.id === c.id || norm(x.nom) === norm(c.nom))) custom.push(c); });
+  Object.entries(d.cep_usage || {}).forEach(([id, n]) => { usage[id] = Math.max(usage[id] || 0, n || 0); });
+  ["cep_compteur", "cep_fcompteur"].forEach(k => {
+    const inc = d[k]; if (!inc || !inc.y) return;
+    const loc = load(k, null);
+    if (!loc || inc.y > loc.y) save(k, inc); else if (inc.y === loc.y && inc.n > loc.n) save(k, inc);
+  });
+  snapSuivi();
+  save("cep_suivi", suivi); save("cep_profil", profil); save("cep_over", over); save("cep_hidden", hidden); save("cep_custom", custom); save("cep_usage", usage);
+  return { added, updated };
+}
+$("bk-save").onclick = doBackup;
+$("bk-save2").onclick = doBackup;
+$("bk-load2").onclick = () => $("bk-file").click();
+$("bk-file").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let res;
+    try { res = mergeBackup(JSON.parse(rd.result)); }
+    catch { return toast("Ce fichier n'est pas une sauvegarde de Chiffrage Express Pro", true); }
+    const msg = `Sauvegarde reprise ✓ ${res.added} devis ajouté${res.added > 1 ? "s" : ""}, ${res.updated} mis à jour`;
+    try { sessionStorage.setItem("cep_bkmsg", msg); } catch {}
+    location.reload();
+  };
+  rd.onerror = () => toast("Impossible de lire ce fichier", true);
+  rd.readAsText(f);
+});
+
+/* ================= Application installable (téléphone, tablette, ordinateur) ================= */
+const enLigne = /^https?:$/.test(location.protocol);
+const installee = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let installEvt = null;
+if (enLigne) {
+  const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.json"; document.head.appendChild(l);
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("btn-install").hidden = false; });
+  addEventListener("appinstalled", () => { $("btn-install").hidden = true; toast("Application installée ✓ Retrouvez-la sur votre écran d'accueil"); });
+  if (isIOS && !installee) $("btn-install").hidden = false;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // demande au téléphone de ne jamais effacer les données
+}
+$("btn-install").onclick = async () => {
+  if (installEvt) { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("btn-install").hidden = true; return; }
+  alert("Pour installer l'application sur l'iPhone ou l'iPad :\n\n1. Ouvrez cette page dans Safari.\n2. Touchez le bouton Partager (le carré avec une flèche vers le haut).\n3. Touchez « Sur l'écran d'accueil », puis « Ajouter ».\n\nL'icône ⚡ Chiffrage apparaît sur votre écran. Elle marche ensuite sans réseau.");
+};
+
+/* ================= Démarrage ================= */
+(function init() {
+  buildCatalogue(); fillSelects(); logoPreview(); renderMySig();
+  if (draft && draft["d-num"]) {
+    FIELD_IDS.forEach(id => { if (draft[id] != null) $(id).value = draft[id]; });
+    lines = Array.isArray(draft.lines) ? draft.lines : [];
+    clientSig = draft.clientSig || null; renderCsig();
+    setTva(draft.tva ?? 10);
+    renderLines();
+  } else newDevis();
+  snapSuivi(); bkInfo();
+  let bkMsg = null; try { bkMsg = sessionStorage.getItem("cep_bkmsg"); sessionStorage.removeItem("cep_bkmsg"); } catch {}
+  if (bkMsg) { go("p-clients"); toast(bkMsg); }
+  else if (!load("cep_guide_vu", false)) { save("cep_guide_vu", true); go("p-aide"); }
+  else go("p-devis");
+})();
+</script>
+</body>
+</html>

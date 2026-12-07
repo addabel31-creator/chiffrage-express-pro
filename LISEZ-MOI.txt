@@ -1,0 +1,110 @@
+CHIFFRAGE EXPRESS PRO
+=====================
+
+Le dossier contient l'application (index.html) et quelques petits
+fichiers qui servent à l'installer sur téléphone et tablette
+(manifest.json, sw.js, icônes). Gardez-les tous ensemble.
+
+
+A. SUR L'ORDINATEUR, SANS RIEN METTRE EN LIGNE
+----------------------------------------------
+1. Clic droit sur le fichier .zip, puis « Extraire tout ».
+   Rangez le dossier à un endroit fixe (par exemple le Bureau).
+2. Ouvrez le dossier, puis double-cliquez sur « index.html ».
+   L'application s'ouvre dans votre navigateur. Pas besoin d'internet.
+Ouvrez-la toujours depuis ce même dossier et avec le même navigateur.
+
+
+B. SUR TÉLÉPHONE, TABLETTE ET ORDINATEUR (GRATUIT)
+--------------------------------------------------
+Un téléphone ne sait pas bien ouvrir un fichier index.html.
+La solution : mettre l'application à une adresse internet gratuite,
+puis l'installer sur chaque appareil. Seule l'application est en ligne :
+les clients, devis et factures restent sur chaque appareil, jamais
+sur internet.
+
+1) Mettre en ligne (une seule fois, environ 5 minutes)
+   a. Sur l'ordinateur, allez sur  app.netlify.com/drop
+   b. Créez un compte gratuit (email + mot de passe, ou avec Google).
+   c. Glissez le dossier « Chiffrage-Express-Pro » (extrait du .zip)
+      dans la zone prévue sur la page.
+   d. Netlify vous donne une adresse du type  xxxx.netlify.app
+      Pour la rendre plus simple : « Site configuration » ->
+      « Change site name » (ex. chiffrage-dupont.netlify.app).
+   Coût : 0 €.
+
+2) Installer sur chaque appareil (une fois par appareil, avec réseau)
+   - Android (Chrome) : ouvrez l'adresse, touchez « 📲 Installer l'appli »
+     en haut, ou le menu ⋮ -> « Installer l'application ».
+   - iPhone / iPad (Safari) : ouvrez l'adresse, bouton Partager
+     (carré avec une flèche) -> « Sur l'écran d'accueil » -> « Ajouter ».
+   - Ordinateur (Chrome ou Edge) : ouvrez l'adresse, touchez
+     « 📲 Installer l'appli ».
+   L'icône ⚡ Chiffrage apparaît. Ensuite, l'application marche
+   SANS RÉSEAU, même sur un chantier.
+
+3) Mettre à jour l'application plus tard
+   Sur Netlify, ouvrez votre site -> onglet « Deploys », et glissez
+   le nouveau dossier. Les appareils reçoivent la nouvelle version
+   tout seuls dès qu'ils ont du réseau (elle s'affiche à l'ouverture
+   suivante). Les données des clients ne sont pas touchées.
+
+
+C. PASSER D'UN APPAREIL À L'AUTRE / COPIE DE SÉCURITÉ
+-----------------------------------------------------
+Chaque appareil garde ses propres données. Pour les rassembler :
+1. Sur l'appareil où vous avez travaillé (ex. le téléphone au chantier) :
+   « ⚙️ Mon entreprise » -> « 💾 Sauvegarder mes données ».
+   Sur téléphone, choisissez où l'envoyer (WhatsApp, email, Drive...).
+2. Sur l'autre appareil (ex. l'ordinateur au bureau) :
+   « 📂 Reprendre une sauvegarde » -> choisissez le fichier.
+Rien n'est effacé : les devis et factures des deux appareils sont
+ajoutés ensemble. Si le même devis existe des deux côtés, c'est la
+version la plus récente qui est gardée.
+Les deux boutons sont aussi en haut de « 👥 Mes clients ».
+
+Conseil : faites une sauvegarde à chaque fois que vous changez
+d'appareil, et gardez-en une copie (clé USB, Drive). C'est votre
+assurance si un téléphone est perdu ou un navigateur effacé.
+
+
+En résumé : faire un devis
+--------------------------
+1. Une seule fois : « ⚙️ Mon entreprise » -> écrivez vos coordonnées
+   et votre prix de l'heure.
+2. « 📝 Mon devis » -> tapez quelques lettres (ex. « pri », « diff 63 »,
+   « r2v 5g6 », « baie 12u ») et touchez le travail proposé.
+3. Chaque ligne a deux prix : la main-d'œuvre et le matériel.
+   Changez-les si besoin. Le client a son propre matériel ? Cochez
+   « Matériel fourni par le client ».
+4. Touchez « ⬇ Télécharger le devis ». Ouvrez votre messagerie,
+   écrivez l'adresse du client et joignez le fichier avec le trombone.
+
+Mes clients, relances et factures
+---------------------------------
+- Chaque devis téléchargé arrive tout seul dans « 👥 Mes clients ».
+- Les cases en haut montrent : en attente, à relancer, à facturer,
+  factures non payées, et ce qui est encaissé cette année.
+- Changez le statut d'un devis dans sa liste (Envoyé, Accepté, Refusé...).
+- Sans réponse après 7 jours, le devis passe « À relancer » (orange).
+  « ✉️ Email de relance » vous donne un message tout prêt.
+  Puis touchez « ✓ J'ai relancé aujourd'hui ».
+- « ✉️ Emails » : des messages prêts pour chaque moment (envoi du devis,
+  relances, merci, acompte, rendez-vous, fin des travaux, facture, rappel
+  de paiement, remerciement, avis). Complétez le jaune, touchez
+  « 📋 Copier le message » et collez-le dans votre email.
+  Votre signature est en bas (avec votre logo si vous en avez ajouté un).
+- Devis accepté : « 🧾 Faire la facture ». Cochez l'acompte s'il a été
+  versé, puis « ⬇ Télécharger la facture ». Quand le client a payé :
+  « 💶 Marquer payée ».
+
+Signatures
+----------
+- Votre signature : une seule fois dans « ⚙️ Mon entreprise » (avec le doigt
+  ou en écrivant votre nom). Elle est ensuite mise toute seule sur vos devis.
+- Le client sur place : « ✍️ Faire signer le client », il signe sur la
+  tablette avec le doigt, puis vous téléchargez le devis signé.
+- Le client à distance : il ouvre le devis reçu, touche « ✍️ Signer ce
+  devis », signe, puis l'enregistre en PDF et vous le renvoie.
+
+Le mode d'emploi complet est dans l'application : « ❓ Mode d'emploi ».
