@@ -12,7 +12,12 @@
 <title>Chiffrage Express Pro</title>
 <style>
 /* ---------- Couleurs ---------- */
-:root,[data-theme="marine"]{
+:root,[data-theme="clair"]{
+  --head:#ffffff; --headtx:#123a6b; --navbd:#d5deeb; --navhov:#eef3fb; --navon:#2563eb; --navontx:#fff; --toast:#1e293b;
+  --pri:#2563eb; --pri2:#1d4fd8; --ink:#16325c; --link:#1d5fc4; --sky:#eaf1fd;
+  --bg:#f7f9fc; --card:#fff; --text:#1a2333; --muted:#5b6678; --line:#dde4ee; --soft:#f1f5fa;
+}
+[data-theme="marine"]{
   --head:#0b2545; --pri:#0b2545; --pri2:#13315c; --ink:#0b2545; --link:#1d4e89; --sky:#e8eef7;
   --bg:#f3f5f9; --card:#fff; --text:#1a2333; --muted:#5b6678; --line:#d6dde8; --soft:#edf0f5;
 }
@@ -37,15 +42,15 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 [hidden]{display:none!important}
 
 /* ---------- En-tête ---------- */
-.top{background:var(--head);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top{background:var(--head);color:var(--headtx,#fff);position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.08);border-bottom:1px solid var(--navbd,transparent)}
 .top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .brand{font-weight:700;font-size:19px;white-space:nowrap;cursor:pointer}
 .nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .install{appearance:none;border:0;background:#f6c344;color:#111;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;min-height:38px;margin-left:12px}
 .install[hidden]{display:none}
-.nav button{appearance:none;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:46px}
-.nav button:hover{background:rgba(255,255,255,.12)}
-.nav button.on{background:#fff;color:#111;border-color:#fff}
+.nav button{appearance:none;border:1.5px solid var(--navbd,rgba(255,255,255,.35));background:transparent;color:var(--headtx,#fff);font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:46px}
+.nav button:hover{background:var(--navhov,rgba(255,255,255,.12))}
+.nav button.on{background:var(--navon,#fff);color:var(--navontx,#111);border-color:var(--navon,#fff)}
 @media (max-width:900px){
   .top-in{flex-wrap:wrap;padding:8px 10px}
   .nav{margin-left:0;width:100%}
@@ -216,11 +221,12 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 .sigdone #csig-img{flex:none}
 .preview{position:fixed;inset:0;z-index:60;background:rgba(10,15,25,.75);display:flex;flex-direction:column}
 .pv-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--head)}
-.pv-bar .pv-t{flex:1;color:#fff;font-weight:700;font-size:18px}
-.pv-bar .btn.ghost{background:#fff;color:#111;border-color:#fff}
+.pv-bar .pv-t{flex:1;color:var(--headtx,#fff);font-weight:700;font-size:18px}
+.pv-bar .btn.ghost{background:#fff;color:#111;border-color:var(--navbd,#fff)}
+.pv-bar{border-bottom:1px solid var(--navbd,transparent)}
 .preview iframe{flex:1;border:0;width:100%;background:#eef1f6}
 @media (max-width:600px){.pv-bar .pv-t{display:none}.pv-bar .btn{flex:1}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--head);color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--toast,var(--head));color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:#b42318}
 /* ---------- Mes clients ---------- */
@@ -457,6 +463,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   <div class="card">
     <h2>Couleurs de l'application</h2>
     <div class="themes" style="margin-top:10px">
+      <button class="th" data-theme="clair"><i style="background:linear-gradient(135deg,#fff 50%,#2563eb 50%);border:1px solid #d5deeb"></i>Clair (conseillé)</button>
       <button class="th" data-theme="marine"><i style="background:#0b2545"></i>Bleu marine</button>
       <button class="th" data-theme="vert"><i style="background:#2c6650"></i>Vert</button>
       <button class="th" data-theme="ardoise"><i style="background:#5a6f8c"></i>Ardoise</button>
@@ -1244,7 +1251,7 @@ Formation de l'utilisateur|h|1|0`]
 ];
 const MY_CAT = "Mes travaux ajoutés";
 const UNITES = ["u", "forfait", "h", "jour", "ml", "m²", "lot", "kWc", "ens."];
-const THEME_ACCENT = { marine: "#0b2545", vert: "#1f4d3a", ardoise: "#334155", sombre: "#0b2545" };
+const THEME_ACCENT = { clair: "#1f5fbf", marine: "#0b2545", vert: "#1f4d3a", ardoise: "#334155", sombre: "#0b2545" };
 
 /* ================= Utilitaires ================= */
 const $ = id => document.getElementById(id);
@@ -1277,13 +1284,13 @@ function go(id) {
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
 /* ================= Couleurs ================= */
-let theme = load("cep_theme", "marine");
+let theme = load("cep_theme2", "clair");   // nouvelle clé : tout le monde passe au thème clair par défaut
 function setTheme(t) {
-  theme = THEME_ACCENT[t] ? t : "marine";
+  theme = THEME_ACCENT[t] ? t : "clair";
   document.documentElement.dataset.theme = theme;
   document.querySelectorAll(".th").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--head").trim();
-  save("cep_theme", theme);
+  save("cep_theme2", theme);
 }
 document.querySelectorAll(".th").forEach(b => b.onclick = () => setTheme(b.dataset.theme));
 setTheme(theme);
@@ -1667,8 +1674,9 @@ table.l th.n{text-align:right}
 .ment p{margin:0 0 3px;break-inside:avoid}
 .ment .t{font-weight:700;color:#4a5568;text-transform:uppercase;letter-spacing:.8px}
 footer{margin-top:8px;text-align:center;font-size:9.5px;color:#6b7689}
-@media (max-width:700px){.sheet{padding:24px 14px}header{flex-direction:column}.ttl{text-align:left}.ttl table{margin-left:0}.blocks,.end{grid-template-columns:1fr}.ment{columns:1}table.l{font-size:12px}}
-@media print{body{background:#fff}.bar,.nop{display:none!important}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}@page{size:A4;margin:12mm}
+/* Petit écran (téléphone) : la feuille garde sa mise en page A4 et est réduite pour tenir en largeur ; on zoome avec les doigts */
+html.fit,html.fit body{overflow-x:hidden}html.fit .sheet{width:860px;max-width:none;margin:6px auto 20px}html.fit .bar{padding:8px 8px 0}
+@media print{body{background:#fff}.bar,.nop{display:none!important}.sheet{box-shadow:none;margin:0!important;padding:0;max-width:none;width:auto!important;zoom:1!important}@page{size:A4;margin:12mm}
 table.l th,.tot .g td{-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>
@@ -1707,6 +1715,7 @@ ${F ? payBox : `<div class="sign">
 <div class="ment"><p class="t">Conditions</p>${mentions.map(m => `<p>${esc(m)}</p>`).join("")}</div>
 <footer>${foot}</footer>
 </div>
+<script>(function(){var W=860;function fit(){var w=document.documentElement.clientWidth,s=document.querySelector(".sheet");if(!s)return;if(w<W+16){document.documentElement.classList.add("fit");s.style.zoom=((w-12)/W).toFixed(4)}else{document.documentElement.classList.remove("fit");s.style.zoom=""}}fit();addEventListener("resize",fit)})()<\/script>
 ${D.clientSig || F ? "" : `<div class="spad nop" id="spad"><div>
 <b>Signature du client — « Bon pour accord »</b><br><small>Signez avec le doigt ou la souris dans le cadre.</small>
 <canvas id="sc"></canvas>

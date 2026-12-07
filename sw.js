@@ -2,7 +2,7 @@
    L'application s'ouvre toujours tout de suite depuis l'appareil ;
    s'il y a du réseau, la nouvelle version est récupérée pour la prochaine ouverture.
    Les clients, devis et factures ne passent JAMAIS par ici : ils restent sur l'appareil. */
-const CACHE = "cep-v1";
+const CACHE = "cep-v2";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
