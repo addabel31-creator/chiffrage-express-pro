@@ -212,6 +212,20 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 .logo-prev{max-height:60px;max-width:200px;display:block;margin-top:6px}
 .sigm{position:fixed;inset:0;z-index:70;background:rgba(10,15,25,.7);display:flex;align-items:center;justify-content:center;padding:12px}
 .sig-box{background:var(--card);border-radius:14px;padding:18px;width:min(720px,100%)}
+.dc-mic{width:100%;font-size:20px;min-height:64px}
+.dc-mic.on{background:#dc2626;border-color:#dc2626;animation:dcp 1.2s infinite}
+@keyframes dcp{50%{box-shadow:0 0 0 8px rgba(220,38,38,.18)}}
+.dc-st{margin:8px 0 0;font-weight:600;color:var(--muted);min-height:1.4em}
+.dc-st.err{color:var(--warn)}
+#dc-txt{min-height:80px}
+.dc-row{display:grid;grid-template-columns:auto 84px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dc-row input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--pri)}
+.dc-row input.q{min-height:44px;text-align:center}
+.dc-row select{width:100%;min-height:46px;font-size:15px;grid-column:1/-1}
+.dc-row small{color:var(--muted);line-height:1.35}
+.dc-row.warn small{color:#b45309}
+.dc-row.off{opacity:.45}
+#dc-res h3{margin:14px 0 2px;font-size:16px;color:var(--ink)}
 #sig-c{width:100%;height:240px;border:2px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;display:block;margin-top:10px;cursor:crosshair}
 .sigprev{border:1.5px dashed var(--line);border-radius:10px;min-height:100px;display:grid;place-items:center;background:#fff;color:#888;padding:8px}
 .sigprev img{max-height:100px;max-width:100%}
@@ -307,6 +321,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
       <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Exemple : pri, tableau, borne…" aria-label="Rechercher un travail">
       <div class="sugg" id="sugg" role="listbox"></div>
     </div>
+    <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
     <div class="quick">
       <button class="btn ghost" id="btn-browse">📂 Voir par catégorie</button>
       <button class="btn ghost" id="btn-free">✏️ Écrire une ligne moi-même</button>
@@ -546,6 +561,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   <details class="qa"><summary>Comment faire une facture ?</summary><p>Quand le devis est <b>Accepté</b>, touchez <b>🧾 Faire la facture</b>. Le numéro et la date sont déjà mis. Si le client a versé un acompte, cochez la case et vérifiez le montant : il sera déduit. Touchez <b>⬇ Télécharger la facture</b>. Quand le client a payé, touchez <b>💶 Marquer payée</b>.<br>Pour que votre IBAN apparaisse sur les factures : ⚙️ Mon entreprise, réglages avancés.</p></details>
   <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👥 Mes clients</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Mon devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
+  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Mon devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux normalement, avec les quantités : « 3 prises de courant, un différentiel 63 ampères type A et 25 mètres de R2V 3G2,5 ». Séparez-les par « et », « puis » ou une petite pause.<br>Touchez <b>J'ai fini</b> : les lignes comprises s'affichent. Vérifiez la quantité et le travail (les lignes marquées ⚠️ sont à vérifier), puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, écrivez dans la case, ou utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Chiffrage apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
   <details class="qa"><summary>Comment retrouver mes clients sur un autre appareil ?</summary><p>Chaque appareil garde ses propres données. Pour passer de l'un à l'autre : sur le premier, <b>⚙️ Mon entreprise</b> → <b>💾 Sauvegarder mes données</b>, envoyez-vous le fichier (WhatsApp, email, Drive…). Sur l'autre, <b>📂 Reprendre une sauvegarde</b> et choisissez le fichier. Rien n'est effacé : les devis des deux appareils sont ajoutés ensemble. Les boutons sont aussi en haut de <b>👥 Mes clients</b>.</p></details>
   <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>📋 Liste des travaux</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
@@ -603,6 +619,21 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   </div>
 </div>
 
+<div class="sigm" id="dictm" hidden role="dialog" aria-label="Dicter mon devis">
+  <div class="sig-box" style="max-height:94vh;overflow:auto">
+    <h2 style="margin:0 0 4px;color:var(--ink)">🎤 Dicter mon devis</h2>
+    <p class="sub" style="margin:0 0 12px;color:var(--muted)">Touchez <b>Parler</b> et dites vos travaux, par exemple : « 3 prises de courant, un différentiel 63 ampères type A et 25 mètres de R2V 3G2,5 ».</p>
+    <button class="btn big dc-mic" id="dc-mic">🎤 Parler</button>
+    <p class="dc-st" id="dc-st"></p>
+    <label class="f full" style="margin-top:6px">Ce que vous avez dit <span class="hint" style="font-weight:400">(vous pouvez corriger ou écrire ici)</span>
+      <textarea id="dc-txt" placeholder="Exemple : 3 prises, 1 tableau 2 rangées, 25 mètres de R2V 3G2,5"></textarea></label>
+    <div id="dc-res"></div>
+    <div class="toolbar">
+      <button class="btn ghost" id="dc-cancel">Annuler</button>
+      <button class="btn" id="dc-ok" disabled>✓ Ajouter au devis</button>
+    </div>
+  </div>
+</div>
 <div class="sigm" id="facm" hidden role="dialog" aria-label="Facture">
   <div class="sig-box" style="max-height:94vh;overflow:auto">
     <h2 style="margin:0 0 4px;color:var(--ink)">🧾 Faire la facture</h2>
@@ -2352,6 +2383,171 @@ $("btn-csig").onclick = () => {
 };
 $("csig-del").onclick = () => { if (!confirm("Effacer la signature du client ?")) return; clientSig = null; renderCsig(); saveDraft(); };
 $("p-mentions-reset").onclick = () => { $("p-mentions").value = profil.mentions = DEFAULT_MENTIONS; save("cep_profil", profil); toast("Mentions d'origine remises"); };
+
+/* ================= Dictée vocale du devis =================
+   1) le téléphone transforme la voix en texte (Chrome, Safari ; il faut du réseau)
+   2) le texte est découpé en travaux (« et », « puis », virgules…)
+   3) chaque morceau : quantité au début (chiffres ou lettres, mètres…), puis recherche dans la liste des travaux
+   4) l'artisan vérifie, corrige, puis ajoute au devis. */
+const NUMW = { zero: 0, "zéro": 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, mille: 1000 };
+function wordsToDigits(s) {
+  const words = s.split(/\s+/), out = [];
+  let cur = null, total = 0;
+  const flush = () => { if (cur !== null) { out.push(String(total + cur)); cur = null; total = 0; } };
+  words.forEach((w, i) => {
+    const parts = w.split("-");
+    if (parts.every(p => p in NUMW) && !(w === "neuf" && i > 0)) {   // « neuf » = « nouveau » sauf en début de phrase
+      parts.forEach(p => {
+        const v = NUMW[p];
+        if (cur === null) cur = 0;
+        if (v === 100) cur = (cur || 1) * 100;
+        else if (v === 1000) { total += (cur || 1) * 1000; cur = 0; }
+        else if (v === 20 && cur % 100 === 4) cur += 76;   // quatre-vingt
+        else cur += v;
+      });
+    } else { flush(); out.push(w); }
+  });
+  flush();
+  return out.join(" ");
+}
+const DC_STOP = new Set("de des du la le les pour avec en au aux sur dans il faut me on je nous mettre poser pose installer installation rajouter ajouter ajoute ajoutez rajoute alors donc voila euh fois environ chacun chacune neuf neuve nouveau nouvelle metre metres m ml lineaire lineaires unite unites piece pieces".split(" "));
+const DC_MAP = { ampere: "a", amperes: "a", amp: "a", amps: "a", milliampere: "ma", milliamperes: "ma", milli: "ma", tetrapolaire: "4p", bipolaire: "2p", tetra: "tetra", prises: "prise", inters: "interrupteur", inter: "interrupteur" };
+function dcKnown(t) { return CAT.some(it => tokScore(it, t) >= 0 || (SYN[t] && tokScore(it, SYN[t]) >= 0)); }
+function dictMatch(q) {
+  let toks = tokens(q).map(t => DC_MAP[t] || t).filter(t => !DC_STOP.has(t));
+  const avant = toks.length;
+  toks = toks.map(t => dcKnown(t) ? t : (/[sx]$/.test(t) && t.length > 3 && dcKnown(t.slice(0, -1)) ? t.slice(0, -1) : null)).filter(Boolean);
+  if (!toks.length || !toks.some(t => t.length > 2)) return { list: [], sure: false };
+  const strict = search(toks.join(" "), "", 6);
+  // « sûr » seulement si tous les mots dits ont été reconnus (sinon : à vérifier)
+  if (strict.length) return { list: strict, sure: toks.length === avant };
+  // Tolérant : le plus de mots possibles qui correspondent
+  const need = Math.ceil(toks.length / 2);
+  const list = CAT.map(it => {
+    let n = 0, s = 0;
+    toks.forEach(t => { const v = Math.max(tokScore(it, t), SYN[t] ? tokScore(it, SYN[t]) : -1); if (v >= 0) { n++; s += v; } });
+    return [n, s + it.pop, it];
+  }).filter(x => x[0] >= need).sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, 6).map(x => x[2]);
+  return { list, sure: false };
+}
+const DC_FILLER = /^((alors|donc|euh|puis|et|ensuite|aussi|il (me )?faut|je veux|on (met|a)|mettre|rajoute[rz]?|ajoute[rz]?)\s+)+/i;
+// Nom d'une ligne libre : la phrase dite, sans la quantité ni « mètres de »
+function dcFreeName(said) {
+  const w = said.replace(DC_FILLER, "").split(/\s+/);
+  while (w.length > 1 && (/^\d+([.,]\d+)?$/.test(w[0]) || w[0].toLowerCase().split("-").every(p => p in NUMW))) w.shift();
+  let n = w.join(" ").replace(/^(m[èe]tres?|ml|m)\s+/i, "").replace(/^(de |des |du |d'|d’|les |le |la |l'|l’)/i, "").trim();
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+function dictParse(text) {
+  const SEP = /\s*(?:[,;]\s+|\.\s+|\n+|\s(?:et puis|et|puis|ensuite|aussi)\s)\s*/i;
+  let s0 = " " + text.replace(/[’`]/g, "'").replace(/[ \t]+/g, " ") + " ";
+  s0 = s0.replace(/\b(vingt|trente|quarante|cinquante|soixante) et (un|une|onze)\b/gi, "$1-$2").replace(/\bva et vient\b/gi, "va-et-vient");
+  const saids = s0.split(SEP);   // la phrase telle qu'elle a été dite (pour l'affichage)
+  const segs = s0.toLowerCase().split(SEP);
+  const out = [];
+  segs.forEach((raw, idx) => {
+    const said = (saids[idx] || raw).trim().replace(DC_FILLER, "");
+    let g = raw.trim().replace(DC_FILLER, "").trim()
+      .replace(/\b([dlj])'/g, "").replace(/\bprises? (de courant|électriques?|electriques?)\b/g, "prise 16 a");
+    if (!g) return;
+    g = wordsToDigits(g)
+      .replace(/(\d+)\s*virgule\s*(\d+)/g, "$1,$2").replace(/(\d)\.(\d)/g, "$1,$2")
+      .replace(/(\d+)\s*p[ôo]les?\b/g, "$1p").replace(/(\d+)\s*g\s*(\d+(?:,\d+)?)/g, "$1g$2")
+      .replace(/\br\s*2\s*v\b/g, "r2v").replace(/\brj\s*45\b/g, "rj45").replace(/(\d+)\s*u\b/g, "$1u")
+      .replace(/(\d+)\s*(?:milli\s*-?\s*amp[èe]res?|ma)\b/g, "$1 ma").replace(/(\d+)\s*(?:amp[èe]res?|a)\b/g, "$1 a")
+      .replace(/(\d)\s*p\s*plus\s*n\b/g, "$1p+n");
+    let q = 1, metres = false;
+    const m = /^(\d+(?:,\d+)?)(?:\s+|\s*(?=m[èe]tres?|m2|m²|ml\b|m\b))(m[èe]tres?\s*carr[ée]s?|m2|m²|m[èe]tres?\s*lin[ée]aires?|m[èe]tres?|ml|m)?\b\s*(.*)$/.exec(g);
+    if (m && m[3] !== undefined) { q = num(m[1]); metres = !!m[2]; g = m[3]; }
+    g = g.replace(/^(de |des |du |d'|les |le |la |l')/, "").trim();
+    if (!g) return;
+    const r = dictMatch(g);
+    out.push({ seg: g, said, free: dcFreeName(said) || g, q: q || 1, metres, list: r.list, sure: r.sure });
+  });
+  return out;
+}
+let dcRows = [];
+function dcRender() {
+  dcRows = dictParse($("dc-txt").value);
+  const nb = dcRows.filter(r => r.list.length).length;
+  $("dc-res").innerHTML = !dcRows.length ? "" : `<h3>${dcRows.length} travau${dcRows.length > 1 ? "x" : ""} compris — vérifiez</h3>` + dcRows.map((r, i) => {
+    // Pas sûr : on propose d'abord une ligne libre (pas de mauvais prix ajouté sans le voir)
+    const free = `<option value="free">✏️ Ligne libre : « ${esc(r.free)} »</option>`;
+    const items = r.list.map(it => `<option value="${esc(it.id)}">${esc(it.nom)} (${esc(it.unite)})</option>`).join("");
+    const opts = r.sure ? items + free : free + items;
+    const note = !r.list.length ? `⚠️ Pas dans la liste : « ${esc(r.said)} ». Une ligne libre sera ajoutée : mettez son prix.`
+      : r.sure ? `« ${esc(r.said)} »${r.metres ? " (en mètres)" : ""}` : `⚠️ Pas sûr : « ${esc(r.said)} ». Ligne libre, ou choisissez un travail proposé dans la liste.`;
+    return `<div class="dc-row${r.list.length && r.sure ? "" : " warn"}" data-i="${i}">
+      <input type="checkbox" checked aria-label="Ajouter cette ligne">
+      <input class="q" inputmode="decimal" value="${nf(r.q, 3)}" aria-label="Quantité">
+      <small>${note}</small>
+      <select aria-label="Travail">${opts}</select></div>`;
+  }).join("");
+  $("dc-ok").disabled = !dcRows.length;
+  $("dc-ok").textContent = dcRows.length ? `✓ Ajouter ${dcRows.length} ligne${dcRows.length > 1 ? "s" : ""} au devis` : "✓ Ajouter au devis";
+}
+$("dc-res").addEventListener("change", e => {
+  if (e.target.type === "checkbox") {
+    e.target.closest(".dc-row").classList.toggle("off", !e.target.checked);
+    const n = [...document.querySelectorAll("#dc-res .dc-row input[type=checkbox]")].filter(c => c.checked).length;
+    $("dc-ok").disabled = !n; $("dc-ok").textContent = `✓ Ajouter ${n} ligne${n > 1 ? "s" : ""} au devis`;
+  }
+});
+let dcT;
+$("dc-txt").addEventListener("input", () => { clearTimeout(dcT); dcT = setTimeout(dcRender, 350); });
+$("dc-ok").onclick = () => {
+  let n = 0;
+  document.querySelectorAll("#dc-res .dc-row").forEach(row => {
+    if (!row.querySelector("input[type=checkbox]").checked) return;
+    const r = dcRows[+row.dataset.i], q = Math.max(0, num(row.querySelector("input.q").value)) || 1, v = row.querySelector("select").value;
+    const it = v !== "free" && CAT.find(x => x.id === v);
+    if (it) {
+      const ex = lines.find(l => l.id === it.id);
+      if (ex) ex.q = r2(num(ex.q) + q);
+      else lines.push({ id: it.id, nom: it.nom, unite: it.unite, q, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0 });
+      usage[it.id] = (usage[it.id] || 0) + 1;
+    } else {
+      const nom = r.free;
+      lines.push({ id: "", nom, unite: r.metres ? "ml" : "u", q, h: 0, mo: 0, f: 0, client: $("allmat").checked && lines.length > 0 });
+    }
+    n++;
+  });
+  save("cep_usage", usage);
+  dcClose(); renderLines();
+  toast(`${n} ligne${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} ✓ Vérifiez les prix`);
+};
+/* Micro */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false, dcBase = "";
+function dcStatus(t, err) { $("dc-st").textContent = t; $("dc-st").className = "dc-st" + (err ? " err" : ""); }
+function dcMicUI() { $("dc-mic").classList.toggle("on", recOn); $("dc-mic").textContent = recOn ? "⏹ J'ai fini de parler" : ($("dc-txt").value.trim() ? "🎤 Continuer à parler" : "🎤 Parler"); }
+function micStart() {
+  if (!SpeechRec) return dcStatus("Ce navigateur ne sait pas écouter. Touchez la case ci-dessous, puis le micro 🎤 de votre clavier pour dicter.", true);
+  dcBase = $("dc-txt").value.trim();
+  rec = new SpeechRec(); rec.lang = "fr-FR"; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => {
+    let t = "";
+    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + (e.results[i].isFinal ? " " : "");
+    $("dc-txt").value = (dcBase ? dcBase + ", " : "") + t.trim();
+    clearTimeout(dcT); dcT = setTimeout(dcRender, 250);
+  };
+  rec.onerror = e => {
+    const msg = { "not-allowed": "Le micro est bloqué. Autorisez le micro pour cette application dans les réglages du navigateur.", "service-not-allowed": "Le micro est bloqué. Autorisez le micro pour cette application dans les réglages du navigateur.", network: "Pas de réseau : la dictée a besoin d'internet. Vous pouvez écrire dans la case, ou utiliser le micro 🎤 de votre clavier.", "no-speech": "Je n'ai rien entendu. Touchez Parler et réessayez.", "audio-capture": "Aucun micro trouvé sur cet appareil." }[e.error];
+    if (msg) dcStatus(msg, true);
+  };
+  rec.onend = () => { recOn = false; dcMicUI(); if (!$("dc-st").classList.contains("err")) dcStatus($("dc-txt").value.trim() ? "C'est noté. Vérifiez les lignes ci-dessous." : ""); dcRender(); };
+  try { rec.start(); recOn = true; dcStatus("J'écoute… parlez normalement, puis touchez « J'ai fini »."); } catch { dcStatus("Impossible de démarrer le micro. Réessayez.", true); }
+  dcMicUI();
+}
+function micStop() { if (rec) try { rec.stop(); } catch {} }
+$("dc-mic").onclick = () => recOn ? micStop() : micStart();
+function dcClose() { micStop(); $("dictm").hidden = true; document.body.style.overflow = ""; }
+$("dc-cancel").onclick = dcClose;
+$("btn-dict").onclick = () => {
+  $("dc-txt").value = ""; $("dc-res").innerHTML = ""; dcRows = []; $("dc-ok").disabled = true; $("dc-ok").textContent = "✓ Ajouter au devis";
+  dcStatus(SpeechRec ? "" : "Sur ce navigateur, utilisez le micro 🎤 de votre clavier dans la case ci-dessous.", !SpeechRec);
+  dcMicUI(); $("dictm").hidden = false; document.body.style.overflow = "hidden";
+};
 
 /* ================= Sauvegarde / reprise (passer d'un appareil à l'autre) ================= */
 const BK_APP = "Chiffrage Express Pro";

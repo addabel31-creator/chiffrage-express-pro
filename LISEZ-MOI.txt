@@ -72,7 +72,8 @@ En résumé : faire un devis
 --------------------------
 1. Une seule fois : « ⚙️ Mon entreprise » -> écrivez vos coordonnées
    et votre prix de l'heure.
-2. « 📝 Mon devis » -> tapez quelques lettres (ex. « pri », « diff 63 »,
+2. « 📝 Mon devis » -> touchez « 🎤 Dicter mon devis » et parlez (avec réseau),
+   ou tapez quelques lettres (ex. « pri », « diff 63 »,
    « r2v 5g6 », « baie 12u ») et touchez le travail proposé.
 3. Chaque ligne a deux prix : la main-d'œuvre et le matériel.
    Changez-les si besoin. Le client a son propre matériel ? Cochez
