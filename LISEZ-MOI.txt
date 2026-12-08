@@ -62,23 +62,23 @@ Téléchargements de l'appareil.
 
 En résumé : faire un devis
 --------------------------
-1. Une seule fois : « ⚙️ Mon entreprise » -> écrivez vos coordonnées
+1. Une seule fois : « ⚙️ Entreprise » -> écrivez vos coordonnées
    et votre prix de l'heure.
-2. « 📝 Mon devis » se fait en 4 étapes, avec le bouton « Suivant » en bas :
+2. « 📝 Devis » se fait en 4 étapes, avec le bouton « Suivant » en bas :
    1 Client : le nom et l'email du client (facultatif).
    2 Prestations : touchez une catégorie, ou tapez quelques lettres
      (ex. « pri », « diff 63 », « r2v 5g6 »), ou touchez
      « 🎤 Dicter mon devis » et parlez (avec réseau).
-   3 Prix : chaque ligne du devis a deux prix, la main-d'œuvre et le
+   3 Tarif : chaque ligne du devis a deux prix, la main-d'œuvre et le
      matériel. Changez-les si besoin. Le client a son propre matériel ?
      Cochez « Matériel fourni par le client ».
    4 Envoi : faites signer le client si besoin, puis touchez
      « ⬇ Télécharger le devis ». Joignez le fichier à votre email
      avec le trombone.
 
-Mes clients, relances et factures
+Clients, relances et factures
 ---------------------------------
-- Chaque devis téléchargé arrive tout seul dans « 👥 Mes clients ».
+- Chaque devis téléchargé arrive tout seul dans « 👥 Clients ».
 - Les cases en haut montrent : en attente, à relancer, à facturer,
   factures non payées, et ce qui est encaissé cette année.
 - Changez le statut d'un devis dans sa liste (Envoyé, Accepté, Refusé...).
@@ -96,11 +96,11 @@ Mes clients, relances et factures
 
 Signatures
 ----------
-- Votre signature : une seule fois dans « ⚙️ Mon entreprise » (avec le doigt
+- Votre signature : une seule fois dans « ⚙️ Entreprise » (avec le doigt
   ou en écrivant votre nom). Elle est ensuite mise toute seule sur vos devis.
 - Le client sur place : « ✍️ Faire signer le client », il signe sur la
   tablette avec le doigt, puis vous téléchargez le devis signé.
 - Le client à distance : il ouvre le devis reçu, touche « ✍️ Signer ce
   devis », signe, puis l'enregistre en PDF et vous le renvoie.
 
-Le mode d'emploi complet est dans l'application : « ⚙️ Mon entreprise », tout en bas, « ❓ Ouvrir le mode d'emploi ».
+Le mode d'emploi complet est dans l'application : « ⚙️ Entreprise », tout en bas, « ❓ Ouvrir le mode d'emploi ».

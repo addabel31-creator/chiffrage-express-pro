@@ -127,14 +127,34 @@ a.btn{text-decoration:none}
 @media (max-width:520px){.quick{grid-template-columns:1fr}}
 .quick.after{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .quick.after .btn{font-size:16px}
+.bc.open{grid-column:1/-1}
+.bc.open .bc-h{background:var(--sky);border-color:var(--pri);border-radius:12px 12px 0 0}
+.bc-h .chev,.bs .chev{margin-left:auto;flex:none;font-size:18px;color:var(--muted);transition:transform .15s}
+.bc.open .bc-h .chev,.bs.open .chev{transform:rotate(90deg);color:var(--pri)}
+.bc-p{border:1.5px solid var(--pri);border-top:0;border-radius:0 0 12px 12px;padding:8px;background:var(--card)}
+.bs{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:15.5px;text-align:left;padding:12px;border-radius:10px;margin:6px 0 0;min-height:52px;cursor:pointer}
+.bs-t{flex:1;min-width:0}
+.bs small{font-weight:500;color:var(--muted);font-size:13px}
+.bs.open{background:var(--sky);border-color:var(--link)}
+.bl{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.bs.open + .bl{padding-left:10px;border-left:3px solid var(--link);margin-left:6px}
+.bi{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;padding:10px 10px 10px 12px;border-radius:10px;cursor:pointer;min-height:56px}
+.bi:hover{border-color:var(--link)}
+.bi .bi-t{flex:1;min-width:0}
+.bi .bi-n{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.bi .bi-m{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.bi .bi-a{flex:none;min-width:44px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--pri);color:#fff;font-weight:800;font-size:20px;padding:0 8px}
+.bi.in{border-color:var(--pri);background:var(--sky)}
+.bi.in .bi-a{font-size:14px}
+.bc-x{display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--link);font:inherit;font-weight:700;padding:10px;cursor:pointer}
 .cat-h{margin:18px 0 0;font-size:16px;color:var(--ink)}
 .browse{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
-.browse button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:60px;display:flex;align-items:center;gap:12px;line-height:1.25}
+.browse .bc-h{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:60px;display:flex;align-items:center;gap:12px;line-height:1.25}
 .browse .ci{flex:none;width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:26px;line-height:1}
 .browse .cn{flex:1;min-width:0}
-.browse button:hover{background:var(--sky)}
-.browse button.mine{border-color:var(--link)}
-.browse small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.browse .bc-h:hover{background:var(--sky)}
+.browse .bc-h.mine{border-color:var(--link)}
+.browse .bc-h small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
 
 /* ---------- Lignes du devis ---------- */
 .allmat{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;margin-bottom:12px;background:var(--soft)}
@@ -159,6 +179,10 @@ a.btn{text-decoration:none}
 .ln-tot{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-bottom:6px}
 .ln-tot small{display:block;color:var(--muted);font-size:12.5px}
 .ln-tot b{font-size:19px;color:var(--ink)}
+.mq{display:flex;align-items:center;gap:8px;padding-left:6px;margin:2px 0 6px;font-size:14.5px;color:var(--muted);font-weight:600}
+.mq select,.mq-all select{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px;max-width:100%}
+.mq.set select{border-color:var(--link);background:var(--sky)}
+.mq-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-weight:600;color:var(--ink)}
 .ln-foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding-left:38px;margin-top:4px}
 .ln-foot .est{font-size:13px;color:var(--muted)}
 @media (max-width:900px){
@@ -189,14 +213,26 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 .addform{display:grid;grid-template-columns:2fr 120px 150px 150px auto;gap:10px;align-items:end}
 @media (max-width:860px){.addform{grid-template-columns:1fr 1fr}.addform .f:first-child{grid-column:1/-1}}
 .plist{display:flex;flex-direction:column;gap:8px}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 150px 46px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pr{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pr.open{border-color:var(--pri);box-shadow:0 0 0 2px color-mix(in srgb,var(--pri) 15%,transparent)}
+.pr-h{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:var(--text);text-align:left;padding:10px 12px;min-height:56px;cursor:pointer;border-radius:10px}
+.pr-h .pr-t{flex:1;min-width:0}
+.pr-h .pr-n{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.pr-h .pr-m{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pr-h .pr-m b{color:var(--ink)}
+.pr-h .chev{flex:none;font-size:18px;color:var(--muted);transition:transform .15s}
+.pr.open .pr-h .chev{transform:rotate(90deg);color:var(--pri)}
+.pr-b{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 150px;gap:8px;align-items:end;padding:0 12px 12px}
+.pr-del{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--warn);font:inherit;font-weight:600;padding:8px 0;cursor:pointer}
+.tb .bl{gap:6px}
+@media (max-width:760px){.pr-b{grid-template-columns:1fr 1fr}.pr-b .nm,.pr-b .un{grid-column:1/-1}}
 .pr .nm small{display:block;font-size:12.5px;color:var(--muted);padding-left:2px}
 .pr .nm small.mine{color:var(--ok);font-weight:700}
 .pr input,.pr select{min-height:46px;font-size:16px;padding:6px 8px}
 .pr .lab{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
 .pr .del{width:46px;height:46px;border:0;background:transparent;color:var(--muted);font-size:19px;cursor:pointer;border-radius:8px}
 .pr .del:hover{background:var(--warnbg);color:var(--warn)}
-@media (max-width:760px){.pr{grid-template-columns:1fr 1fr 46px}.pr .nm{grid-column:1/-1}.pr .un{grid-column:1/-1}}
+
 
 /* ---------- Couleurs ---------- */
 .themes{display:flex;gap:12px;flex-wrap:wrap}
@@ -275,7 +311,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(30px);background:var(--toast,var(--head));color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:#b42318}
-/* ---------- Mes clients ---------- */
+/* ---------- Clients ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
 .kpi{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:var(--text);cursor:pointer;min-height:96px}
 .kpi:hover{background:var(--sky)}
@@ -327,10 +363,10 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <div class="brand" data-go="p-devis">Chiffrage Express Pro</div>
     <button id="btn-install" class="install" hidden>📲 Installer l'appli</button>
     <nav class="nav">
-      <button data-go="p-devis" class="on">📝 Mon devis</button>
-      <button data-go="p-clients">👥 Mes clients</button>
-      <button data-go="p-liste">📋 Liste des travaux</button>
-      <button data-go="p-entreprise">⚙️ Mon entreprise</button>
+      <button data-go="p-devis" class="on">📝 Devis</button>
+      <button data-go="p-liste">💶 Tarification</button>
+      <button data-go="p-clients">👥 Clients</button>
+      <button data-go="p-entreprise">⚙️ Entreprise</button>
     </nav>
   </div>
 </header>
@@ -340,12 +376,12 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 <section class="page on" id="p-devis">
   <div class="banner" id="first-banner" hidden>
     <span>👋 Première fois ? Commencez par écrire le nom de votre entreprise : il apparaîtra en haut de vos devis.</span>
-    <button class="btn sm" data-go="p-entreprise">Mon entreprise</button>
+    <button class="btn sm" data-go="p-entreprise">Entreprise</button>
   </div>
 <nav class="wiz" id="wiz" aria-label="Étapes du devis">
   <button type="button" data-s="1"><b>1</b><span>Client</span></button>
   <button type="button" data-s="2"><b>2</b><span>Prestations</span></button>
-  <button type="button" data-s="3"><b>3</b><span>Prix</span></button>
+  <button type="button" data-s="3"><b>3</b><span>Tarif</span></button>
   <button type="button" data-s="4"><b>4</b><span>Envoi</span></button>
 </nav>
 <div class="wz-body">
@@ -369,6 +405,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <p class="sub">Chaque ligne ci-dessous sera écrite sur le devis, dans cet ordre. Changez la quantité ou les prix si besoin.</p>
     <div class="allmat" id="allmat-w" hidden>
       <label class="chk"><input type="checkbox" id="allmat"> Le client fournit tout le matériel (je facture seulement la main-d'œuvre)</label>
+      <label class="mq-all">🏷️ Même marque pour tout le matériel <select id="mq-all"></select></label>
     </div>
     <div class="lines" id="lines"></div>
     <button class="btn ghost" type="button" data-wz="2" style="margin-top:12px">➕ Ajouter une autre prestation</button>
@@ -424,7 +461,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 
 <!-- =================== MES CLIENTS =================== -->
 <section class="page" id="p-clients">
-  <div class="page-head"><h1>👥 Mes clients</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-head"><h1>👥 Clients</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
   <div class="page-intro">Chaque devis que vous <b>téléchargez</b> arrive ici tout seul. Changez son statut, notez vos relances, et faites la <b>facture</b> quand le client accepte.</div>
   <div class="kpis" id="kpis"></div>
   <div class="card">
@@ -440,10 +477,10 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 
 <!-- =================== LISTE DES TRAVAUX =================== -->
 <section class="page" id="p-liste">
-  <div class="page-head"><h1>📋 Liste des travaux</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
-  <div class="page-intro">C'est la liste qui s'affiche quand vous cherchez un travail dans votre devis. Ici, vous pouvez <b>changer les prix proposés</b>, <b>ajouter vos propres travaux</b>, ou <b>retirer</b> ceux que vous ne faites pas.</div>
+  <div class="page-head"><h1>💶 Tarification</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-intro">Ici, vous réglez <b>vos tarifs une fois pour toutes</b>. Changez un prix : il sera proposé dans <b>tous vos prochains devis</b>. Vous pouvez aussi <b>ajouter</b> ce qui manque, ou <b>cacher</b> ce que vous ne faites pas.</div>
   <div class="card">
-    <h2>Ajouter un travail à la liste</h2>
+    <h2>Ajouter un élément qui manque</h2>
     <div class="addform" style="margin-top:10px">
       <label class="f">Nom du travail<input id="a-nom" type="text" placeholder="Exemple : Pose prise de sol"></label>
       <label class="f">Unité<select id="a-unite"></select></label>
@@ -453,14 +490,14 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     </div>
   </div>
   <div class="card">
-    <h2>Trouver un travail <span class="hint" style="font-weight:400" id="cat-count"></span></h2>
-    <p class="sub">Tapez quelques lettres ou un mot. Les changements sont enregistrés tout seuls.</p>
+    <h2>Chercher un élément pour changer son prix <span class="hint" style="font-weight:400" id="cat-count"></span></h2>
+    <p class="sub">Tapez quelques lettres, ou ouvrez une catégorie. Touchez un élément pour changer son prix : c'est enregistré tout seul.</p>
     <div class="cat-filters">
       <div class="search">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="cq" type="search" placeholder="Exemple : prise, borne, VMC…" autocomplete="off">
       </div>
-      <select id="ccat" aria-label="Catégorie"></select>
+      <select id="ccat" aria-label="Catégorie" hidden></select>
     </div>
     <div class="plist" id="plist"></div>
     <p class="hint" id="pt-more"></p>
@@ -470,7 +507,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 
 <!-- =================== MON ENTREPRISE =================== -->
 <section class="page" id="p-entreprise">
-  <div class="page-head"><h1>⚙️ Mon entreprise</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-head"><h1>⚙️ Entreprise</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
   <div class="page-intro">À remplir une seule fois. Ces informations apparaissent en haut de chaque devis.</div>
   <div class="card">
     <h2>Mes coordonnées</h2>
@@ -492,7 +529,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     </div>
   </div>
   <div class="card">
-    <h2>Mes prix</h2>
+    <h2>Mon prix de l'heure et mes frais</h2>
     <p class="sub">Ils servent seulement à <b>proposer</b> des prix. Vous pouvez toujours les changer dans le devis.</p>
     <div class="fields">
       <label class="f">Mon prix de l'heure<div class="unit"><input id="p-taux" inputmode="decimal"><span>€/h</span></div><span class="hint" style="font-weight:400">Pour proposer la main-d'œuvre</span></label>
@@ -540,24 +577,24 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 10</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 11</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
 <section class="page" id="p-aide">
 <div class="guide">
-  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-entreprise">← Mon entreprise</button></div>
+  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-entreprise">← Entreprise</button></div>
   <div class="page-intro">Faire un devis prend <b>moins d'une minute</b>. Voici comment faire, étape par étape.</div>
 
   <div class="step"><div class="n">1</div><div>
     <h2>Une seule fois : votre entreprise</h2>
-    <p>Touchez <span class="ex">⚙️ Mon entreprise</span> en haut. Écrivez le nom de votre entreprise, votre adresse, votre téléphone et votre prix de l'heure.</p>
+    <p>Touchez <span class="ex">⚙️ Entreprise</span> en haut. Écrivez le nom de votre entreprise, votre adresse, votre téléphone et votre prix de l'heure.</p>
     <p class="hint">C'est enregistré pour toujours sur cet appareil. Vous n'aurez plus à le refaire.</p>
   </div></div>
 
   <div class="step"><div class="n">2</div><div>
     <h2>Le client, puis les prestations</h2>
-    <p>Dans <span class="ex">📝 Mon devis</span>, écrivez d'abord le nom du client (facultatif), puis touchez <b>Les prestations →</b>.</p>
+    <p>Dans <span class="ex">📝 Devis</span>, écrivez d'abord le nom du client (facultatif), puis touchez <b>Les prestations →</b>.</p>
     <p>Tapez quelques lettres dans la grande case, ou touchez une <b>catégorie</b>. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
     <p>Touchez le travail voulu : il s'ajoute au devis. Recommencez pour en ajouter d'autres.</p>
     <p class="hint">Vous ne trouvez pas ? Touchez <b>✏️ Écrire une ligne moi-même</b> et écrivez ce que vous voulez.</p>
@@ -579,22 +616,22 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 
   <h2 style="color:var(--ink);margin:24px 0 10px">Questions fréquentes</h2>
   <details class="qa"><summary>Quelle TVA choisir ?</summary><p><b>10 %</b> : travaux dans un logement de plus de 2 ans. <b>20 %</b> : logement neuf, bureaux, commerces. <b>0 %</b> : si vous êtes auto-entrepreneur sans TVA.</p></details>
-  <details class="qa"><summary>Comment signer mes devis ?</summary><p>Une seule fois : dans <b>⚙️ Mon entreprise</b>, rubrique « Ma signature », touchez <b>✍️ Signer avec le doigt</b> (ou écrivez votre nom). Votre signature sera ensuite mise toute seule sur chaque devis.</p></details>
+  <details class="qa"><summary>Comment signer mes devis ?</summary><p>Une seule fois : dans <b>⚙️ Entreprise</b>, rubrique « Ma signature », touchez <b>✍️ Signer avec le doigt</b> (ou écrivez votre nom). Votre signature sera ensuite mise toute seule sur chaque devis.</p></details>
   <details class="qa"><summary>Comment faire signer le client ?</summary><p><b>Sur place</b> : touchez <b>✍️ Faire signer le client</b>, donnez la tablette au client, il signe avec le doigt. Puis téléchargez le devis : il est signé.<br><b>À distance</b> : envoyez le devis. Le client l'ouvre, touche « ✍️ Signer ce devis », signe, puis l'enregistre en PDF et vous le renvoie.</p></details>
-  <details class="qa"><summary>Où retrouver mes devis envoyés ?</summary><p>Dans <b>👥 Mes clients</b>. Chaque devis téléchargé y arrive tout seul, avec le statut « Envoyé ». Les cases en haut montrent d'un coup d'œil ce qui attend une réponse, ce qu'il faut relancer, facturer, et ce qui est payé. Touchez une case pour ne voir que ces devis.</p></details>
-  <details class="qa"><summary>Comment changer le statut d'un devis ?</summary><p>Dans <b>👥 Mes clients</b>, choisissez le statut dans la liste du devis : En préparation, Envoyé, À relancer, Accepté, Refusé, Facturé, Payé. Si le client signe sur la tablette, le devis passe tout seul en « Accepté ».</p></details>
-  <details class="qa"><summary>Comment relancer un client ?</summary><p>Sans réponse après 7 jours, le devis passe tout seul en <b>« À relancer »</b> (en orange). Touchez <b>✉️ Email de relance</b> : le message est prêt, copiez-le, collez-le dans votre messagerie et envoyez. Puis touchez <b>✓ J'ai relancé aujourd'hui</b> : le rappel repart pour 7 jours. Le nombre de jours se change dans ⚙️ Mon entreprise, réglages avancés.</p></details>
-  <details class="qa"><summary>Comment écrire au client (devis, relance, facture…) ?</summary><p>Touchez <b>✉️ Emails</b> sur un devis dans <b>👥 Mes clients</b>, ou <b>✉️ Email pour le client</b> dans « Mon devis ». Choisissez le message : envoi du devis, relance, merci, acompte, rendez-vous, fin des travaux, facture, rappel de paiement, remerciement, demande d'avis. Celui marqué ★ est conseillé.<br>Complétez les passages en <b>jaune</b>, puis touchez <b>📋 Copier le message</b> et collez-le dans votre email (Ctrl+V). Votre signature est en bas (avec votre logo, seulement si vous en avez ajouté un).<br>Pour signer avec votre nom : ⚙️ Mon entreprise, « Votre prénom et nom ».</p></details>
-  <details class="qa"><summary>Comment faire une facture ?</summary><p>Quand le devis est <b>Accepté</b>, touchez <b>🧾 Faire la facture</b>. Le numéro et la date sont déjà mis. Si le client a versé un acompte, cochez la case et vérifiez le montant : il sera déduit. Touchez <b>⬇ Télécharger la facture</b>. Quand le client a payé, touchez <b>💶 Marquer payée</b>.<br>Pour que votre IBAN apparaisse sur les factures : ⚙️ Mon entreprise, réglages avancés.</p></details>
-  <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👥 Mes clients</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Mon devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
+  <details class="qa"><summary>Où retrouver mes devis envoyés ?</summary><p>Dans <b>👥 Clients</b>. Chaque devis téléchargé y arrive tout seul, avec le statut « Envoyé ». Les cases en haut montrent d'un coup d'œil ce qui attend une réponse, ce qu'il faut relancer, facturer, et ce qui est payé. Touchez une case pour ne voir que ces devis.</p></details>
+  <details class="qa"><summary>Comment changer le statut d'un devis ?</summary><p>Dans <b>👥 Clients</b>, choisissez le statut dans la liste du devis : En préparation, Envoyé, À relancer, Accepté, Refusé, Facturé, Payé. Si le client signe sur la tablette, le devis passe tout seul en « Accepté ».</p></details>
+  <details class="qa"><summary>Comment relancer un client ?</summary><p>Sans réponse après 7 jours, le devis passe tout seul en <b>« À relancer »</b> (en orange). Touchez <b>✉️ Email de relance</b> : le message est prêt, copiez-le, collez-le dans votre messagerie et envoyez. Puis touchez <b>✓ J'ai relancé aujourd'hui</b> : le rappel repart pour 7 jours. Le nombre de jours se change dans ⚙️ Entreprise, réglages avancés.</p></details>
+  <details class="qa"><summary>Comment écrire au client (devis, relance, facture…) ?</summary><p>Touchez <b>✉️ Emails</b> sur un devis dans <b>👥 Clients</b>, ou <b>✉️ Email pour le client</b> dans « Devis ». Choisissez le message : envoi du devis, relance, merci, acompte, rendez-vous, fin des travaux, facture, rappel de paiement, remerciement, demande d'avis. Celui marqué ★ est conseillé.<br>Complétez les passages en <b>jaune</b>, puis touchez <b>📋 Copier le message</b> et collez-le dans votre email (Ctrl+V). Votre signature est en bas (avec votre logo, seulement si vous en avez ajouté un).<br>Pour signer avec votre nom : ⚙️ Entreprise, « Votre prénom et nom ».</p></details>
+  <details class="qa"><summary>Comment faire une facture ?</summary><p>Quand le devis est <b>Accepté</b>, touchez <b>🧾 Faire la facture</b>. Le numéro et la date sont déjà mis. Si le client a versé un acompte, cochez la case et vérifiez le montant : il sera déduit. Touchez <b>⬇ Télécharger la facture</b>. Quand le client a payé, touchez <b>💶 Marquer payée</b>.<br>Pour que votre IBAN apparaisse sur les factures : ⚙️ Entreprise, réglages avancés.</p></details>
+  <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👥 Clients</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
-  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Mon devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
+  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Chiffrage apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
-  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>📋 Liste des travaux</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
+  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>💶 Tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
   <details class="qa"><summary>Comment enlever une ligne du devis ?</summary><p>Touchez la croix <b>✕</b> à droite de la ligne.</p></details>
   <details class="qa"><summary>Comment faire un PDF ?</summary><p>Touchez <b>👁 Voir / Imprimer</b>, puis « 🖨 Imprimer / PDF », et choisissez « Enregistrer au format PDF ».</p></details>
-  <details class="qa"><summary>Comment changer les couleurs ?</summary><p>Dans <b>⚙️ Mon entreprise</b>, rubrique « Couleurs de l'application ».</p></details>
+  <details class="qa"><summary>Comment changer les couleurs ?</summary><p>Dans <b>⚙️ Entreprise</b>, rubrique « Couleurs de l'application ».</p></details>
   <details class="qa"><summary>Mes devis sont-ils perdus si je ferme ?</summary><p>Non. Tout reste sur cet appareil, même après l'avoir éteint. Seul un « effacement des données de navigation » ou un changement de navigateur les fait disparaître. Les devis et factures téléchargés restent aussi dans votre dossier Téléchargements.</p></details>
   <div class="toolbar"><button class="btn" data-go="p-devis" style="max-width:360px">J'ai compris, je fais mon devis →</button></div>
 </div>
@@ -729,13 +766,70 @@ Suppression matériel vétuste (douilles, interrupteurs porcelaine)|u|0.3|5
 Levée d'anomalies diagnostic immobilier (vente, location)|forfait|6|250
 Repérage et étiquetage des circuits|forfait|1|10`],
 
-["Tableaux & protections", "tableau coffret disjoncteur differentiel protection rangee modulaire parafoudre monophase triphase nu pre equipe etanche ip65 porte bornier", `
+["Tableaux & protections", "peigne repartiteur repartiteurs repartition bornier section mm2 mm² 2p 3p 4p 1p mono monophase tri triphase tetra liaison verticale alimentation tableau coffret disjoncteur differentiel protection rangee modulaire parafoudre monophase triphase nu pre equipe etanche ip65 porte bornier", `
+## Remplacement & création
 Remplacement tableau électrique 1 rangée|u|4|250
 Remplacement tableau électrique 2 rangées|u|6|450
 Remplacement tableau électrique 3 rangées|u|8|650
 Remplacement tableau électrique 4 rangées|u|10|850
 Création tableau divisionnaire (garage, annexe)|u|4|220
 Pose gaine technique logement (GTL)|u|3|180
+Peignage et repérage complet du tableau|forfait|1.5|15
+## Monophasé : tableaux
+Tableau monophasé nu 1 rangée (13 modules)|u|2|40
+Tableau monophasé nu 2 rangées (26 modules)|u|2.5|70
+Tableau monophasé nu 3 rangées (39 modules)|u|3|100
+Tableau monophasé nu 4 rangées (52 modules)|u|3.5|140
+Tableau monophasé pré-équipé 2 rangées (différentiels + disjoncteurs)|u|4|250
+Tableau monophasé pré-équipé 3 rangées (différentiels + disjoncteurs)|u|5|380
+Tableau monophasé pré-équipé 4 rangées (différentiels + disjoncteurs)|u|6|480
+## Triphasé : tableaux
+Tableau triphasé nu 3 rangées (39 modules)|u|3.5|130
+Tableau triphasé nu 4 rangées (52 modules)|u|4|170
+Tableau triphasé pré-équipé 3 rangées (différentiels + disjoncteurs)|u|7|650
+Tableau triphasé pré-équipé 4 rangées (différentiels + disjoncteurs)|u|8|850
+Remplacement tableau électrique triphasé 4 rangées|u|14|1300
+Création tableau triphasé (atelier, garage, local technique)|u|6|450
+## Peignes
+Peigne d'alimentation monophasé 13 modules|u|0.2|10
+Peigne d'alimentation monophasé 1P+N 26 modules (2 rangées)|u|0.3|18
+Peigne d'alimentation monophasé à connexion automatique|u|0.2|15
+Peigne d'alimentation triphasé 13 modules|u|0.25|25
+Peigne d'alimentation tétra 3P+N 13 modules|u|0.25|28
+Peigne d'alimentation tétra 3P+N 26 modules|u|0.35|45
+Peigne d'alimentation 3P+N vers disjoncteurs 1P+N (répartition des phases)|u|0.3|30
+Liaison verticale entre rangées monophasée (kit d'alimentation)|u|0.3|15
+Liaison verticale entre rangées tétra (kit d'alimentation)|u|0.4|30
+## Répartiteurs monophasés (2P)
+Répartiteur monophasé 2P 40 A (entrée jusqu'à 10 mm²)|u|0.4|25
+Répartiteur monophasé 2P 63 A (entrée jusqu'à 16 mm²)|u|0.4|30
+Répartiteur monophasé 2P 80 A (entrée jusqu'à 25 mm²)|u|0.45|38
+Répartiteur monophasé 2P 100 A (entrée jusqu'à 25 mm²)|u|0.5|45
+Répartiteur monophasé 2P 125 A (entrée jusqu'à 35 mm²)|u|0.5|60
+## Répartiteurs triphasés (3P)
+Répartiteur triphasé 3P 63 A (entrée jusqu'à 16 mm²)|u|0.5|40
+Répartiteur triphasé 3P 100 A (entrée jusqu'à 25 mm²)|u|0.6|55
+Répartiteur triphasé 3P 125 A (entrée jusqu'à 35 mm²)|u|0.6|70
+Répartiteur triphasé 3P 160 A (entrée jusqu'à 50 mm²)|u|0.75|110
+Répartiteur triphasé 3P 250 A (entrée jusqu'à 120 mm²)|u|1|180
+## Répartiteurs tétra (4P)
+Répartiteur tétra 4P 40 A (entrée jusqu'à 10 mm²)|u|0.5|40
+Répartiteur tétra 4P 63 A (entrée jusqu'à 16 mm²)|u|0.6|50
+Répartiteur tétra 4P 80 A (entrée jusqu'à 25 mm²)|u|0.6|60
+Répartiteur tétra 4P 100 A (entrée jusqu'à 25 mm²)|u|0.65|70
+Répartiteur tétra 4P 125 A (entrée jusqu'à 35 mm²)|u|0.75|85
+Répartiteur tétra 4P 160 A (entrée jusqu'à 50 mm²)|u|0.85|110
+Répartiteur tétra 4P 250 A (entrée jusqu'à 120 mm²)|u|1.1|180
+## Répartiteurs unipolaires (phase, neutre ou terre)
+Répartiteur unipolaire 1P 100 A (entrée jusqu'à 25 mm²)|u|0.3|15
+Répartiteur unipolaire 1P 160 A (entrée jusqu'à 50 mm²)|u|0.4|25
+Répartiteur unipolaire 1P 250 A (entrée jusqu'à 120 mm²)|u|0.5|45
+## Coffrets étanches
+Pose coffret électrique extérieur étanche|u|2|80
+Coffret étanche IP65 1 rangée (garage, extérieur)|u|1.5|50
+Coffret étanche IP65 2 rangées (garage, extérieur)|u|2|90
+Coffret étanche IP65 triphasé 3 rangées|u|3|180
+## Équipements du tableau
 Ajout disjoncteur divisionnaire|u|0.5|15
 Ajout interrupteur différentiel 30 mA type AC|u|0.75|55
 Ajout interrupteur différentiel 30 mA type A|u|0.75|85
@@ -750,27 +844,31 @@ Pose disjoncteur d'abonné|u|1|110
 Pose prise modulaire de tableau|u|0.3|15
 Pose compteur d'énergie divisionnaire (sous-comptage)|u|1|90
 Pose relais / contacteur modulaire|u|0.5|30
-Pose coffret électrique extérieur étanche|u|2|80
-Peignage et repérage complet du tableau|forfait|1.5|15
-Tableau monophasé nu 1 rangée (13 modules)|u|2|40
-Tableau monophasé nu 2 rangées (26 modules)|u|2.5|70
-Tableau monophasé nu 3 rangées (39 modules)|u|3|100
-Tableau monophasé nu 4 rangées (52 modules)|u|3.5|140
-Tableau monophasé pré-équipé 2 rangées (différentiels + disjoncteurs)|u|4|250
-Tableau monophasé pré-équipé 3 rangées (différentiels + disjoncteurs)|u|5|380
-Tableau monophasé pré-équipé 4 rangées (différentiels + disjoncteurs)|u|6|480
-Tableau triphasé nu 3 rangées (39 modules)|u|3.5|130
-Tableau triphasé nu 4 rangées (52 modules)|u|4|170
-Tableau triphasé pré-équipé 3 rangées (différentiels + disjoncteurs)|u|7|650
-Tableau triphasé pré-équipé 4 rangées (différentiels + disjoncteurs)|u|8|850
-Coffret étanche IP65 1 rangée (garage, extérieur)|u|1.5|50
-Coffret étanche IP65 2 rangées (garage, extérieur)|u|2|90
-Coffret étanche IP65 triphasé 3 rangées|u|3|180
 Porte de tableau électrique|u|0.25|35
 Bornier de terre et de neutre supplémentaire|u|0.25|10
 Obturateurs de rangée (lot)|lot|0|5`],
 
-["Disjoncteurs & différentiels", "disjoncteur differentiel inter interrupteur diff id 30ma 300ma type a ac f b hi si s selectif 25a 40a 63a 100a bipolaire 2p 1p+n tetra tetrapolaire 4p 3p+n triphase courbe c d peigne contacteur sectionneur", `
+["Disjoncteurs, différentiels & sectionneurs", "disjoncteur differentiel inter interrupteur diff id 30ma 300ma type a ac f b hi si s selectif 25a 40a 63a 100a bipolaire 2p 1p+n tetra tetrapolaire 4p 3p 3p+n triphase monophase mono tri courbe b c d peigne contacteur sectionneur porte fusible rotatif cadenassable inverseur vigi boitier moule", `
+## Monophasé : disjoncteurs (1P+N, 2P)
+Disjoncteur 1P+N 2 A courbe C|u|0.3|14
+Disjoncteur 1P+N 6 A courbe C|u|0.3|13
+Disjoncteur 1P+N 10 A courbe C|u|0.3|12
+Disjoncteur 1P+N 16 A courbe C|u|0.3|12
+Disjoncteur 1P+N 20 A courbe C|u|0.3|12
+Disjoncteur 1P+N 25 A courbe C|u|0.3|14
+Disjoncteur 1P+N 32 A courbe C|u|0.3|15
+Disjoncteur 1P+N 40 A courbe C|u|0.3|25
+Disjoncteur 1P+N 10 A courbe B|u|0.3|16
+Disjoncteur 1P+N 16 A courbe B|u|0.3|16
+Disjoncteur 1P+N 16 A courbe D|u|0.3|30
+Disjoncteur 1P+N 20 A courbe D|u|0.3|32
+Disjoncteur 1P+N 32 A courbe D|u|0.3|38
+Disjoncteur 1P+N à connexion automatique (embrochable)|u|0.25|22
+Disjoncteur bipolaire 2P 16 A courbe C|u|0.35|35
+Disjoncteur bipolaire 2P 32 A courbe C|u|0.35|45
+Disjoncteur bipolaire 2P 40 A courbe C|u|0.35|55
+Disjoncteur bipolaire 2P 63 A courbe C|u|0.4|90
+## Monophasé : interrupteurs différentiels (2P)
 Interrupteur différentiel 2P 25 A 30 mA type AC|u|0.6|35
 Interrupteur différentiel 2P 40 A 30 mA type AC|u|0.6|40
 Interrupteur différentiel 2P 63 A 30 mA type AC|u|0.6|60
@@ -783,10 +881,51 @@ Interrupteur différentiel 2P 40 A 30 mA type Hi / Si (immunisé)|u|0.6|110
 Interrupteur différentiel 2P 63 A 30 mA type Hi / Si (immunisé)|u|0.6|150
 Interrupteur différentiel 2P 40 A 30 mA type B (borne VE, photovoltaïque)|u|0.75|350
 Interrupteur différentiel 2P 63 A 30 mA type B (borne VE, photovoltaïque)|u|0.75|450
+Interrupteur différentiel 2P 40 A 300 mA type AC|u|0.6|60
 Interrupteur différentiel 2P 63 A 300 mA type S sélectif (tête d'installation)|u|0.75|170
+## Monophasé : disjoncteurs différentiels (1P+N)
+Disjoncteur différentiel monobloc 1P+N 10 A 30 mA type AC|u|0.4|50
+Disjoncteur différentiel monobloc 1P+N 16 A 30 mA type AC|u|0.4|50
+Disjoncteur différentiel monobloc 1P+N 20 A 30 mA type AC|u|0.4|55
+Disjoncteur différentiel monobloc 1P+N 32 A 30 mA type AC|u|0.4|60
+Disjoncteur différentiel monobloc 1P+N 10 A 30 mA type A|u|0.4|70
+Disjoncteur différentiel monobloc 1P+N 16 A 30 mA type A|u|0.4|70
+Disjoncteur différentiel monobloc 1P+N 20 A 30 mA type A|u|0.4|75
+Disjoncteur différentiel monobloc 1P+N 32 A 30 mA type A|u|0.4|80
+Disjoncteur différentiel monobloc 1P+N 40 A 30 mA type A|u|0.4|95
+Disjoncteur différentiel monobloc 1P+N 16 A 30 mA type F|u|0.4|110
+Disjoncteur différentiel monobloc 1P+N 20 A 30 mA type Hi / Si|u|0.4|100
+Disjoncteur différentiel 2P 40 A 30 mA (bloc Vigi)|u|0.6|150
+## Triphasé : disjoncteurs (3P, sans neutre)
+Disjoncteur triphasé 3P 10 A courbe C|u|0.5|45
+Disjoncteur triphasé 3P 16 A courbe C|u|0.5|45
+Disjoncteur triphasé 3P 20 A courbe C|u|0.5|50
+Disjoncteur triphasé 3P 25 A courbe C|u|0.5|55
+Disjoncteur triphasé 3P 32 A courbe C|u|0.5|60
+Disjoncteur triphasé 3P 40 A courbe C|u|0.5|90
+Disjoncteur triphasé 3P 63 A courbe C|u|0.6|130
+Disjoncteur triphasé 3P 16 A courbe D (moteur)|u|0.6|90
+Disjoncteur triphasé 3P 32 A courbe D (moteur)|u|0.6|110
+Disjoncteur triphasé 3P 63 A courbe D (moteur)|u|0.75|190
+Disjoncteur moteur magnéto-thermique 3P réglable|u|0.75|110
+Disjoncteur différentiel 3P 32 A 30 mA (bloc Vigi)|u|1|260
+## Tétra : disjoncteurs (3P+N, 4P)
+Disjoncteur triphasé 3P+N 10 A courbe C|u|0.6|60
+Disjoncteur triphasé 3P+N 16 A courbe C|u|0.6|60
+Disjoncteur triphasé 3P+N 20 A courbe C|u|0.6|65
+Disjoncteur triphasé 3P+N 25 A courbe C|u|0.6|70
+Disjoncteur triphasé 3P+N 32 A courbe C|u|0.6|75
+Disjoncteur triphasé 3P+N 40 A courbe C|u|0.6|110
+Disjoncteur triphasé 3P+N 63 A courbe C|u|0.75|150
+Disjoncteur triphasé 3P+N 16 A courbe D|u|0.6|110
+Disjoncteur tétrapolaire 4P 16 A courbe C|u|0.6|90
+Disjoncteur tétrapolaire 4P 32 A courbe C|u|0.6|110
+Disjoncteur tétrapolaire 4P 63 A courbe C|u|0.75|190
+## Tétra : interrupteurs différentiels (4P)
 Interrupteur différentiel tétra 4P 25 A 30 mA type AC|u|1|140
 Interrupteur différentiel tétra 4P 40 A 30 mA type AC|u|1|150
 Interrupteur différentiel tétra 4P 63 A 30 mA type AC|u|1|170
+Interrupteur différentiel tétra 4P 25 A 30 mA type A|u|1|190
 Interrupteur différentiel tétra 4P 40 A 30 mA type A|u|1|210
 Interrupteur différentiel tétra 4P 63 A 30 mA type A|u|1|240
 Interrupteur différentiel tétra 4P 40 A 30 mA type F|u|1|330
@@ -795,45 +934,58 @@ Interrupteur différentiel tétra 4P 40 A 30 mA type B|u|1.25|650
 Interrupteur différentiel tétra 4P 63 A 30 mA type B|u|1.25|800
 Interrupteur différentiel tétra 4P 63 A 300 mA type S sélectif|u|1|300
 Interrupteur différentiel tétra 4P 100 A 300 mA type S sélectif|u|1.25|420
-Disjoncteur 1P+N 2 A courbe C|u|0.3|14
-Disjoncteur 1P+N 10 A courbe C|u|0.3|12
-Disjoncteur 1P+N 16 A courbe C|u|0.3|12
-Disjoncteur 1P+N 20 A courbe C|u|0.3|12
-Disjoncteur 1P+N 25 A courbe C|u|0.3|14
-Disjoncteur 1P+N 32 A courbe C|u|0.3|15
-Disjoncteur 1P+N 40 A courbe C|u|0.3|25
-Disjoncteur 1P+N 16 A courbe D|u|0.3|30
-Disjoncteur 1P+N 32 A courbe D|u|0.3|38
-Disjoncteur 1P+N à connexion automatique (embrochable)|u|0.25|22
-Disjoncteur différentiel monobloc 1P+N 16 A 30 mA type A|u|0.4|70
-Disjoncteur différentiel monobloc 1P+N 20 A 30 mA type A|u|0.4|75
-Disjoncteur différentiel monobloc 1P+N 32 A 30 mA type A|u|0.4|80
-Disjoncteur triphasé 3P+N 10 A courbe C|u|0.6|60
-Disjoncteur triphasé 3P+N 16 A courbe C|u|0.6|60
-Disjoncteur triphasé 3P+N 20 A courbe C|u|0.6|65
-Disjoncteur triphasé 3P+N 32 A courbe C|u|0.6|75
-Disjoncteur triphasé 3P+N 40 A courbe C|u|0.6|110
-Disjoncteur triphasé 3P+N 63 A courbe C|u|0.75|150
-Disjoncteur triphasé 3P 16 A courbe D (moteur)|u|0.6|90
-Disjoncteur triphasé 3P 32 A courbe D (moteur)|u|0.6|110
-Disjoncteur triphasé 3P 63 A courbe D (moteur)|u|0.75|190
+## Tétra : disjoncteurs différentiels (3P+N, 4P)
+Disjoncteur différentiel triphasé 3P+N 16 A 30 mA (bloc Vigi)|u|1|230
+Disjoncteur différentiel triphasé 3P+N 20 A 30 mA (bloc Vigi)|u|1|240
 Disjoncteur différentiel triphasé 3P+N 32 A 30 mA (bloc Vigi)|u|1|250
-Disjoncteur moteur magnéto-thermique 3P réglable|u|0.75|110
+Disjoncteur différentiel triphasé 3P+N 40 A 30 mA (bloc Vigi)|u|1|320
+Disjoncteur différentiel triphasé 3P+N 63 A 300 mA (bloc Vigi)|u|1.25|420
+Disjoncteur différentiel tétrapolaire 4P 63 A 30 mA (bloc Vigi)|u|1.25|450
+## Sectionneurs
+Interrupteur-sectionneur monophasé 2P 32 A|u|0.4|25
+Interrupteur-sectionneur monophasé 2P 40 A|u|0.4|30
+Interrupteur-sectionneur monophasé 2P 63 A|u|0.4|38
+Interrupteur-sectionneur monophasé 2P 100 A|u|0.5|55
+Interrupteur-sectionneur triphasé 3P 32 A|u|0.5|45
+Interrupteur-sectionneur triphasé 3P 63 A|u|0.5|60
+Interrupteur-sectionneur triphasé 3P 100 A|u|0.6|90
+Interrupteur-sectionneur tétra 4P 40 A|u|0.5|50
+Interrupteur-sectionneur tétra 4P 63 A|u|0.5|60
+Interrupteur-sectionneur tétra 4P 100 A|u|0.75|110
+Interrupteur-sectionneur tétra 4P 125 A|u|0.75|140
+Interrupteur-sectionneur tétra 4P 160 A|u|1|250
+Interrupteur-sectionneur 4P 250 A (boîtier moulé)|u|2|500
+Sectionneur porte-fusible monophasé 1P+N 10 × 38|u|0.3|15
+Sectionneur porte-fusible triphasé 3P 10 × 38|u|0.45|30
+Sectionneur porte-fusible tétra 3P+N 10 × 38|u|0.5|35
+Sectionneur porte-fusible tétra 3P+N 14 × 51|u|0.6|60
+Sectionneur porte-fusible tétra 3P+N 22 × 58|u|0.75|110
+Fusible cylindrique 10 × 38 (gG ou aM)|u|0.05|2
+Fusible cylindrique 14 × 51 / 22 × 58 (gG ou aM)|u|0.05|6
+Interrupteur-sectionneur rotatif cadenassable 3P 25 A (coupure machine)|u|0.75|45
+Interrupteur-sectionneur rotatif cadenassable 3P 63 A|u|1|90
+Interrupteur-sectionneur rotatif étanche 4P 40 A (coupure de proximité)|u|1|70
+Inverseur de source manuel 4P 63 A (groupe électrogène)|u|1.5|250
+## Tête d'installation & forte puissance
+Disjoncteur d'abonné monophasé 15-45 A 500 mA sélectif|u|1|120
+Disjoncteur d'abonné triphasé 4P 10-60 A 500 mA sélectif|u|1.5|280
 Disjoncteur boîtier moulé 3P 100 A|u|2|400
 Disjoncteur boîtier moulé 3P 160 A|u|3|600
 Disjoncteur boîtier moulé 3P 250 A|u|4|900
-Disjoncteur d'abonné triphasé 4P 10-60 A 500 mA sélectif|u|1.5|280
-Interrupteur-sectionneur tétra 4P 63 A|u|0.5|60
-Interrupteur-sectionneur tétra 4P 100 A|u|0.75|110
+Disjoncteur boîtier moulé 3P 400 A|u|5|1600
+Disjoncteur boîtier moulé 4P 100 A|u|2.5|500
+Disjoncteur boîtier moulé 4P 160 A|u|3.5|750
+Disjoncteur boîtier moulé 4P 250 A|u|4.5|1100
+## Contacteurs, peignes & accessoires
+Contacteur monophasé 2P 20 A|u|0.5|35
+Contacteur monophasé 2P 40 A|u|0.6|55
 Contacteur tétrapolaire 4P 25 A|u|0.6|80
 Contacteur tétrapolaire 4P 40 A|u|0.75|120
 Contacteur tétrapolaire 4P 63 A|u|0.75|180
+Parafoudre monophasé type 2 avec protection associée|u|1|120
 Parafoudre triphasé type 2 avec protection associée|u|1.25|300
-Peigne d'alimentation monophasé 13 modules|u|0.2|10
-Peigne d'alimentation triphasé 13 modules|u|0.25|25
-Répartiteur / bornier tétrapolaire 125 A|u|0.75|70
-Remplacement tableau électrique triphasé 4 rangées|u|14|1300
-Création tableau triphasé (atelier, garage, local technique)|u|6|450`],
+Contact auxiliaire / signal défaut|u|0.25|25
+Déclencheur à émission ou à manque de tension (MX / MN)|u|0.5|60`],
 
 ["Prises & circuits", "prise pc circuit specialise courant 16a 20a 32a electromenager cuisine usb", `
 Installation prise 16 A (sur circuit existant)|u|1|15
@@ -908,6 +1060,29 @@ Pose horloge astronomique|u|1|90
 Remplacement lanterne d'éclairage public par LED|u|1|350
 Éclairage de parking : mât + projecteur LED|u|4|900
 Pose balisage LED (allée, escalier)|u|0.5|30`],
+
+["Détecteurs de mouvement & présence", "detecteur mouvement presence infrarouge pir automatique allumage eclairage couloir escalier garage cave wc sanitaire bureau exterieur crepusculaire 180 240 360 plafond mural encastre saillie radio sans fil", `
+## Intérieur : au mur (à la place de l'interrupteur)
+Détecteur de mouvement mural encastré 180° 2 fils (sans neutre)|u|0.6|45
+Détecteur de mouvement mural encastré 180° 3 fils (avec neutre)|u|0.6|40
+Détecteur de mouvement mural en saillie 180°|u|0.6|35
+Détecteur de mouvement mural avec commande (auto / marche / arrêt)|u|0.6|55
+## Intérieur : au plafond
+Détecteur de mouvement plafond 360° en saillie|u|0.75|40
+Détecteur de mouvement plafond 360° encastré (placo, faux plafond)|u|0.75|50
+Détecteur de mouvement couloir / escalier longue portée|u|0.75|70
+Détecteur de présence plafond 360° (bureau, WC, sanitaires)|u|0.75|80
+Détecteur de présence plafond 360° avec mesure de lumière|u|0.75|110
+## Extérieur
+Détecteur de mouvement extérieur 180° IP55|u|0.75|30
+Détecteur de mouvement extérieur 240° IP55|u|0.75|40
+Détecteur de mouvement extérieur 360° au plafond IP55 (porche, auvent)|u|0.75|45
+Détecteur de mouvement extérieur avec crépusculaire réglable|u|0.75|45
+Détecteur de mouvement extérieur longue portée (20 m et plus)|u|0.9|70
+## Sans fil & accessoires
+Détecteur de mouvement radio sans fil + récepteur|u|0.75|70
+Module relais pour détecteur (plusieurs points lumineux)|u|0.5|30
+Cache / grille de protection pour détecteur (garage, gymnase)|u|0.2|20`],
 
 ["Câbles & cheminements", "cable fil gaine goulotte saignee tranchee chemin de cables tube ml metre tirage passage fourreau", `
 Tirage câble 3G1,5 sous gaine encastrée|ml|0.08|1.2
@@ -1000,7 +1175,8 @@ Gaine TPC Ø 160 (enterrée)|ml|0.13|7
 Moulure PVC 20x12|ml|0.15|2
 Goulotte PVC 60x40 avec couvercle|ml|0.25|9`],
 
-["Boîtes, connecteurs & petit matériel", "boite pot pots ba13 ba 13 encastrement encastrer saillie derivation placo platre cloison brique beton maconnerie parpaing doublage etanche ip55 ip67 connecteur wago levier borne domino barrette cosse embout gel jonction repartiteur presse etoupe collier fourniture", `
+["Boîtes, connecteurs & petit matériel", "piquet piquets terre prise de terre cuivre galvanise regard dcl douille fiche couvercle obturateur plafond applique lustre crochet dalle boite pot pots ba13 ba 13 encastrement encastrer saillie derivation placo platre cloison brique beton maconnerie parpaing doublage etanche ip55 ip67 connecteur wago levier borne domino barrette cosse embout gel jonction repartiteur presse etoupe collier fourniture", `
+## Pots d'encastrement placo BA13
 Pot d'encastrement placo BA13 simple (Ø 67, prof. 40)|u|0.25|1
 Pot d'encastrement placo BA13 simple profonde (prof. 50)|u|0.25|1.5
 Pot d'encastrement placo BA13 double (2 postes)|u|0.35|3
@@ -1008,17 +1184,41 @@ Pot d'encastrement placo BA13 triple (3 postes)|u|0.45|4.5
 Pot d'encastrement placo BA13 étanche à l'air simple (RE2020)|u|0.25|2.5
 Pot d'encastrement placo BA13 étanche à l'air double (RE2020)|u|0.35|5
 Pot d'encastrement pour doublage isolant (BA13 + isolant)|u|0.3|2.5
+## Pots d'encastrement brique / béton
 Pot d'encastrement brique / béton simple (Ø 67, à sceller)|u|0.4|0.8
 Pot d'encastrement brique / béton simple profonde|u|0.4|1.2
 Pot d'encastrement brique / béton double (2 postes)|u|0.5|2
 Pot d'encastrement brique / béton triple (3 postes)|u|0.6|3
 Pot d'encastrement pour béton coulé / banché|u|0.3|2
-Boîte DCL placo (plafond ou mur)|u|0.3|3
-Boîte DCL brique / béton (plafond ou mur)|u|0.35|3
+## Pots DCL (pot seul)
+Pot DCL plafond placo BA13 Ø 67 avec crochet de suspension|u|0.3|3
+Pot DCL plafond placo BA13 Ø 85 (gros luminaire, lustre)|u|0.35|6
+Pot DCL plafond étanche à l'air placo (RE2020)|u|0.35|5
+Pot DCL plafond pour dalle béton à couler (Ø 85)|u|0.3|4
+Pot DCL plafond brique / béton à sceller|u|0.45|3
+Pot DCL applique placo BA13 Ø 67|u|0.3|3
+Pot DCL applique étanche à l'air placo (RE2020)|u|0.35|5
+Pot DCL applique brique / béton à sceller|u|0.45|3
+Couvercle / obturateur de pot DCL|u|0.05|1.5
+Douille DCL|u|0.1|3
+Fiche DCL|u|0.1|2
+Kit douille + fiche DCL|u|0.15|5
+## Points DCL complets (pot + couvercle + douille + fiche)
+Point DCL complet plafond placo BA13 Ø 67 (pot + couvercle + douille + fiche)|u|0.5|11
+Point DCL complet plafond placo BA13 Ø 85 (pot + couvercle + douille + fiche)|u|0.55|14
+Point DCL complet plafond étanche à l'air placo (pot + couvercle + douille + fiche)|u|0.55|13
+Point DCL complet plafond dalle béton (pot + couvercle + douille + fiche)|u|0.5|12
+Point DCL complet plafond brique / béton (pot + couvercle + douille + fiche)|u|0.65|11
+Point DCL complet applique placo BA13 Ø 67 (pot + couvercle + douille + fiche)|u|0.5|11
+Point DCL complet applique étanche à l'air placo (pot + couvercle + douille + fiche)|u|0.55|13
+Point DCL complet applique brique / béton (pot + couvercle + douille + fiche)|u|0.65|11
+## Spots
 Capot de protection pour spot encastré (isolant)|u|0.2|6
+## Boîtes en saillie
 Cadre / boîte en saillie simple (prise ou interrupteur)|u|0.25|3
 Cadre / boîte en saillie double|u|0.3|5
 Boîte en saillie étanche IP55 (prise ou interrupteur)|u|0.3|5
+## Boîtes de dérivation
 Boîte de dérivation à encastrer placo|u|0.35|3
 Boîte de dérivation à encastrer brique / béton|u|0.45|3
 Boîte de dérivation étanche IP55 80 × 80 (saillie)|u|0.35|3
@@ -1029,6 +1229,7 @@ Boîte de dérivation étanche IP67 avec presse-étoupes|u|0.5|15
 Boîte de dérivation avec bornes de connexion intégrées|u|0.35|8
 Boîte de dérivation pour combles / faux plafond|u|0.35|4
 Boîte de jonction gel IP68 (câble enterré)|u|0.75|25
+## Connecteurs & dominos
 Connecteur automatique 2 entrées (type Wago)|u|0.03|0.3
 Connecteur automatique 3 entrées (type Wago)|u|0.03|0.4
 Connecteur automatique 5 entrées (type Wago)|u|0.04|0.6
@@ -1039,29 +1240,23 @@ Connecteur étanche à gel (extérieur, enterré)|u|0.1|4
 Barrette de connexion / domino 12 plots|u|0.05|1.5
 Cosses à sertir (lot de 10)|lot|0.1|3
 Embouts de câblage (lot de 100)|lot|0|6
-Répartiteur modulaire 4 pôles 125 A|u|0.5|35
+## Piquets de terre
+Piquet de terre acier cuivré 1 m|u|0.75|15
+Piquet de terre acier cuivré 1,5 m|u|1|20
+Piquet de terre acier cuivré 2 m|u|1.25|28
+Piquet de terre acier galvanisé 1 m|u|0.75|10
+Piquet de terre acier galvanisé 1,5 m|u|1|14
+Piquet de terre acier galvanisé 2 m|u|1.25|18
+Piquet de terre rallongeable (élément 1,2 m + manchon)|u|1|30
+Collier / raccord de piquet de terre|u|0.1|5
+Regard de visite pour piquet de terre|u|0.5|15
+Câble de terre cuivre nu 25 mm² (au mètre)|ml|0.1|4
+## Terre & petit matériel
 Bornier / barrette de terre|u|0.2|8
 Barrette de coupure de terre (mesure de la terre)|u|0.5|15
 Presse-étoupe M20 / M25|u|0.05|1
 Colliers de serrage / attaches (lot de 100)|lot|0|8
 Gaine thermorétractable (lot)|lot|0|5`],
-
-["Rénovation & installation complète", "renovation complete neuf maison appartement logement m2 refection studio t2 t3 t4 cuisine salle de bain", `
-Rénovation électrique complète appartement (au m²)|m²|1|45
-Rénovation électrique complète maison (au m²)|m²|1.1|50
-Installation électrique neuve maison individuelle (au m²)|m²|0.9|40
-Rénovation électrique complète studio|forfait|30|1600
-Rénovation électrique complète T2|forfait|40|2200
-Rénovation électrique complète T3|forfait|55|3000
-Rénovation électrique complète T4 / T5|forfait|70|4000
-Installation électrique cuisine complète|forfait|12|450
-Installation électrique salle de bain complète|forfait|8|300
-Installation électrique garage / atelier|forfait|8|350
-Installation électrique combles aménagés|forfait|10|400
-Installation électrique extension / véranda|forfait|8|300
-Installation électrique local commercial (au m²)|m²|0.8|45
-Dépose de l'ancienne installation|forfait|4|0
-Installation de chantier (coffret provisoire)|forfait|3|250`],
 
 ["Chauffage & eau chaude", "chauffage radiateur convecteur seche serviette plancher chauffant chauffe eau ballon cumulus thermostat pac fil pilote", `
 Fourniture et pose radiateur à inertie 1500 W|u|2|450
@@ -1216,17 +1411,63 @@ Centrale de contrôle d'accès|u|4|900
 Programmation des badges et paramétrage|forfait|1|0
 Alimentation porte automatique|u|2|60`],
 
-["Alarme & vidéosurveillance", "alarme intrusion camera video surveillance detecteur sirene enregistreur fumee daaf co", `
-Fourniture et pose centrale d'alarme sans fil|u|3|450
-Pose détecteur de mouvement|u|0.5|50
-Pose détecteur d'ouverture|u|0.4|35
-Pose sirène intérieure / extérieure|u|1|90
+["Alarme & vidéosurveillance", "alarme intrusion camera cameras video surveillance videosurveillance detecteur sirene enregistreur nvr disque dur switch poe dome bullet tube ptz wifi centrale clavier badge transmetteur gsm 4g rideau bris vitre ouverture contact magnetique inondation fumee daaf co chaleur brouillard", `
+## Caméras
 Pose caméra IP|u|1.5|180
+Caméra IP dôme intérieure 4 MP (PoE)|u|1.25|90
+Caméra IP dôme extérieure 4 MP (PoE, IP67)|u|1.5|120
+Caméra IP tube extérieure 4 MP (PoE, IP67)|u|1.5|110
+Caméra IP extérieure 8 MP / 4K (PoE)|u|1.5|200
+Caméra motorisée PTZ extérieure|u|2.5|450
+Caméra Wi-Fi intérieure|u|0.75|60
+Caméra Wi-Fi extérieure sur batterie / solaire|u|1|130
+Caméra analogique HD (câble coaxial)|u|1.25|60
+Support / boîte de jonction de caméra|u|0.3|15
+## Enregistrement, réseau & réglages
 Pose enregistreur vidéo NVR|u|2|300
+Enregistreur NVR 4 voies PoE|u|1.5|200
+Enregistreur NVR 8 voies PoE|u|2|300
+Enregistreur NVR 16 voies|u|2.5|500
+Disque dur vidéosurveillance 1 To|u|0.25|60
+Disque dur vidéosurveillance 2 To|u|0.25|80
+Disque dur vidéosurveillance 4 To|u|0.25|120
+Switch PoE 4 ports pour caméras|u|0.5|60
+Switch PoE 8 ports pour caméras|u|0.75|110
+Écran de visualisation|u|0.5|120
 Tirage câble pour caméra|ml|0.06|1
 Système de vidéosurveillance 4 caméras|forfait|10|1200
 Paramétrage et accès à distance (smartphone)|forfait|1.5|0
+Panneau « site sous vidéosurveillance »|u|0.2|10
+## Alarme : centrales & commandes
+Fourniture et pose centrale d'alarme sans fil|u|3|450
+Centrale d'alarme filaire (8 zones)|u|3|300
+Centrale d'alarme hybride (filaire + radio)|u|3|400
+Clavier de commande d'alarme|u|0.75|90
+Badge ou télécommande d'alarme|u|0.2|25
+Transmetteur GSM / 4G d'alarme|u|1|150
+Module IP / application smartphone pour alarme|u|0.75|100
+Batterie de secours pour centrale d'alarme|u|0.25|25
+## Alarme : détecteurs
+Pose détecteur de mouvement|u|0.5|50
+Pose détecteur d'ouverture|u|0.4|35
+Détecteur de mouvement infrarouge intérieur (alarme)|u|0.5|45
+Détecteur de mouvement spécial animaux (alarme)|u|0.5|60
+Détecteur de mouvement extérieur double technologie (alarme)|u|1|150
+Détecteur à rideau (fenêtre, baie vitrée)|u|0.5|55
+Détecteur bris de vitre|u|0.4|50
+Détecteur d'ouverture filaire (contact magnétique)|u|0.4|15
+Détecteur d'ouverture radio|u|0.4|35
+Détecteur d'ouverture de portail / porte de garage (contact au sol)|u|0.75|45
+Détecteur d'inondation|u|0.3|40
+## Alarme : sirènes & dissuasion
+Pose sirène intérieure / extérieure|u|1|90
+Sirène intérieure|u|0.5|50
+Sirène extérieure avec flash|u|1|120
+Générateur de brouillard (dissuasion)|u|2|900
+## Fumée, chaleur & monoxyde
 Pose détecteur de fumée (DAAF)|u|0.25|20
+Détecteur de fumée interconnecté radio|u|0.3|45
+Détecteur de chaleur (cuisine, garage)|u|0.3|35
 Pose détecteur de monoxyde de carbone|u|0.25|35`],
 
 ["Sécurité incendie", "incendie ssi baes baeh desenfumage alarme securite erp detection evacuation issue secours", `
@@ -1245,19 +1486,53 @@ Asservissement porte coupe-feu (ventouse)|u|2|150
 Commande de désenfumage / coffret relais|u|3|300
 Vérification annuelle de l'éclairage de sécurité|forfait|2|0`],
 
-["Domotique & automatismes", "domotique connecte volet roulant portail motorisation automatisme store knx garage", `
+["Domotique & automatismes", "domotique connecte volet roulant portail motorisation automatisme store knx garage battant coulissant verin bras enterre cellule photoelectrique photocellule feu clignotant barre palpeuse boucle magnetique telecommande clavier code badge vigik selecteur cle cremaillere ventouse serrure sectionnelle basculante enroulable", `
+## Portail battant
+Motorisation portail battant|u|5|550
+Motorisation portail battant à vérins (2 vantaux)|u|5|500
+Motorisation portail battant à bras articulés (2 vantaux)|u|5|550
+Motorisation portail battant enterrée (2 vantaux)|u|8|1100
+Motorisation portail battant 1 vantail|u|3.5|350
+Serrure électrique de portail|u|1.5|90
+Ventouse électromagnétique de portail|u|1.5|120
+Butée de portail au sol|u|0.75|25
+## Portail coulissant
+Motorisation portail coulissant|u|5|600
+Motorisation portail coulissant jusqu'à 400 kg|u|5|450
+Motorisation portail coulissant jusqu'à 800 kg|u|5.5|650
+Crémaillère de portail coulissant (au mètre)|ml|0.3|12
+## Porte de garage
+Motorisation porte de garage|u|4|450
+Motorisation porte de garage sectionnelle|u|4|400
+Motorisation porte de garage basculante|u|4|380
+Motorisation porte de garage enroulable|u|4|450
+## Sécurité & détection (portail, garage)
+Jeu de cellules photoélectriques (émetteur + récepteur)|u|1|60
+Jeu de cellules photoélectriques sur poteaux|u|1.5|110
+Feu clignotant orange avec antenne|u|0.75|40
+Barre palpeuse / bord sensible de sécurité|u|1|120
+Boucle de détection magnétique au sol (véhicules)|u|3|250
+Détecteur de boucle magnétique|u|0.5|150
+Batterie de secours pour motorisation|u|0.5|50
+Panneau de signalisation « portail automatique »|u|0.2|15
+## Commandes & accès (portail, garage)
+Télécommande supplémentaire (avec programmation)|u|0.25|30
+Récepteur radio universel|u|0.75|50
+Clavier à code extérieur radio|u|0.75|70
+Sélecteur à clé (contacteur à clé)|u|0.75|40
+Lecteur de badges / Vigik pour portail|u|1.5|150
+Module de commande par smartphone (portail connecté)|u|1|90
+## Volets roulants, stores & arrosage
 Motorisation volet roulant existant|u|2|180
 Pose interrupteur de volet roulant|u|0.5|20
 Centralisation des volets roulants|forfait|3|150
-Motorisation portail battant|u|5|550
-Motorisation portail coulissant|u|5|600
-Motorisation porte de garage|u|4|450
+Raccordement store banne électrique|u|1.5|20
+Raccordement électrovannes d'arrosage|u|1|20
+## Domotique & box
 Pose box domotique|u|2|250
 Pose micromodule domotique encastré|u|0.75|50
 Programmation / scénarios domotiques|forfait|2|0
-Installation KNX (par point de commande)|u|1.5|150
-Raccordement store banne électrique|u|1.5|20
-Raccordement électrovannes d'arrosage|u|1|20`],
+Installation KNX (par point de commande)|u|1.5|150`],
 
 ["Tertiaire & industrie : distribution", "tgbt armoire distribution tertiaire industriel canalis gaine a barres triphase puissance bureaux entrepot erp m2 colonne", `
 Fourniture et pose TGBT jusqu'à 250 A|u|24|6000
@@ -1381,14 +1656,16 @@ Petites fournitures et consommables|forfait|0|25
 Études et conception|h|1|0
 Réunion / coordination de chantier|h|1|0
 Mise en service et essais|forfait|2|0
-Formation de l'utilisateur|h|1|0`]
+Formation de l'utilisateur|h|1|0
+Dépose de l'ancienne installation|forfait|4|0
+Installation de chantier (coffret provisoire)|forfait|3|250`]
 ];
 const MY_CAT = "Mes travaux ajoutés";
 // Pictogrammes des catégories (plus faciles à repérer d'un coup d'œil)
 const CAT_ICON = {
   "Dépannage & diagnostic": "🔧", "Mise en sécurité & conformité": "🛡️", "Tableaux & protections": "🗄️",
-  "Disjoncteurs & différentiels": "⚡", "Prises & circuits": "🔌", "Éclairage intérieur": "💡", "Éclairage extérieur": "🌙",
-  "Câbles & cheminements": "🧵", "Câbles, fils & gaines au mètre": "📏", "Boîtes, connecteurs & petit matériel": "📦", "Rénovation & installation complète": "🏠",
+  "Disjoncteurs, différentiels & sectionneurs": "⚡", "Prises & circuits": "🔌", "Éclairage intérieur": "💡", "Éclairage extérieur": "🌙", "Détecteurs de mouvement & présence": "🚶",
+  "Câbles & cheminements": "🧵", "Câbles, fils & gaines au mètre": "📏", "Boîtes, connecteurs & petit matériel": "📦",
   "Chauffage & eau chaude": "🔥", "Ventilation, clim & électroménager": "❄️", "Bornes de recharge (IRVE)": "🚗",
   "Photovoltaïque & stockage": "☀️", "Réseau, VDI & télécom": "📡", "RJ45, prises réseau & baies de brassage": "🌐",
   "Triphasé : prises & circuits": "🏭", "Interphonie & contrôle d'accès": "🔔", "Alarme & vidéosurveillance": "📹",
@@ -1468,11 +1745,14 @@ Object.values(over).forEach(o => { if ("p" in o) delete o.p; });
 const BASE = [], CATS = [];
 CATALOGUE.forEach(([cat, kw, txt]) => {
   const ci = CATS.push(cat) - 1;
-  const rows = txt.trim().split("\n");
-  rows.forEach((line, pos) => {
+  const rows = txt.trim().split("\n").filter(l => !l.startsWith("## "));
+  let sub = "";
+  txt.trim().split("\n").forEach(line => {
+    if (line.startsWith("## ")) { sub = line.slice(3).trim(); return; }
+    const pos = rows.indexOf(line);
     const [nom, unite, h, f] = line.split("|").map(s => s.trim());
     const pop = (CATALOGUE.length - ci) * 0.5 + (1 - pos / rows.length) * 6;
-    BASE.push({ id: "b:" + norm(nom).replace(/[^a-z0-9]+/g, "-"), cat, kw, nom, unite, h: +h, f: +f, mo: null, pop });
+    BASE.push({ id: "b:" + norm(nom).replace(/[^a-z0-9]+/g, "-"), cat, sub, kw, nom, unite, h: +h, f: +f, mo: null, pop });
   });
 });
 let CAT = [];
@@ -1480,7 +1760,7 @@ function buildCatalogue() {
   const hid = new Set(hidden);
   CAT = custom.map(c => Object.assign({ kw: "", mine: true, pop: 10, h: 0, f: 0, mo: null, cat: MY_CAT }, c))
     .concat(BASE.filter(b => !hid.has(b.id)).map(b => Object.assign({}, b, over[b.id] || {}, { mod: !!over[b.id] })));
-  CAT.forEach(it => { it.nn = norm(it.nom); it.cn = norm(it.cat); it.hay = norm(it.cat + " " + it.kw); });
+  CAT.forEach(it => { it.nn = norm(it.nom); it.cn = norm(it.cat); it.hay = norm(it.cat + " " + (it.sub || "") + " " + it.kw); });
 }
 const byId = id => CAT.find(x => x.id === id);
 const allCats = () => (custom.length ? [MY_CAT] : []).concat(CATS);
@@ -1561,7 +1841,7 @@ function compute() {
     const q = num(l.q), mo = num(l.mo), f = l.client ? 0 : num(l.f);
     const tMo = r2(mo * q), tF = r2(f * q);
     moT += tMo; fT += tF;
-    return { lib: l.nom.trim() || "Travaux", qte: q, unite: l.unite, mo, f, client: !!l.client, total: r2(tMo + tF) };
+    return { lib: (l.nom.trim() || "Travaux") + (l.marque ? " – " + l.marque : ""), qte: q, unite: l.unite, mo, f, client: !!l.client, total: r2(tMo + tF) };
   });
   moT = r2(moT); fT = r2(fT);
   const ht = r2(moT + fT), tvaAmt = r2(ht * tva / 100);
@@ -1578,7 +1858,7 @@ function render() {
   renderBasket(c);
   document.querySelectorAll("#lines .ln").forEach((el, i) => { const lg = c.lignes[i]; if (lg) el.querySelector(".ln-tot b").textContent = eur(lg.total); });
   const nClient = lines.filter(l => l.client).length, all = $("allmat");
-  $("allmat-w").hidden = !lines.length;
+  $("allmat-w").hidden = !lines.length; if (!$("mq-all").options.length) renderMqAll();
   all.checked = lines.length > 0 && nClient === lines.length;
   all.indeterminate = nClient > 0 && nClient < lines.length;
   saveDraft();
@@ -1611,6 +1891,30 @@ $("wz-next").onclick = () => {
 $("wz-prev").onclick = () => wz(wzStep - 1);
 document.addEventListener("click", e => { const b = e.target.closest("#wiz [data-s], [data-wz]"); if (b) wz(+(b.dataset.s || b.dataset.wz)); });
 
+/* ================= Marques ================= */
+const MARQUES = ["Legrand", "Schneider Electric", "Hager", "ABB", "Siemens", "Eaton", "Arnould", "Niko", "Debflex", "Wago", "Ingelec", "Blanc Architecture"];
+let lastMarque = load("cep_marques", {});
+function mqOptions(cur, first) {
+  const list = MARQUES.concat(lastMarque._autres || []).filter((m, i, a) => a.indexOf(m) === i);
+  if (cur && !list.includes(cur)) list.push(cur);
+  return (first || `<option value="">Générique (sans marque)</option>`) + list.map(m => `<option${m === cur ? " selected" : ""}>${esc(m)}</option>`).join("") + `<option value="__autre">Autre marque…</option>`;
+}
+function askMarque() {
+  const m = (prompt("Nom de la marque :") || "").trim();
+  if (m && !MARQUES.includes(m)) { lastMarque._autres = (lastMarque._autres || []).filter(x => x !== m).concat(m); save("cep_marques", lastMarque); }
+  return m;
+}
+const hasMat = l => num(l.f) > 0 || !!l.marque;
+function renderMqAll() { $("mq-all").innerHTML = mqOptions("", `<option value="">— Choisir —</option><option value="__gen">Générique (sans marque)</option>`); }
+$("mq-all").addEventListener("change", e => {
+  let m = e.target.value; if (!m) return;
+  if (m === "__autre") { m = askMarque(); if (!m) { renderMqAll(); return; } }
+  if (m === "__gen") m = "";
+  lines.forEach(l => { if (!hasMat(l)) return; l.marque = m; if (l.id) lastMarque[l.id] = m; });
+  save("cep_marques", lastMarque); renderLines(); renderMqAll();
+  toast(m ? `Marque ${m} sur tout le matériel ✓` : "Matériel générique (sans marque) ✓");
+});
+
 /* ================= Lignes ================= */
 function renderLines() {
   const box = $("lines");
@@ -1620,6 +1924,7 @@ function renderLines() {
     box.innerHTML = lines.map((l, i) => `<div class="ln" data-i="${i}">
       <div class="ln-lbl">Ligne ${i + 1} du devis</div>
       <div class="ln-top"><input class="ln-nom" data-k="nom" value="${esc(l.nom)}" placeholder="Écrivez le travail (ex. : Mise en service)" aria-label="Nom du travail"><button class="ln-del" data-a="del" aria-label="Enlever cette ligne" title="Enlever cette ligne">✕</button></div>
+      ${hasMat(l) ? `<label class="mq${l.marque ? " set" : ""}"><span style="white-space:nowrap">🏷️ Marque</span> <select data-k="marque" aria-label="Marque">${mqOptions(l.marque || "")}</select></label>` : ""}
       <div class="ln-body">
         <div class="qty-w">Quantité<div class="qty"><button data-a="minus" aria-label="Moins">−</button><input data-k="q" inputmode="decimal" value="${esc(nf(l.q, 3))}" aria-label="Quantité"><button data-a="plus" aria-label="Plus">+</button><span class="u">${esc(l.unite)}</span></div></div>
         <label class="f price">Main-d'œuvre${num(l.q) !== 1 ? " (à l'unité)" : ""}<div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(l.mo, 2))}"><span>€</span></div></label>
@@ -1628,7 +1933,6 @@ function renderLines() {
       </div>
       <div class="ln-foot">
         <label class="chk small"><input type="checkbox" data-k="client" ${l.client ? "checked" : ""}> Matériel fourni par le client</label>
-        ${num(l.h) ? `<span class="est">Temps estimé : ${nf(l.h)} h${l.unite !== "h" ? " / " + esc(l.unite) : ""}</span>` : ""}
       </div>
     </div>`).join("");
   }
@@ -1638,7 +1942,7 @@ function addLine(it) {
   const ex = lines.find(l => it.id && l.id === it.id);
   if (ex) { ex.q = num(ex.q) + 1; toast(`${it.nom} : quantité ${nf(ex.q)}`); }
   else {
-    lines.push({ id: it.id, nom: it.nom, unite: it.unite, q: 1, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0 });
+    lines.push({ id: it.id, nom: it.nom, unite: it.unite, q: 1, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0, marque: lastMarque[it.id] || "" });
     toast("Ajouté ✓ " + it.nom);
   }
   usage[it.id] = (usage[it.id] || 0) + 1; save("cep_usage", usage);
@@ -1646,7 +1950,7 @@ function addLine(it) {
 }
 function focusLine(i, k) { const el = document.querySelector(`#lines .ln[data-i="${i}"] [data-k="${k}"]`); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }
 $("lines").addEventListener("input", e => {
-  const k = e.target.dataset.k; if (!k || k === "client") return;
+  const k = e.target.dataset.k; if (!k || k === "client" || k === "marque") return;
   const l = lines[+e.target.closest(".ln").dataset.i];
   l[k] = k === "nom" ? e.target.value : num(e.target.value);
   // Un travail ajouté par l'artisan retient ses derniers prix
@@ -1654,8 +1958,15 @@ $("lines").addEventListener("input", e => {
   render();
 });
 $("lines").addEventListener("change", e => {
+  if (e.target.dataset.k === "marque") {
+    const l = lines[+e.target.closest(".ln").dataset.i];
+    let m = e.target.value;
+    if (m === "__autre") m = askMarque() || l.marque || "";
+    l.marque = m; if (l.id) { lastMarque[l.id] = m; save("cep_marques", lastMarque); }
+    renderLines(); return;
+  }
   if (e.target.dataset.k === "client") { lines[+e.target.closest(".ln").dataset.i].client = e.target.checked; renderLines(); }
-  else if (e.target.dataset.k === "q") renderLines();
+  else if (e.target.dataset.k === "q" || e.target.dataset.k === "f") renderLines();
 });
 $("lines").addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
@@ -1673,17 +1984,47 @@ $("btn-free").onclick = () => {
 
 /* ================= Recherche du devis ================= */
 let activeCat = "", suggItems = [], suggIdx = 0;
+let openCat = "", openSub = "";
+function bItems(list) {
+  return `<div class="bl">${list.map(it => {
+    const q = lines.filter(l => l.id === it.id).reduce((t, l) => t + num(l.q), 0);
+    return `<button class="bi${q ? " in" : ""}" data-id="${esc(it.id)}"><span class="bi-t"><span class="bi-n">${esc(it.nom)}</span><span class="bi-m">Main-d'œuvre ${eur(itemMO(it))} · Matériel ${eur(itemF(it))}</span></span><span class="bi-a" aria-label="Ajouter">${q ? "✓ " + nf(q) : "+"}</span></button>`;
+  }).join("")}</div>`;
+}
 function renderBrowse() {
   $("browse").innerHTML = allCats().map(c => {
-    const n = CAT.filter(it => it.cat === c).length;
-    return `<button data-cat="${esc(c)}" class="${c === MY_CAT ? "mine" : ""}"><span class="ci" aria-hidden="true">${catIcon(c)}</span><span class="cn">${esc(c)}<small>${n} travaux</small></span></button>`;
+    const its = CAT.filter(it => it.cat === c), open = c === openCat;
+    let panel = "";
+    if (open) {
+      const subs = [...new Set(its.map(it => it.sub || ""))];
+      if (subs.length > 1 || subs[0]) {
+        panel = subs.map(sb => {
+          const li = its.filter(it => (it.sub || "") === sb), so = sb === openSub;
+          return `<button class="bs${so ? " open" : ""}" data-sub="${esc(sb)}" aria-expanded="${so}"><span class="bs-t">${esc(sb || "Autres")} <small>(${li.length})</small></span><span class="chev" aria-hidden="true">›</span></button>${so ? bItems(li) : ""}`;
+        }).join("");
+      } else panel = bItems(its);
+      panel = `<div class="bc-p">${panel}<button class="bc-x" data-close="1">▲ Fermer « ${esc(c)} »</button></div>`;
+    }
+    return `<div class="bc${open ? " open" : ""}"><button class="bc-h${c === MY_CAT ? " mine" : ""}" data-cat="${esc(c)}" aria-expanded="${open}"><span class="ci" aria-hidden="true">${catIcon(c)}</span><span class="cn">${esc(c)}<small>${its.length} travaux</small></span><span class="chev" aria-hidden="true">›</span></button>${panel}</div>`;
   }).join("");
 }
+function scrollToEl(el) {
+  if (!el) return;
+  const off = ($("top") || document.querySelector(".top")).offsetHeight + 8;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+}
 $("browse").addEventListener("click", e => {
+  const bi = e.target.closest("[data-id]");
+  if (bi) { const it = byId(bi.dataset.id); if (it) { addLine(it); renderBrowse(); } return; }
+  if (e.target.closest("[data-close]")) { const c = openCat; openCat = openSub = ""; renderBrowse(); scrollToEl([...document.querySelectorAll("#browse .bc-h")].find(x => x.dataset.cat === c)); return; }
+  const bs = e.target.closest("[data-sub]");
+  if (bs) { openSub = openSub === bs.dataset.sub ? "" : bs.dataset.sub; const sb = bs.dataset.sub; renderBrowse(); scrollToEl([...document.querySelectorAll("#browse .bs")].find(x => x.dataset.sub === sb)); return; }
   const b = e.target.closest("[data-cat]"); if (!b) return;
-  activeCat = b.dataset.cat;
-  $("q").value = ""; $("q").focus({ preventScroll: true }); $("q").scrollIntoView({ block: "start", behavior: "smooth" });
-  showSugg();
+  const c = b.dataset.cat;
+  openCat = openCat === c ? "" : c; openSub = "";
+  $("sugg").classList.remove("on");
+  renderBrowse();
+  scrollToEl([...document.querySelectorAll("#browse .bc-h")].find(x => x.dataset.cat === c));
 });
 function showSugg() {
   const q = $("q").value.trim(), toks = tokens(q), box = $("sugg");
@@ -1702,7 +2043,7 @@ function showSugg() {
   }
   suggIdx = 0;
   let html = `<div class="sg-h">${head}</div>` + suggItems.map((it, i) => `<button class="sg${i === 0 ? " act" : ""}" data-i="${i}" role="option">
-      <span class="t">${highlight(it.nom, toks)}<span class="c">${catIcon(it.cat)} ${esc(it.cat)}</span></span>
+      <span class="t">${highlight(it.nom, toks)}<span class="c">${catIcon(it.cat)} ${esc(it.cat)}${it.sub ? " · " + esc(it.sub) : ""}</span></span>
       <span class="m">Main-d'œuvre <b>${eur(itemMO(it))}</b><br>Matériel <b>${eur(itemF(it))}</b></span></button>`).join("");
   if (!suggItems.length) html += `<div class="sg-empty">Rien trouvé avec « ${esc(q)} ».</div>`;
   if (q) html += `<button class="sg free" data-free="1">+ Ajouter « ${esc(q)} » à ma liste et au devis</button>`;
@@ -1956,10 +2297,10 @@ $("btn-dl").onclick = () => {
   const f = devisFile();
   downloadFile(f);
   recordDevis(f.d);
-  toast(`Devis téléchargé et ajouté à 👥 Mes clients ✓`);
+  toast(`Devis téléchargé et ajouté à 👥 Clients ✓`);
 };
 
-/* ================= Mes clients : suivi des devis, relances, factures ================= */
+/* ================= Clients : suivi des devis, relances, factures ================= */
 let suivi = load("cep_suivi", []);
 // Chaque devis garde la date de sa dernière modification (« modif ») :
 // à la reprise d'une sauvegarde, c'est la version la plus récente qui gagne.
@@ -2158,7 +2499,7 @@ $("mx-list").onclick = e => { const b = e.target.closest("[data-k]"); if (b) sho
 $("mx-copy").onclick = () => copyMail(true);
 $("mx-plain").onclick = () => copyMail(false);
 $("mx-csubj").onclick = () => copyText($("mx-subj").value, "Objet copié ✓");
-$("mx-to").onclick = () => mxRec.email ? copyText(mxRec.email, "Email du client copié ✓") : toast("Pas d'email pour ce client : ajoutez-le dans 👥 Mes clients ou à l'étape 3", true);
+$("mx-to").onclick = () => mxRec.email ? copyText(mxRec.email, "Email du client copié ✓") : toast("Pas d'email pour ce client : ajoutez-le dans 👥 Clients ou à l'étape 3", true);
 $("mx-close").onclick = closeMails;
 $("mx-body").addEventListener("input", () => { $("mx-ph").hidden = !mailTodo(); });
 $("mx-sent").onclick = () => {
@@ -2168,7 +2509,7 @@ $("mx-sent").onclick = () => {
   saveSuivi(); renderClients(); toast("Relance notée ✓"); $("mx-sent").hidden = true;
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("mailx").hidden) closeMails(); });
-// Depuis « Mon devis » : le devis à l'écran (déjà suivi s'il a été téléchargé)
+// Depuis « Devis » : le devis à l'écran (déjà suivi s'il a été téléchargé)
 $("btn-mails").onclick = () => {
   if (!checkLines()) return;
   const d = devisData(), r = suivi.find(x => x.num === d.num);
@@ -2280,7 +2621,7 @@ $("cl-list").addEventListener("click", e => {
   if (a === "paid") { r.facture.payeLe = todayISO(); r.statut = "paye"; saveSuivi(); renderClients(); toast("Facture payée ✓"); }
   if (a === "dl") { downloadFile(docFile(r)); toast("Devis enregistré dans vos Téléchargements ✓"); }
   if (a === "open") openRecord(r);
-  if (a === "del") { if (!confirm(`Supprimer le devis ${r.num} (${r.client || "sans nom"}) de Mes clients ?\nLes fichiers déjà téléchargés ne sont pas touchés.`)) return; suivi.splice(+card.dataset.i, 1); saveSuivi(); renderClients(); toast("Devis retiré de Mes clients"); }
+  if (a === "del") { if (!confirm(`Supprimer le devis ${r.num} (${r.client || "sans nom"}) de la page Clients ?\nLes fichiers déjà téléchargés ne sont pas touchés.`)) return; suivi.splice(+card.dataset.i, 1); saveSuivi(); renderClients(); toast("Devis retiré de Clients"); }
 });
 function openRecord(r) {
   if (lines.length > 1 && $("d-num").value !== r.num && !confirm(`Ouvrir le devis ${r.num} ? Le devis à l'écran sera remplacé.`)) return;
@@ -2366,17 +2707,44 @@ function fillSelects() {
   $("ccat").innerHTML = `<option value="">Toutes les catégories</option>` + allCats().map(c => `<option value="${esc(c)}"${c === cur ? " selected" : ""}>${catIcon(c)}  ${esc(c)}</option>`).join("");
   $("a-unite").innerHTML = UNITES.map(u => `<option>${esc(u)}</option>`).join("");
 }
+let tCat = "", tSub = "", tOpen = "";
+function prSum(it) { return `Main-d'œuvre <b>${eur(itemMO(it))}</b> · Matériel <b>${eur(it.f)}</b> · ${esc(it.unite)}${it.mod ? " · <b>prix modifié</b>" : ""}`; }
+function prRow(it, showCat) {
+  const open = it.id === tOpen;
+  return `<div class="pr${open ? " open" : ""}" data-id="${esc(it.id)}">
+    <button class="pr-h" data-open="1" aria-expanded="${open}"><span class="pr-t"><span class="pr-n">${esc(it.nom)}</span><span class="pr-m">${prSum(it)}</span>${showCat ? `<span class="pr-m">${catIcon(it.cat)} ${esc(it.cat)}${it.sub ? " · " + esc(it.sub) : ""}</span>` : ""}</span><span class="chev" aria-hidden="true">›</span></button>
+    ${open ? `<div class="pr-b">
+      <label class="f nm">Nom<input data-k="nom" value="${esc(it.nom)}"></label>
+      <label class="f un">Unité<select data-k="unite">${UNITES.concat(UNITES.includes(it.unite) ? [] : [it.unite]).map(u => `<option${u === it.unite ? " selected" : ""}>${esc(u)}</option>`).join("")}</select></label>
+      <label class="f">Main-d'œuvre<div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(itemMO(it), 2))}"><span>€</span></div></label>
+      <label class="f">Matériel<div class="unit"><input data-k="f" inputmode="decimal" value="${esc(nf(it.f, 2))}"><span>€</span></div></label>
+      <button class="pr-del" data-del="1">${it.mine ? "🗑 Supprimer cet élément" : "✕ Cacher cet élément (je ne le fais pas)"}</button>
+    </div>` : ""}</div>`;
+}
 function renderCatalogue() {
-  const list = search($("cq").value, $("ccat").value, 100000);
-  const shown = list.slice(0, 60);
-  $("cat-count").textContent = `(${CAT.length} travaux)`;
-  $("plist").innerHTML = shown.map(it => `<div class="pr" data-id="${esc(it.id)}">
-    <div class="nm"><span class="lab">Travail</span><input data-k="nom" value="${esc(it.nom)}" aria-label="Nom"><small class="${it.mine ? "mine" : ""}">${catIcon(it.cat)} ${esc(it.cat)}${it.mod ? " · prix modifié" : ""}</small></div>
-    <label class="un"><span class="lab">Unité</span><select data-k="unite">${UNITES.concat(UNITES.includes(it.unite) ? [] : [it.unite]).map(u => `<option${u === it.unite ? " selected" : ""}>${esc(u)}</option>`).join("")}</select></label>
-    <label><span class="lab">Main-d'œuvre</span><div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(itemMO(it), 2))}"><span>€</span></div></label>
-    <label><span class="lab">Matériel</span><div class="unit"><input data-k="f" inputmode="decimal" value="${esc(nf(it.f, 2))}"><span>€</span></div></label>
-    <button class="del" data-del aria-label="${it.mine ? "Supprimer" : "Retirer de la liste"}" title="${it.mine ? "Supprimer" : "Retirer de la liste"}">✕</button></div>`).join("");
-  $("pt-more").textContent = list.length > shown.length ? `Et ${list.length - shown.length} autres : tapez quelques lettres pour les trouver.` : (list.length ? "" : "Rien trouvé.");
+  const q = $("cq").value.trim();
+  $("cat-count").textContent = `(${CAT.length} éléments)`;
+  if (q) {
+    const list = search(q, "", 100000), shown = list.slice(0, 60);
+    $("plist").innerHTML = shown.map(it => prRow(it, true)).join("");
+    $("pt-more").textContent = list.length > shown.length ? `Et ${list.length - shown.length} autres : précisez votre recherche.` : (list.length ? "" : "Rien trouvé.");
+    return;
+  }
+  $("pt-more").textContent = "";
+  $("plist").innerHTML = `<div class="browse tb">` + allCats().map(c => {
+    const its = CAT.filter(it => it.cat === c), open = c === tCat;
+    let panel = "";
+    if (open) {
+      const subs = [...new Set(its.map(it => it.sub || ""))];
+      const list = li => `<div class="bl">${li.map(it => prRow(it)).join("")}</div>`;
+      panel = (subs.length > 1 || subs[0])
+        ? subs.map(sb => { const li = its.filter(it => (it.sub || "") === sb), so = sb === tSub;
+            return `<button class="bs${so ? " open" : ""}" data-tsub="${esc(sb)}" aria-expanded="${so}"><span class="bs-t">${esc(sb || "Autres")} <small>(${li.length})</small></span><span class="chev" aria-hidden="true">›</span></button>${so ? list(li) : ""}`; }).join("")
+        : list(its);
+      panel = `<div class="bc-p">${panel}<button class="bc-x" data-tclose="1">▲ Fermer « ${esc(c)} »</button></div>`;
+    }
+    return `<div class="bc${open ? " open" : ""}"><button class="bc-h${c === MY_CAT ? " mine" : ""}" data-tcat="${esc(c)}" aria-expanded="${open}"><span class="ci" aria-hidden="true">${catIcon(c)}</span><span class="cn">${esc(c)}<small>${its.length} éléments</small></span><span class="chev" aria-hidden="true">›</span></button>${panel}</div>`;
+  }).join("") + `</div>`;
 }
 $("cq").addEventListener("input", renderCatalogue);
 $("ccat").addEventListener("change", renderCatalogue);
@@ -2389,12 +2757,21 @@ $("plist").addEventListener("change", e => {
   if (id.startsWith("c:")) { const c = custom.find(x => x.id === id); c[k] = val; save("cep_custom", custom); }
   else { over[id] = Object.assign({}, over[id] || {}, { [k]: val }); save("cep_over", over); }
   buildCatalogue();
+  const it = byId(id); if (it) { const m = row.querySelector(".pr-m"); if (m) m.innerHTML = prSum(it); if (k === "nom") row.querySelector(".pr-n").textContent = it.nom; }
   toast("Enregistré ✓ Ce prix sera proposé dans vos prochains devis");
 });
 $("plist").addEventListener("click", e => {
+  const pick = (sel, attr, v) => [...document.querySelectorAll("#plist " + sel)].find(x => x.dataset[attr] === v);
+  const oc = e.target.closest("[data-open]");
+  if (oc) { const id = oc.closest(".pr").dataset.id; tOpen = tOpen === id ? "" : id; renderCatalogue(); const r = [...document.querySelectorAll("#plist .pr")].find(x => x.dataset.id === id); if (r) scrollToEl(r); return; }
+  const tc = e.target.closest("[data-tcat]");
+  if (tc) { const c = tc.dataset.tcat; tCat = tCat === c ? "" : c; tSub = ""; tOpen = ""; renderCatalogue(); scrollToEl(pick(".bc-h", "tcat", c)); return; }
+  const ts = e.target.closest("[data-tsub]");
+  if (ts) { const sb = ts.dataset.tsub; tSub = tSub === sb ? "" : sb; tOpen = ""; renderCatalogue(); scrollToEl(pick(".bs", "tsub", sb)); return; }
+  if (e.target.closest("[data-tclose]")) { const c = tCat; tCat = tSub = tOpen = ""; renderCatalogue(); scrollToEl(pick(".bc-h", "tcat", c)); return; }
   if (!e.target.closest("[data-del]")) return;
   const id = e.target.closest(".pr").dataset.id, it = byId(id);
-  if (!confirm(`Retirer « ${it.nom} » de la liste ?`)) return;
+  if (!confirm(it.mine ? `Supprimer « ${it.nom} » ?` : `Cacher « ${it.nom} » ? Il ne sera plus proposé dans vos devis.`)) return;
   if (id.startsWith("c:")) { custom = custom.filter(x => x.id !== id); save("cep_custom", custom); }
   else { hidden.push(id); save("cep_hidden", hidden); }
   buildCatalogue(); renderCatalogue();
@@ -2415,7 +2792,7 @@ $("pt-reset").onclick = () => {
   buildCatalogue(); renderCatalogue(); toast("Prix d'origine remis");
 };
 
-/* ================= Page « Mon entreprise » ================= */
+/* ================= Page « Entreprise » ================= */
 const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-assur": "assur", "p-taux": "taux", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
 Object.entries(PMAP).forEach(([id, k]) => {
   $(id).value = profil[k] ?? "";
@@ -2636,7 +3013,7 @@ function dcRender() {
       <span class="dc-u">${esc(r.list[0].unite)}</span>
       <label class="dc-pick"><span class="dc-name">${esc(r.list[0].nom)}</span><span class="dc-chg">▾</span><select aria-label="Travail (touchez pour en choisir un autre)">${opts}</select></label></div>`;
   }).join(""))
-  + (dcRows.ignored && dcRows.ignored.length ? `<p class="dc-ign">Pas dans la liste des travaux : ${dcRows.ignored.map(esc).join(" · ")}</p>` : "");
+  + (dcRows.ignored && dcRows.ignored.length ? `<p class="dc-ign">Pas dans vos tarifs : ${dcRows.ignored.map(esc).join(" · ")}</p>` : "");
   $("dc-ok").disabled = !dcRows.length;
   $("dc-ok").textContent = dcRows.length ? `✓ Ajouter ${dcRows.length} ligne${dcRows.length > 1 ? "s" : ""} au devis` : "✓ Ajouter au devis";
 }
@@ -2662,7 +3039,7 @@ $("dc-ok").onclick = () => {
     if (!it) return;
     const ex = lines.find(l => l.id === it.id);
     if (ex) ex.q = r2(num(ex.q) + q);
-    else lines.push({ id: it.id, nom: it.nom, unite: it.unite, q, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0 });
+    else lines.push({ id: it.id, marque: lastMarque[it.id] || "", nom: it.nom, unite: it.unite, q, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0 });
     usage[it.id] = (usage[it.id] || 0) + 1;
     n++;
   });
