@@ -50,36 +50,31 @@ sur internet.
    suivante). Les données des clients ne sont pas touchées.
 
 
-C. PASSER D'UN APPAREIL À L'AUTRE / COPIE DE SÉCURITÉ
------------------------------------------------------
-Chaque appareil garde ses propres données. Pour les rassembler :
-1. Sur l'appareil où vous avez travaillé (ex. le téléphone au chantier) :
-   « ⚙️ Mon entreprise » -> « 💾 Sauvegarder mes données ».
-   Sur téléphone, choisissez où l'envoyer (WhatsApp, email, Drive...).
-2. Sur l'autre appareil (ex. l'ordinateur au bureau) :
-   « 📂 Reprendre une sauvegarde » -> choisissez le fichier.
-Rien n'est effacé : les devis et factures des deux appareils sont
-ajoutés ensemble. Si le même devis existe des deux côtés, c'est la
-version la plus récente qui est gardée.
-Les deux boutons sont aussi en haut de « 👥 Mes clients ».
-
-Conseil : faites une sauvegarde à chaque fois que vous changez
-d'appareil, et gardez-en une copie (clé USB, Drive). C'est votre
-assurance si un téléphone est perdu ou un navigateur effacé.
+C. OÙ SONT MES DONNÉES ?
+------------------------
+Tout est enregistré automatiquement dans l'application, sur l'appareil
+utilisé : clients, devis en cours, factures, réglages. Rien à faire.
+Chaque appareil garde ses propres données : ce qui est fait sur le
+téléphone n'apparaît pas sur l'ordinateur.
+Les devis et factures téléchargés restent aussi dans le dossier
+Téléchargements de l'appareil.
 
 
 En résumé : faire un devis
 --------------------------
 1. Une seule fois : « ⚙️ Mon entreprise » -> écrivez vos coordonnées
    et votre prix de l'heure.
-2. « 📝 Mon devis » -> touchez « 🎤 Dicter mon devis » et parlez (avec réseau),
-   ou tapez quelques lettres (ex. « pri », « diff 63 »,
-   « r2v 5g6 », « baie 12u ») et touchez le travail proposé.
-3. Chaque ligne a deux prix : la main-d'œuvre et le matériel.
-   Changez-les si besoin. Le client a son propre matériel ? Cochez
-   « Matériel fourni par le client ».
-4. Touchez « ⬇ Télécharger le devis ». Ouvrez votre messagerie,
-   écrivez l'adresse du client et joignez le fichier avec le trombone.
+2. « 📝 Mon devis » se fait en 4 étapes, avec le bouton « Suivant » en bas :
+   1 Client : le nom et l'email du client (facultatif).
+   2 Prestations : touchez une catégorie, ou tapez quelques lettres
+     (ex. « pri », « diff 63 », « r2v 5g6 »), ou touchez
+     « 🎤 Dicter mon devis » et parlez (avec réseau).
+   3 Prix : chaque ligne du devis a deux prix, la main-d'œuvre et le
+     matériel. Changez-les si besoin. Le client a son propre matériel ?
+     Cochez « Matériel fourni par le client ».
+   4 Envoi : faites signer le client si besoin, puis touchez
+     « ⬇ Télécharger le devis ». Joignez le fichier à votre email
+     avec le trombone.
 
 Mes clients, relances et factures
 ---------------------------------

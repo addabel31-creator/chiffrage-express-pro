@@ -125,6 +125,9 @@ a.btn{text-decoration:none}
 .linkbtn{border:0;background:none;color:var(--link);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:6px 4px;min-height:40px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 @media (max-width:520px){.quick{grid-template-columns:1fr}}
+.quick.after{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.quick.after .btn{font-size:16px}
+.cat-h{margin:18px 0 0;font-size:16px;color:var(--ink)}
 .browse{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
 .browse button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:60px;display:flex;align-items:center;gap:12px;line-height:1.25}
 .browse .ci{flex:none;width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:26px;line-height:1}
@@ -138,6 +141,7 @@ a.btn{text-decoration:none}
 .lines{display:flex;flex-direction:column;gap:12px}
 .empty{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
 .ln{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.ln-lbl{font-size:13px;font-weight:700;color:var(--link);text-transform:uppercase;letter-spacing:.04em;margin:0 0 2px 6px}
 .ln-top{display:flex;gap:8px;align-items:center}
 .ln-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px}
 .ln-nom{border:1.5px solid transparent;padding:6px;min-height:44px;font-weight:600;font-size:17px;background:transparent}
@@ -211,6 +215,27 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 .qa summary{cursor:pointer;font-weight:700;color:var(--ink);padding:12px 0;min-height:48px;display:flex;align-items:center}
 .qa p{margin:0 0 14px}
 
+/* ---------- Devis étape par étape ---------- */
+.wiz{display:flex;gap:4px;max-width:760px;margin:0 auto 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px}
+.wiz button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;padding:6px 2px;border-radius:10px;min-height:58px}
+.wiz b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1.5px solid var(--line);color:var(--muted);font-size:15px}
+.wiz span{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wiz button.on{background:var(--sky)}
+.wiz button.on b{background:var(--pri);border-color:var(--pri);color:#fff}
+.wiz button.on span{color:var(--ink);font-weight:800}
+.wiz button.done b{background:var(--card);border-color:var(--pri);color:var(--pri)}
+.wz-body{max-width:760px;margin:0 auto}
+.wz-body [data-step]:not(.cur){display:none}
+.basket{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft);color:var(--muted);font-weight:600}
+.basket.full{background:var(--sky);color:var(--ink)}
+.basket .linkbtn{margin-left:auto;white-space:nowrap}
+.mini-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sky);color:var(--ink);font-weight:700}
+.mini-tot b{font-size:20px;font-variant-numeric:tabular-nums}
+.wz-nav{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+.wz-nav .btn{min-height:58px}
+.wz-nav #wz-prev{flex:0 0 34%}
+.wz-nav #wz-next{flex:1}
+@media (max-width:420px){.wiz span{font-size:12px}.wz-nav .btn{font-size:16px}}
 .logo-prev{max-height:60px;max-width:200px;display:block;margin-top:6px}
 .sigm{position:fixed;inset:0;z-index:70;background:rgba(10,15,25,.7);display:flex;align-items:center;justify-content:center;padding:12px}
 .sig-box{background:var(--card);border-radius:14px;padding:18px;width:min(720px,100%)}
@@ -247,7 +272,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 .pv-bar{border-bottom:1px solid var(--navbd,transparent)}
 .preview iframe{flex:1;border:0;width:100%;background:#eef1f6}
 @media (max-width:600px){.pv-bar .pv-t{display:none}.pv-bar .btn{flex:1}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--toast,var(--head));color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(30px);background:var(--toast,var(--head));color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:#b42318}
 /* ---------- Mes clients ---------- */
@@ -317,35 +342,41 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <span>👋 Première fois ? Commencez par écrire le nom de votre entreprise : il apparaîtra en haut de vos devis.</span>
     <button class="btn sm" data-go="p-entreprise">Mon entreprise</button>
   </div>
-<div class="grid">
-<div>
-  <div class="card">
-    <h2><span class="n">1</span>Quels travaux ?</h2>
-    <p class="sub">Tapez quelques lettres, puis touchez le travail proposé.</p>
+<nav class="wiz" id="wiz" aria-label="Étapes du devis">
+  <button type="button" data-s="1"><b>1</b><span>Client</span></button>
+  <button type="button" data-s="2"><b>2</b><span>Prestations</span></button>
+  <button type="button" data-s="3"><b>3</b><span>Prix</span></button>
+  <button type="button" data-s="4"><b>4</b><span>Envoi</span></button>
+</nav>
+<div class="wz-body">
+  <div class="card" data-step="2">
+    <h2><span class="n">2</span>Quelle prestation électrique ?</h2>
+    <p class="sub">Cherchez ce que vous allez faire, puis touchez-le pour l'ajouter au devis. Vous pouvez en ajouter plusieurs.</p>
     <div class="search">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Exemple : pri, tableau, borne…" aria-label="Rechercher un travail">
       <div class="sugg" id="sugg" role="listbox"></div>
     </div>
     <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
-    <div class="quick">
-      <button class="btn ghost" id="btn-browse">📂 Voir par catégorie</button>
-      <button class="btn ghost" id="btn-free">✏️ Écrire une ligne moi-même</button>
-    </div>
-    <div class="browse" id="browse" hidden></div>
+    <button class="btn ghost" id="btn-free" style="width:100%;margin-top:10px">✏️ Écrire une ligne moi-même</button>
+    <h3 class="cat-h">📂 Ou choisissez une catégorie</h3>
+    <div class="browse" id="browse"></div>
+    <div class="basket" id="basket"></div>
   </div>
 
-  <div class="card">
-    <h2><span class="n">2</span>Vérifiez les prix</h2>
-    <p class="sub">Les prix sont proposés : changez-les librement. La main-d'œuvre et le matériel sont séparés.</p>
+  <div class="card" data-step="3">
+    <h2><span class="n">3</span>Vérifiez les lignes du devis</h2>
+    <p class="sub">Chaque ligne ci-dessous sera écrite sur le devis, dans cet ordre. Changez la quantité ou les prix si besoin.</p>
     <div class="allmat" id="allmat-w" hidden>
       <label class="chk"><input type="checkbox" id="allmat"> Le client fournit tout le matériel (je facture seulement la main-d'œuvre)</label>
     </div>
     <div class="lines" id="lines"></div>
+    <button class="btn ghost" type="button" data-wz="2" style="margin-top:12px">➕ Ajouter une autre prestation</button>
+    <div class="mini-tot"><span>Total HT</span><b id="r-ht2">0,00 €</b></div>
   </div>
 
-  <div class="card">
-    <h2><span class="n">3</span>Le client <span class="hint" style="font-weight:400">(facultatif)</span></h2>
+  <div class="card" data-step="1">
+    <h2><span class="n">1</span>Le client <span class="hint" style="font-weight:400">(facultatif)</span></h2>
     <div class="fields" style="margin-top:10px">
       <label class="f">Nom du client<input id="c-nom" type="text" placeholder="Vous pouvez laisser vide" autocomplete="off"></label>
       <label class="f">Email du client<input id="c-email" type="email" inputmode="email" placeholder="Facultatif" autocomplete="off"></label>
@@ -361,10 +392,8 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
       </div>
     </details>
   </div>
-</div>
 
-<aside class="side">
-  <div class="card tot">
+  <div class="card tot" data-step="4">
     <h2><span class="n">4</span>Total et envoi</h2>
     <div class="row" style="margin-top:8px"><span class="lbl">Main-d'œuvre HT</span><span class="val" id="r-mo">0,00 €</span></div>
     <div class="row"><span class="lbl">Matériel HT</span><span class="val" id="r-f">0,00 €</span></div>
@@ -378,24 +407,25 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
       <span class="val" id="r-tva">0,00 €</span></div>
     <div class="ttc"><span>Total TTC</span><span class="val" id="r-ttc">0,00 €</span></div>
     <div class="stack">
-      <button class="btn big" id="btn-dl">⬇ Télécharger le devis</button>
-      <button class="btn ghost" id="btn-gen">👁 Voir / Imprimer</button>
-      <button class="btn ghost" id="btn-mails">✉️ Email pour le client</button>
       <button class="btn ghost" id="btn-csig">✍️ Faire signer le client</button>
       <div class="sigdone" id="csig-done" hidden><span id="csig-img"></span><span>Signé par le client ✓</span><button class="linkbtn" id="csig-del">Effacer</button></div>
+      <button class="btn ghost" id="btn-gen">👁 Voir / Imprimer</button>
+      <button class="btn big" id="btn-dl">⬇ Télécharger le devis</button>
       <p class="hint" id="mysig-hint" style="margin:0"></p>
+    </div>
+    <div class="quick after">
+      <button class="btn ghost" id="btn-mails">✉️ Email pour le client</button>
       <button class="btn ghost" id="btn-new">➕ Nouveau devis</button>
     </div>
   </div>
-</aside>
+  <div class="wz-nav"><button class="btn ghost" type="button" id="wz-prev">← Retour</button><button class="btn" type="button" id="wz-next">Suivant →</button></div>
 </div>
 </section>
 
 <!-- =================== MES CLIENTS =================== -->
 <section class="page" id="p-clients">
   <div class="page-head"><h1>👥 Mes clients</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
-  <div class="page-intro">Chaque devis que vous <b>téléchargez</b> arrive ici tout seul. Changez son statut, notez vos relances, et faites la <b>facture</b> quand le client accepte.
-    <div class="toolbar" style="margin-top:8px"><button class="btn ghost sm" id="bk-save2">💾 Sauvegarder</button><button class="btn ghost sm" id="bk-load2">📂 Reprendre une sauvegarde</button><span class="hint" id="bk-info2"></span></div></div>
+  <div class="page-intro">Chaque devis que vous <b>téléchargez</b> arrive ici tout seul. Changez son statut, notez vos relances, et faites la <b>facture</b> quand le client accepte.</div>
   <div class="kpis" id="kpis"></div>
   <div class="card">
     <input id="cl-q" type="search" placeholder="🔍 Chercher un client, un email, un n° de devis…" autocomplete="off" aria-label="Chercher">
@@ -505,27 +535,12 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
       <div class="toolbar"><button class="btn ghost sm" id="p-mentions-reset">Remettre les mentions d'origine</button></div>
     </details>
   </div>
-  <div class="card" id="bk-card">
-    <h2>💾 Mes données (ordinateur, tablette, téléphone)</h2>
-    <p class="sub">Tout est enregistré automatiquement <b>sur cet appareil</b>. Pour retrouver vos clients, factures, prix et réglages sur un <b>autre appareil</b>, ou pour garder une copie de sécurité :</p>
-    <ol class="bk-steps">
-      <li>Ici, touchez <b>💾 Sauvegarder mes données</b> : un fichier est créé.</li>
-      <li>Envoyez-vous ce fichier (WhatsApp, email, Google Drive, clé USB…).</li>
-      <li>Sur l'autre appareil, ouvrez l'application, puis touchez <b>📂 Reprendre une sauvegarde</b> et choisissez le fichier.</li>
-    </ol>
-    <div class="toolbar">
-      <button class="btn" id="bk-save">💾 Sauvegarder mes données</button>
-      <label class="btn ghost" style="cursor:pointer">📂 Reprendre une sauvegarde<input type="file" id="bk-file" accept=".json,application/json,text/plain" hidden></label>
-    </div>
-    <p class="hint" id="bk-info"></p>
-    <p class="hint">Rien n'est effacé : les devis et factures des deux appareils sont <b>ajoutés ensemble</b>. Si le même devis existe des deux côtés, c'est la version la plus récente qui est gardée.</p>
-  </div>
   <div class="card">
     <h2>❓ Mode d'emploi</h2>
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 8</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 9</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -541,14 +556,15 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   </div></div>
 
   <div class="step"><div class="n">2</div><div>
-    <h2>Choisissez les travaux</h2>
-    <p>Dans <span class="ex">📝 Mon devis</span>, tapez quelques lettres dans la grande case. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
+    <h2>Le client, puis les prestations</h2>
+    <p>Dans <span class="ex">📝 Mon devis</span>, écrivez d'abord le nom du client (facultatif), puis touchez <b>Les prestations →</b>.</p>
+    <p>Tapez quelques lettres dans la grande case, ou touchez une <b>catégorie</b>. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
     <p>Touchez le travail voulu : il s'ajoute au devis. Recommencez pour en ajouter d'autres.</p>
     <p class="hint">Vous ne trouvez pas ? Touchez <b>✏️ Écrire une ligne moi-même</b> et écrivez ce que vous voulez.</p>
   </div></div>
 
   <div class="step"><div class="n">3</div><div>
-    <h2>Vérifiez les prix</h2>
+    <h2>Vérifiez les lignes du devis</h2>
     <p>Chaque ligne a <b>deux prix</b> : la <b>main-d'œuvre</b> et le <b>matériel</b>. Ils sont déjà remplis : touchez un prix pour le changer.</p>
     <p>Utilisez <span class="ex">−</span> et <span class="ex">+</span> pour la quantité.</p>
     <p>Le client a acheté son matériel ? Cochez <b>« Matériel fourni par le client »</b> : vous facturez seulement la main-d'œuvre.</p>
@@ -556,7 +572,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 
   <div class="step"><div class="n">4</div><div>
     <h2>Envoyez le devis</h2>
-    <p>Choisissez la TVA (0, 10 ou 20 %), puis touchez <span class="ex">⬇ Télécharger le devis</span>. Envoyez ce fichier au client par email (avec le trombone 📎).</p>
+    <p>Choisissez la TVA (0, 10 ou 20 %). Faites signer le client si besoin, puis touchez <span class="ex">⬇ Télécharger le devis</span>. Envoyez ce fichier au client par email (avec le trombone 📎).</p>
     <p>Le devis est enregistré dans vos <b>Téléchargements</b>. Joignez-le à un email ou à un message. Le client l'ouvre d'un simple clic et peut l'imprimer.</p>
     <p class="hint">Pour un autre client, touchez <b>➕ Nouveau devis</b>.</p>
   </div></div>
@@ -574,13 +590,12 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
   <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Mon devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Chiffrage apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
-  <details class="qa"><summary>Comment retrouver mes clients sur un autre appareil ?</summary><p>Chaque appareil garde ses propres données. Pour passer de l'un à l'autre : sur le premier, <b>⚙️ Mon entreprise</b> → <b>💾 Sauvegarder mes données</b>, envoyez-vous le fichier (WhatsApp, email, Drive…). Sur l'autre, <b>📂 Reprendre une sauvegarde</b> et choisissez le fichier. Rien n'est effacé : les devis des deux appareils sont ajoutés ensemble. Les boutons sont aussi en haut de <b>👥 Mes clients</b>.</p></details>
   <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>📋 Liste des travaux</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
   <details class="qa"><summary>Comment enlever une ligne du devis ?</summary><p>Touchez la croix <b>✕</b> à droite de la ligne.</p></details>
   <details class="qa"><summary>Comment faire un PDF ?</summary><p>Touchez <b>👁 Voir / Imprimer</b>, puis « 🖨 Imprimer / PDF », et choisissez « Enregistrer au format PDF ».</p></details>
   <details class="qa"><summary>Comment changer les couleurs ?</summary><p>Dans <b>⚙️ Mon entreprise</b>, rubrique « Couleurs de l'application ».</p></details>
-  <details class="qa"><summary>Mes devis sont-ils perdus si je ferme ?</summary><p>Non. Tout reste sur cet appareil, même après l'avoir éteint. Seul un « effacement des données de navigation » ou un changement de navigateur les fait disparaître : <b>faites une sauvegarde 💾 de temps en temps</b> (⚙️ Mon entreprise), c'est votre copie de sécurité. Les devis et factures téléchargés restent aussi dans votre dossier Téléchargements.</p></details>
+  <details class="qa"><summary>Mes devis sont-ils perdus si je ferme ?</summary><p>Non. Tout reste sur cet appareil, même après l'avoir éteint. Seul un « effacement des données de navigation » ou un changement de navigateur les fait disparaître. Les devis et factures téléchargés restent aussi dans votre dossier Téléchargements.</p></details>
   <div class="toolbar"><button class="btn" data-go="p-devis" style="max-width:360px">J'ai compris, je fais mon devis →</button></div>
 </div>
 </section>
@@ -1496,6 +1511,8 @@ function render() {
   $("r-ht").textContent = eur(c.ht);
   $("r-tva").textContent = eur(c.tvaAmt);
   $("r-ttc").textContent = eur(c.ttc);
+  $("r-ht2").textContent = eur(c.ht);
+  renderBasket(c);
   document.querySelectorAll("#lines .ln").forEach((el, i) => { const lg = c.lignes[i]; if (lg) el.querySelector(".ln-tot b").textContent = eur(lg.total); });
   const nClient = lines.filter(l => l.client).length, all = $("allmat");
   $("allmat-w").hidden = !lines.length;
@@ -1504,14 +1521,42 @@ function render() {
   saveDraft();
 }
 
+/* ================= Étapes du devis ================= */
+let wzStep = 1;
+const WZ_NEXT = { 1: "Les prestations →", 2: "Vérifier les lignes →", 3: "Total et envoi →" };
+function renderBasket(c) {
+  const n = lines.length, b = $("basket");
+  b.classList.toggle("full", n > 0);
+  b.innerHTML = n ? `✓ <span>${n} prestation${n > 1 ? "s" : ""} dans le devis · ${eur(c.ht)} HT</span><button class="linkbtn" type="button" data-wz="3">Voir →</button>`
+    : "Rien dans le devis pour l'instant.";
+}
+function wz(n) {
+  wzStep = Math.min(4, Math.max(1, n));
+  document.querySelectorAll("#p-devis [data-step]").forEach(el => el.classList.toggle("cur", +el.dataset.step === wzStep));
+  document.querySelectorAll("#wiz button").forEach(b => { const k = +b.dataset.s; b.classList.toggle("on", k === wzStep); b.classList.toggle("done", k < wzStep); b.setAttribute("aria-current", k === wzStep ? "step" : "false"); });
+  $("wz-prev").hidden = wzStep === 1;
+  $("wz-next").hidden = wzStep === 4;
+  $("wz-next").textContent = WZ_NEXT[wzStep] || "";
+  $("sugg").classList.remove("on");
+  if (wzStep === 2) renderBrowse();
+  scrollTo(0, 0);
+}
+$("wz-next").onclick = () => {
+  if (wzStep === 2 && !lines.length) { toast("Ajoutez d'abord au moins une prestation", true); $("q").focus(); return; }
+  wz(wzStep + 1);
+};
+$("wz-prev").onclick = () => wz(wzStep - 1);
+document.addEventListener("click", e => { const b = e.target.closest("#wiz [data-s], [data-wz]"); if (b) wz(+(b.dataset.s || b.dataset.wz)); });
+
 /* ================= Lignes ================= */
 function renderLines() {
   const box = $("lines");
   if (!lines.length) {
-    box.innerHTML = `<div class="empty">Aucun travail pour l'instant.<br>Tapez quelques lettres dans la case de l'étape 1.</div>`;
+    box.innerHTML = `<div class="empty">Aucune ligne pour l'instant.<br>Touchez « Ajouter une autre prestation » ci-dessous.</div>`;
   } else {
     box.innerHTML = lines.map((l, i) => `<div class="ln" data-i="${i}">
-      <div class="ln-top"><span class="ln-n">${i + 1}</span><input class="ln-nom" data-k="nom" value="${esc(l.nom)}" placeholder="Écrivez le travail (ex. : Mise en service)" aria-label="Nom du travail"><button class="ln-del" data-a="del" aria-label="Enlever cette ligne" title="Enlever cette ligne">✕</button></div>
+      <div class="ln-lbl">Ligne ${i + 1} du devis</div>
+      <div class="ln-top"><input class="ln-nom" data-k="nom" value="${esc(l.nom)}" placeholder="Écrivez le travail (ex. : Mise en service)" aria-label="Nom du travail"><button class="ln-del" data-a="del" aria-label="Enlever cette ligne" title="Enlever cette ligne">✕</button></div>
       <div class="ln-body">
         <div class="qty-w">Quantité<div class="qty"><button data-a="minus" aria-label="Moins">−</button><input data-k="q" inputmode="decimal" value="${esc(nf(l.q, 3))}" aria-label="Quantité"><button data-a="plus" aria-label="Plus">+</button><span class="u">${esc(l.unite)}</span></div></div>
         <label class="f price">Main-d'œuvre${num(l.q) !== 1 ? " (à l'unité)" : ""}<div class="unit"><input data-k="mo" inputmode="decimal" value="${esc(nf(l.mo, 2))}"><span>€</span></div></label>
@@ -1558,6 +1603,7 @@ $("lines").addEventListener("click", e => {
 });
 $("allmat").addEventListener("change", e => { lines.forEach(l => l.client = e.target.checked); renderLines(); toast(e.target.checked ? "Matériel fourni par le client sur toutes les lignes" : "Matériel facturé sur toutes les lignes"); });
 $("btn-free").onclick = () => {
+  wz(3);
   lines.push({ id: "", nom: "", unite: "forfait", q: 1, h: 0, mo: 0, f: 0, client: $("allmat").checked && lines.length > 0 });
   renderLines(); focusLine(lines.length - 1, "nom");
 };
@@ -1570,10 +1616,9 @@ function renderBrowse() {
     return `<button data-cat="${esc(c)}" class="${c === MY_CAT ? "mine" : ""}"><span class="ci" aria-hidden="true">${catIcon(c)}</span><span class="cn">${esc(c)}<small>${n} travaux</small></span></button>`;
   }).join("");
 }
-$("btn-browse").onclick = () => { const b = $("browse"); b.hidden = !b.hidden; if (!b.hidden) renderBrowse(); };
 $("browse").addEventListener("click", e => {
   const b = e.target.closest("[data-cat]"); if (!b) return;
-  activeCat = b.dataset.cat; $("browse").hidden = true;
+  activeCat = b.dataset.cat;
   $("q").value = ""; $("q").focus({ preventScroll: true }); $("q").scrollIntoView({ block: "start", behavior: "smooth" });
   showSugg();
 });
@@ -1815,7 +1860,7 @@ function devisFile() {
   const d = devisData();
   return { d, name: fileName(d), blob: new Blob([devisHTML(profilPublic(), d)], { type: "text/html;charset=utf-8" }) };
 }
-function checkLines() { if (!lines.length) { toast("Ajoutez d'abord au moins un travail (étape 1).", true); $("q").focus(); return false; } return true; }
+function checkLines() { if (!lines.length) { toast("Ajoutez d'abord au moins une prestation (étape 2).", true); wz(2); return false; } return true; }
 // Aperçu affiché directement dans l'application (aucune nouvelle fenêtre)
 let pvDl = null;
 function showPreview(html, title, dl) {
@@ -2247,7 +2292,7 @@ function newDevis() {
 }
 $("btn-new").onclick = () => {
   if (lines.length > 1 && !confirm("Commencer un nouveau devis ? Le devis actuel sera effacé de l'écran (pensez à le télécharger avant).")) return;
-  newDevis(); toast(`Nouveau devis ${$("d-num").value}`); window.scrollTo(0, 0);
+  newDevis(); wz(1); toast(`Nouveau devis ${$("d-num").value}`);
 };
 FIELD_IDS.forEach(id => $(id).addEventListener("input", render));
 document.querySelectorAll("#tva-seg button").forEach(b => b.onclick = () => { setTva(+b.dataset.tva); render(); });
@@ -2559,7 +2604,7 @@ $("dc-ok").onclick = () => {
     n++;
   });
   save("cep_usage", usage);
-  dcClose(); renderLines();
+  dcClose(); renderLines(); if (n) wz(3);
   toast(`${n} ligne${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} ✓ Vérifiez les prix`);
 };
 /* Micro : reste allumé jusqu'à « J'ai fini ».
@@ -2632,8 +2677,7 @@ function bkInfo() {
   const d = load("cep_lastbk", "");
   const n = d ? daysBetween(d, todayISO()) : null;
   const t = !d ? "Aucune sauvegarde pour l'instant." : n === 0 ? "Dernière sauvegarde : aujourd'hui ✓" : `Dernière sauvegarde : il y a ${n} jour${n > 1 ? "s" : ""}${n >= 7 ? " — pensez à sauvegarder" : ""}.`;
-  $("bk-info").textContent = t;
-  $("bk-info2").textContent = suivi.length ? t : "";
+  if ($("bk-info")) $("bk-info").textContent = t;
 }
 function backupData() {
   return { app: BK_APP, version: 1, date: new Date().toISOString(), data: {
@@ -2685,10 +2729,7 @@ function mergeBackup(o) {
   save("cep_suivi", suivi); save("cep_profil", profil); save("cep_over", over); save("cep_hidden", hidden); save("cep_custom", custom); save("cep_usage", usage);
   return { added, updated };
 }
-$("bk-save").onclick = doBackup;
-$("bk-save2").onclick = doBackup;
-$("bk-load2").onclick = () => $("bk-file").click();
-$("bk-file").addEventListener("change", e => {
+if ($("bk-file")) $("bk-file").addEventListener("change", e => {
   const f = e.target.files[0]; e.target.value = "";
   if (!f) return;
   const rd = new FileReader();
@@ -2730,7 +2771,7 @@ $("btn-install").onclick = async () => {
 
 /* ================= Démarrage ================= */
 (function init() {
-  buildCatalogue(); fillSelects(); logoPreview(); renderMySig();
+  buildCatalogue(); fillSelects(); logoPreview(); renderMySig(); wz(1);
   if (draft && draft["d-num"]) {
     FIELD_IDS.forEach(id => { if (draft[id] != null) $(id).value = draft[id]; });
     lines = Array.isArray(draft.lines) ? draft.lines : [];
