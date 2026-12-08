@@ -2,7 +2,7 @@
    - Avec réseau : la page est toujours prise en ligne (dernière version), et gardée pour plus tard.
    - Sans réseau (ou réseau trop lent, 4 s) : la page gardée sur l'appareil s'ouvre.
    Les clients, devis et factures ne passent JAMAIS par ici : ils restent sur l'appareil. */
-const CACHE = "cep-v13";
+const CACHE = "cep-v14";
 const FILES = ["./", "./index.html", "./manifest.json", "./devis-volt-192.png", "./devis-volt-512.png", "./devis-volt-180.png"];
 
 self.addEventListener("install", e => {

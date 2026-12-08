@@ -44,6 +44,14 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 /* ---------- En-tête ---------- */
 .top{background:var(--head);color:var(--headtx,#fff);position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.08);border-bottom:1px solid var(--navbd,transparent)}
 .top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.acc-go{display:grid;gap:10px;margin:0 0 22px}
+.acc-b{appearance:none;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;color:var(--text);font:inherit}
+.acc-b:hover{border-color:var(--pri)}
+.acc-b b{display:block;font-size:17px;color:var(--ink)}
+.acc-b small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.acc-i{font-size:26px;line-height:1}
+.acc-a{margin-left:auto;font-size:26px;color:var(--muted)}
+.acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
 .brand{font-weight:700;font-size:19px;white-space:nowrap;cursor:pointer}
 .nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .install{appearance:none;border:0;background:#f6c344;color:#111;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;min-height:38px;margin-left:12px}
@@ -371,9 +379,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <button id="btn-install" class="install" hidden>📲 Installer l'appli</button>
     <nav class="nav">
       <button data-go="p-devis" class="on"><span class="ni">📝</span><span class="nt">Devis</span></button>
-      <button data-go="p-liste"><span class="ni">💶</span><span class="nt">Tarification</span></button>
-      <button data-go="p-clients"><span class="ni">👥</span><span class="nt">Clients</span></button>
-      <button data-go="p-entreprise"><span class="ni">⚙️</span><span class="nt">Entreprise</span></button>
+      <button data-go="p-entreprise"><span class="ni">👤</span><span class="nt">Compte</span></button>
     </nav>
   </div>
 </header>
@@ -383,12 +389,12 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 <section class="page on" id="p-devis">
   <div class="banner" id="first-banner" hidden>
     <span>👋 Première fois ? Commencez par écrire le nom de votre entreprise : il apparaîtra en haut de vos devis.</span>
-    <button class="btn sm" data-go="p-entreprise">Entreprise</button>
+    <button class="btn sm" data-go="p-entreprise">Compte</button>
   </div>
 <nav class="wiz" id="wiz" aria-label="Étapes du devis">
   <button type="button" data-s="1"><b>1</b><span>Client</span></button>
   <button type="button" data-s="2"><b>2</b><span>Prestations</span></button>
-  <button type="button" data-s="3"><b>3</b><span>Tarif</span></button>
+  <button type="button" data-s="3"><b>3</b><span>Vérifier</span></button>
   <button type="button" data-s="4"><b>4</b><span>Envoi</span></button>
 </nav>
 <div class="wz-body">
@@ -468,7 +474,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
 <!-- =================== MES CLIENTS =================== -->
 <section class="page" id="p-clients">
-  <div class="page-head"><h1>👥 Clients</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-head"><h1>📂 Suivi des devis</h1><button class="btn sm" data-go="p-entreprise">← Compte</button></div>
   <div class="page-intro">Chaque devis que vous <b>téléchargez</b> arrive ici tout seul. Changez son statut, notez vos relances, et faites la <b>facture</b> quand le client accepte.</div>
   <div class="kpis" id="kpis"></div>
   <div class="card">
@@ -484,7 +490,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
 <!-- =================== LISTE DES TRAVAUX =================== -->
 <section class="page" id="p-liste">
-  <div class="page-head"><h1>💶 Tarification</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-head"><h1>💶 Tarification</h1><button class="btn sm" data-go="p-entreprise">← Compte</button></div>
   <div class="page-intro">Ici, vous réglez <b>vos tarifs une fois pour toutes</b>. Changez un prix : il sera proposé dans <b>tous vos prochains devis</b>. Vous pouvez aussi <b>ajouter</b> ce qui manque, ou <b>cacher</b> ce que vous ne faites pas.</div>
   <div class="card">
     <h2>Ajouter un élément qui manque</h2>
@@ -514,7 +520,12 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
 <!-- =================== MON ENTREPRISE =================== -->
 <section class="page" id="p-entreprise">
-  <div class="page-head"><h1>⚙️ Entreprise</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="page-head"><h1>👤 Compte</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
+  <div class="acc-go">
+    <button class="acc-b" data-go="p-clients"><span class="acc-i">📂</span><span><b>Suivi des devis</b><small>Devis envoyés, relances, factures, clients</small></span><span class="acc-a">›</span></button>
+    <button class="acc-b" data-go="p-liste"><span class="acc-i">💶</span><span><b>Tarification</b><small>Vos prix pour chaque élément</small></span><span class="acc-a">›</span></button>
+  </div>
+  <h2 class="acc-t">🏢 Mon entreprise</h2>
   <div class="page-intro">À remplir une seule fois. Ces informations apparaissent en haut de chaque devis.</div>
   <div class="card">
     <h2>Mes coordonnées</h2>
@@ -584,18 +595,18 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 13</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 14</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
 <section class="page" id="p-aide">
 <div class="guide">
-  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-entreprise">← Entreprise</button></div>
+  <div class="page-head"><h1>❓ Mode d'emploi</h1><button class="btn sm" data-go="p-entreprise">← Compte</button></div>
   <div class="page-intro">Faire un devis prend <b>moins d'une minute</b>. Voici comment faire, étape par étape.</div>
 
   <div class="step"><div class="n">1</div><div>
     <h2>Une seule fois : votre entreprise</h2>
-    <p>Touchez <span class="ex">⚙️ Entreprise</span> en haut. Écrivez le nom de votre entreprise, votre adresse, votre téléphone et votre prix de l'heure.</p>
+    <p>Touchez <span class="ex">👤 Compte</span> en haut, rubrique « Mon entreprise ». Écrivez le nom de votre entreprise, votre adresse, votre téléphone et votre prix de l'heure.</p>
     <p class="hint">C'est enregistré pour toujours sur cet appareil. Vous n'aurez plus à le refaire.</p>
   </div></div>
 
@@ -623,22 +634,22 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
   <h2 style="color:var(--ink);margin:24px 0 10px">Questions fréquentes</h2>
   <details class="qa"><summary>Quelle TVA choisir ?</summary><p><b>10 %</b> : travaux dans un logement de plus de 2 ans. <b>20 %</b> : logement neuf, bureaux, commerces. <b>0 %</b> : si vous êtes auto-entrepreneur sans TVA.</p></details>
-  <details class="qa"><summary>Comment signer mes devis ?</summary><p>Une seule fois : dans <b>⚙️ Entreprise</b>, rubrique « Ma signature », touchez <b>✍️ Signer avec le doigt</b> (ou écrivez votre nom). Votre signature sera ensuite mise toute seule sur chaque devis.</p></details>
+  <details class="qa"><summary>Comment signer mes devis ?</summary><p>Une seule fois : dans <b>👤 Compte</b>, rubrique « Ma signature », touchez <b>✍️ Signer avec le doigt</b> (ou écrivez votre nom). Votre signature sera ensuite mise toute seule sur chaque devis.</p></details>
   <details class="qa"><summary>Comment faire signer le client ?</summary><p><b>Sur place</b> : touchez <b>✍️ Faire signer le client</b>, donnez la tablette au client, il signe avec le doigt. Puis téléchargez le devis : il est signé.<br><b>À distance</b> : envoyez le devis. Le client l'ouvre, touche « ✍️ Signer ce devis », signe, puis l'enregistre en PDF et vous le renvoie.</p></details>
-  <details class="qa"><summary>Où retrouver mes devis envoyés ?</summary><p>Dans <b>👥 Clients</b>. Chaque devis téléchargé y arrive tout seul, avec le statut « Envoyé ». Les cases en haut montrent d'un coup d'œil ce qui attend une réponse, ce qu'il faut relancer, facturer, et ce qui est payé. Touchez une case pour ne voir que ces devis.</p></details>
-  <details class="qa"><summary>Comment changer le statut d'un devis ?</summary><p>Dans <b>👥 Clients</b>, choisissez le statut dans la liste du devis : En préparation, Envoyé, À relancer, Accepté, Refusé, Facturé, Payé. Si le client signe sur la tablette, le devis passe tout seul en « Accepté ».</p></details>
+  <details class="qa"><summary>Où retrouver mes devis envoyés ?</summary><p>Dans <b>👤 Compte → 📂 Suivi des devis</b>. Chaque devis téléchargé y arrive tout seul, avec le statut « Envoyé ». Les cases en haut montrent d'un coup d'œil ce qui attend une réponse, ce qu'il faut relancer, facturer, et ce qui est payé. Touchez une case pour ne voir que ces devis.</p></details>
+  <details class="qa"><summary>Comment changer le statut d'un devis ?</summary><p>Dans <b>👤 Compte → 📂 Suivi des devis</b>, choisissez le statut dans la liste du devis : En préparation, Envoyé, À relancer, Accepté, Refusé, Facturé, Payé. Si le client signe sur la tablette, le devis passe tout seul en « Accepté ».</p></details>
   <details class="qa"><summary>Comment relancer un client ?</summary><p>Sans réponse après 7 jours, le devis passe tout seul en <b>« À relancer »</b> (en orange). Touchez <b>✉️ Email de relance</b> : le message est prêt, copiez-le, collez-le dans votre messagerie et envoyez. Puis touchez <b>✓ J'ai relancé aujourd'hui</b> : le rappel repart pour 7 jours. Le nombre de jours se change dans ⚙️ Entreprise, réglages avancés.</p></details>
-  <details class="qa"><summary>Comment écrire au client (devis, relance, facture…) ?</summary><p>Touchez <b>✉️ Emails</b> sur un devis dans <b>👥 Clients</b>, ou <b>✉️ Email pour le client</b> dans « Devis ». Choisissez le message : envoi du devis, relance, merci, acompte, rendez-vous, fin des travaux, facture, rappel de paiement, remerciement, demande d'avis. Celui marqué ★ est conseillé.<br>Complétez les passages en <b>jaune</b>, puis touchez <b>📋 Copier le message</b> et collez-le dans votre email (Ctrl+V). Votre signature est en bas (avec votre logo, seulement si vous en avez ajouté un).<br>Pour signer avec votre nom : ⚙️ Entreprise, « Votre prénom et nom ».</p></details>
+  <details class="qa"><summary>Comment écrire au client (devis, relance, facture…) ?</summary><p>Touchez <b>✉️ Emails</b> sur un devis dans <b>👤 Compte → 📂 Suivi des devis</b>, ou <b>✉️ Email pour le client</b> dans « Devis ». Choisissez le message : envoi du devis, relance, merci, acompte, rendez-vous, fin des travaux, facture, rappel de paiement, remerciement, demande d'avis. Celui marqué ★ est conseillé.<br>Complétez les passages en <b>jaune</b>, puis touchez <b>📋 Copier le message</b> et collez-le dans votre email (Ctrl+V). Votre signature est en bas (avec votre logo, seulement si vous en avez ajouté un).<br>Pour signer avec votre nom : ⚙️ Entreprise, « Votre prénom et nom ».</p></details>
   <details class="qa"><summary>Comment faire une facture ?</summary><p>Quand le devis est <b>Accepté</b>, touchez <b>🧾 Faire la facture</b>. Le numéro et la date sont déjà mis. Si le client a versé un acompte, cochez la case et vérifiez le montant : il sera déduit. Touchez <b>⬇ Télécharger la facture</b>. Quand le client a payé, touchez <b>💶 Marquer payée</b>.<br>Pour que votre IBAN apparaisse sur les factures : ⚙️ Entreprise, réglages avancés.</p></details>
-  <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👥 Clients</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
+  <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👤 Compte → 📂 Suivi des devis</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
   <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Devis Volt apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
-  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>💶 Tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
+  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Dans <b>👤 Compte</b>, touchez <b>💶 Tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
   <details class="qa"><summary>Comment enlever une ligne du devis ?</summary><p>Touchez la croix <b>✕</b> à droite de la ligne.</p></details>
   <details class="qa"><summary>Comment faire un PDF ?</summary><p>Touchez <b>👁 Voir / Imprimer</b>, puis « 🖨 Imprimer / PDF », et choisissez « Enregistrer au format PDF ».</p></details>
-  <details class="qa"><summary>Comment changer les couleurs ?</summary><p>Dans <b>⚙️ Entreprise</b>, rubrique « Couleurs de l'application ».</p></details>
+  <details class="qa"><summary>Comment changer les couleurs ?</summary><p>Dans <b>👤 Compte</b>, rubrique « Couleurs de l'application ».</p></details>
   <details class="qa"><summary>Mes devis sont-ils perdus si je ferme ?</summary><p>Non. Tout reste sur cet appareil, même après l'avoir éteint. Seul un « effacement des données de navigation » ou un changement de navigateur les fait disparaître. Les devis et factures téléchargés restent aussi dans votre dossier Téléchargements.</p></details>
   <div class="toolbar"><button class="btn" data-go="p-devis" style="max-width:360px">J'ai compris, je fais mon devis →</button></div>
 </div>
@@ -1708,7 +1719,7 @@ function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.classNam
 /* ================= Pages ================= */
 function go(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || ((id === "p-aide" || id === "p-legal") && b.dataset.go === "p-entreprise")));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || (["p-aide","p-legal","p-clients","p-liste"].includes(id) && b.dataset.go === "p-entreprise")));
   if (id === "p-liste") { fillSelects(); renderCatalogue(); }
   if (id === "p-clients") { renderClients(); bkInfo(); }
   if (id === "p-entreprise") bkInfo();
@@ -2306,7 +2317,7 @@ $("btn-dl").onclick = () => {
   const f = devisFile();
   downloadFile(f);
   recordDevis(f.d);
-  toast(`Devis téléchargé et ajouté à 👥 Clients ✓`);
+  toast(`Devis téléchargé et ajouté au suivi des devis ✓`);
 };
 
 /* ================= Clients : suivi des devis, relances, factures ================= */
@@ -2508,7 +2519,7 @@ $("mx-list").onclick = e => { const b = e.target.closest("[data-k]"); if (b) sho
 $("mx-copy").onclick = () => copyMail(true);
 $("mx-plain").onclick = () => copyMail(false);
 $("mx-csubj").onclick = () => copyText($("mx-subj").value, "Objet copié ✓");
-$("mx-to").onclick = () => mxRec.email ? copyText(mxRec.email, "Email du client copié ✓") : toast("Pas d'email pour ce client : ajoutez-le dans 👥 Clients ou à l'étape 3", true);
+$("mx-to").onclick = () => mxRec.email ? copyText(mxRec.email, "Email du client copié ✓") : toast("Pas d'email pour ce client : ajoutez-le dans le suivi des devis ou à l'étape 1", true);
 $("mx-close").onclick = closeMails;
 $("mx-body").addEventListener("input", () => { $("mx-ph").hidden = !mailTodo(); });
 $("mx-sent").onclick = () => {
@@ -2630,7 +2641,7 @@ $("cl-list").addEventListener("click", e => {
   if (a === "paid") { r.facture.payeLe = todayISO(); r.statut = "paye"; saveSuivi(); renderClients(); toast("Facture payée ✓"); }
   if (a === "dl") { downloadFile(docFile(r)); toast("Devis enregistré dans vos Téléchargements ✓"); }
   if (a === "open") openRecord(r);
-  if (a === "del") { if (!confirm(`Supprimer le devis ${r.num} (${r.client || "sans nom"}) de la page Clients ?\nLes fichiers déjà téléchargés ne sont pas touchés.`)) return; suivi.splice(+card.dataset.i, 1); saveSuivi(); renderClients(); toast("Devis retiré de Clients"); }
+  if (a === "del") { if (!confirm(`Supprimer le devis ${r.num} (${r.client || "sans nom"}) du suivi des devis ?\nLes fichiers déjà téléchargés ne sont pas touchés.`)) return; suivi.splice(+card.dataset.i, 1); saveSuivi(); renderClients(); toast("Devis retiré de Clients"); }
 });
 function openRecord(r) {
   if (lines.length > 1 && $("d-num").value !== r.num && !confirm(`Ouvrir le devis ${r.num} ? Le devis à l'écran sera remplacé.`)) return;
