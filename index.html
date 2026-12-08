@@ -54,6 +54,8 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
 .sup-t{margin:14px 0 6px;font-weight:700;color:var(--ink);font-size:14.5px}
 .sup-b{display:flex;gap:10px}.sup-b .btn{flex:1}
+.fx-box{margin-top:14px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+.fx-t{font-weight:700;color:var(--ink);margin-bottom:8px}
 .brand{font-weight:700;font-size:19px;white-space:nowrap;cursor:pointer}
 .nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .install{appearance:none;border:0;background:#f6c344;color:#111;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;min-height:38px;margin-left:12px}
@@ -214,7 +216,7 @@ a.btn{text-decoration:none}
 .tot .ttc{background:var(--pri);color:#fff;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 14px}
 .tot .ttc .val{font-size:30px}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;min-height:48px;flex:1;max-width:210px}
-.seg button{flex:1;border:0;background:var(--card);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button{flex:1;padding:0 10px;border:0;background:var(--card);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
 details.more{margin-top:12px}
@@ -540,6 +542,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
       <label class="f">Téléphone<input id="p-tel" type="tel" placeholder="06 12 34 56 78"></label>
       <label class="f">Email<input id="p-email" type="email" placeholder="contact@entreprise.fr"></label>
       <label class="f">N° SIRET<input id="p-siret" type="text" inputmode="numeric" placeholder="123 456 789 00012"></label>
+      <label class="f">N° de TVA intracommunautaire<input id="p-tvaintra" type="text" placeholder="FR12 123456789"><span class="hint" style="font-weight:400">Si vous facturez la TVA (pour la facture électronique)</span></label>
       <label class="f">Assurance décennale<input id="p-assur" type="text" placeholder="Assureur et n° de contrat"></label>
       <div class="f full">Logo (facultatif)
         <div class="toolbar" style="margin-top:0">
@@ -600,7 +603,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 16</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 17</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -646,6 +649,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <details class="qa"><summary>Comment relancer un client ?</summary><p>Sans réponse après 7 jours, le devis passe tout seul en <b>« À relancer »</b> (en orange). Touchez <b>✉️ Email de relance</b> : le message est prêt, copiez-le, collez-le dans votre messagerie et envoyez. Puis touchez <b>✓ J'ai relancé aujourd'hui</b> : le rappel repart pour 7 jours. Le nombre de jours se change dans ⚙️ Entreprise, réglages avancés.</p></details>
   <details class="qa"><summary>Comment écrire au client (devis, relance, facture…) ?</summary><p>Touchez <b>✉️ Emails</b> sur un devis dans <b>👤 Compte → 📂 Suivi des devis</b>, ou <b>✉️ Email pour le client</b> dans « Devis ». Choisissez le message : envoi du devis, relance, merci, acompte, rendez-vous, fin des travaux, facture, rappel de paiement, remerciement, demande d'avis. Celui marqué ★ est conseillé.<br>Complétez les passages en <b>jaune</b>, puis touchez <b>📋 Copier le message</b> et collez-le dans votre email (Ctrl+V). Votre signature est en bas (avec votre logo, seulement si vous en avez ajouté un).<br>Pour signer avec votre nom : ⚙️ Entreprise, « Votre prénom et nom ».</p></details>
   <details class="qa"><summary>Comment faire une facture ?</summary><p>Quand le devis est <b>Accepté</b>, touchez <b>🧾 Faire la facture</b>. Le numéro et la date sont déjà mis. Si le client a versé un acompte, cochez la case et vérifiez le montant : il sera déduit. Touchez <b>⬇ Télécharger la facture</b>. Quand le client a payé, touchez <b>💶 Marquer payée</b>.<br>Pour que votre IBAN apparaisse sur les factures : ⚙️ Entreprise, réglages avancés.</p></details>
+  <details class="qa"><summary>Et la facture électronique ?</summary><p>Dans la fenêtre de la facture, remplissez le cadre <b>⚡ Pour la facture électronique</b> (particulier ou entreprise, SIREN du client si c&#39;est une entreprise), puis touchez <b>⚡ Facture électronique (PDF Factur-X)</b>. Le fichier PDF contient aussi les données de la facture, lisibles par les plateformes agréées : déposez-le sur la vôtre. Il faut votre n° SIRET dans 👤 Compte, et votre n° de TVA intracommunautaire si vous facturez la TVA.</p></details>
   <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👤 Compte → 📂 Suivi des devis</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
   <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
@@ -737,12 +741,28 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <label class="chk" style="margin-top:8px"><input type="checkbox" id="f-acpt-on"> Le client a déjà versé un acompte</label>
     <label class="f" id="f-acpt-w" style="max-width:260px">Montant de l'acompte versé<div class="unit"><input id="f-acpt" inputmode="decimal"><span>€</span></div></label>
     <p id="f-recap" style="margin:12px 0 0;font-size:16px;color:var(--ink)"></p>
+    <div class="fx-box">
+      <div class="fx-t">⚡ Pour la facture électronique</div>
+      <div class="f">Le client est
+        <div class="seg" id="fx-cl" style="max-width:340px;margin-top:4px"><button type="button" data-c="particulier">Un particulier</button><button type="button" data-c="entreprise">Une entreprise</button></div>
+      </div>
+      <div class="fields" id="fx-ent">
+        <label class="f">SIREN du client<input id="fx-siren" type="text" inputmode="numeric" placeholder="9 chiffres"></label>
+        <label class="f">N° TVA du client <span class="hint" style="font-weight:400">(facultatif)</span><input id="fx-tvacl" type="text" placeholder="FR…"></label>
+      </div>
+      <div class="fields">
+        <label class="f">Type d'opération<select id="fx-op"><option value="M1">Matériel + main-d'œuvre</option><option value="S1">Main-d'œuvre seulement</option><option value="B1">Matériel seulement</option></select></label>
+        <label class="f">Adresse du chantier <span class="hint" style="font-weight:400">(si différente)</span><textarea id="fx-chantier" rows="2" placeholder="Laissez vide si c'est l'adresse du client"></textarea></label>
+      </div>
+      <p class="hint" id="fx-hint" style="margin:6px 0 0"></p>
+    </div>
     <div class="toolbar">
       <button class="btn ghost sm" id="f-cancel">Annuler</button>
       <span style="flex:1"></span>
       <button class="btn ghost sm" id="f-view">👁 Voir</button>
       <button class="btn sm" id="f-dl">⬇ Télécharger la facture</button>
     </div>
+    <button class="btn" id="f-fx" style="width:100%;margin-top:10px">⚡ Facture électronique (PDF Factur-X)</button>
   </div>
 </div>
 
@@ -1754,7 +1774,7 @@ const DEFAULT_MENTIONS = [
   "Tout travail supplémentaire non prévu au présent devis fera l'objet d'un devis complémentaire.",
   "Contrat conclu hors établissement : le client dispose d'un délai de rétractation de 14 jours (art. L221-18 du Code de la consommation)."
 ].join("\n");
-const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", assur: "", logo: "", taux: 48, forfait: 50, maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
+const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", tvaIntra: "", assur: "", logo: "", taux: 48, forfait: 50, maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
 let profil = Object.assign({}, DEFAULT_PROFIL, load("cep_profil", {}));
 const taux = () => num(profil.taux);
 const maj = () => num(profil.maj) / 100;
@@ -2692,8 +2712,55 @@ function openFacture(r) {
   const proposé = r2(num(r.ttc) * num(profil.acompte) / 100);
   $("f-acpt-on").checked = F.num ? F.acompte > 0 : proposé > 0;
   $("f-acpt").value = F.acompte > 0 ? F.acompte : (proposé || "");
-  facRecap(); $("facm").hidden = false;
+  const X = F.fx || {};
+  fxClient = X.client || "particulier";
+  $("fx-siren").value = X.siren || ""; $("fx-tvacl").value = X.tvaClient || ""; $("fx-chantier").value = X.chantier || "";
+  const L = (r.data && r.data.lignes) || [], hasF = L.some(l => !l.client && num(l.f) > 0), hasMo = L.some(l => num(l.mo) > 0);
+  $("fx-op").value = X.op || (hasF && hasMo ? "M1" : hasF ? "B1" : "S1");
+  fxShow(); facRecap(); $("facm").hidden = false;
 }
+let fxClient = "particulier";
+function fxShow() {
+  document.querySelectorAll("#fx-cl button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === fxClient)));
+  $("fx-ent").hidden = fxClient !== "entreprise";
+  $("fx-hint").textContent = fxClient === "entreprise"
+    ? "Entre entreprises, la facture électronique sera obligatoire (à partir de septembre 2027 pour les petites entreprises) : déposez le PDF sur votre plateforme agréée."
+    : "Pour un particulier, la facture électronique n'est pas obligatoire, mais le PDF Factur-X peut quand même être déposé sur votre plateforme.";
+}
+$("fx-cl").onclick = e => { const b = e.target.closest("[data-c]"); if (b) { fxClient = b.dataset.c; fxShow(); } };
+function fxValues() { return { client: fxClient, siren: $("fx-siren").value.trim(), tvaClient: $("fx-tvacl").value.trim(), op: $("fx-op").value, chantier: $("fx-chantier").value.trim() }; }
+// La bibliothèque PDF n'est chargée qu'au premier usage (elle reste ensuite sur l'appareil)
+let fxLoad = null;
+function loadFacturX() {
+  if (window.FacturX && window.PDFLib) return Promise.resolve();
+  if (!fxLoad) fxLoad = new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = "facturx.js"; sc.onload = ok; sc.onerror = () => { fxLoad = null; ko(new Error("load")); }; document.head.appendChild(sc); });
+  return fxLoad;
+}
+const b64bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function makeFacturX() {
+  const X = fxValues(), P = profil, digits = s => String(s || "").replace(/\D/g, "");
+  const tvaRate = num(facRec.data && facRec.data.tva);
+  const miss = [];
+  if (!String(P.nom || "").trim()) miss.push("le nom de votre entreprise (Compte)");
+  if (digits(P.siret).length !== 14) miss.push("votre n° SIRET à 14 chiffres (Compte)");
+  if (tvaRate > 0 && !String(P.tvaIntra || "").trim()) miss.push("votre n° de TVA intracommunautaire (Compte), car la facture a de la TVA");
+  if (X.client === "entreprise" && digits(X.siren).length !== 9) miss.push("le SIREN du client (9 chiffres)");
+  if (miss.length) { alert("Pour la facture électronique, il manque :\n\n• " + miss.join("\n• ")); return; }
+  const r = commitFacture();
+  r.facture.fx = X; saveSuivi();
+  toast("Préparation de la facture électronique…");
+  try { await loadFacturX(); }
+  catch { toast("La première fois, il faut du réseau pour préparer la facture électronique. Réessayez avec du réseau.", true); return; }
+  try {
+    const pub = Object.assign(profilPublic(), { tvaIntra: P.tvaIntra || "" });
+    const out = await FacturX.build(PDFLib, fontkit, { regular: b64bytes(FX_FONTS.r), bold: b64bytes(FX_FONTS.b) }, pub, r.data, r.facture, X);
+    const name = `Facture-${r.facture.num}${slugify(r.client) ? "-" + slugify(r.client) : ""}-facturx.pdf`;
+    downloadFile({ name, blob: new Blob([out.bytes], { type: "application/pdf" }) });
+    if (Math.abs(out.amounts.ttc - num(r.ttc)) >= 0.01) toast(`Facture électronique enregistrée ✓ (total recalculé au centime : ${eur(out.amounts.ttc)})`);
+    else toast(`Facture électronique ${r.facture.num} enregistrée dans vos Téléchargements ✓`);
+  } catch (e) { console.error(e); toast("La facture électronique n'a pas pu être faite. Vérifiez les informations et réessayez.", true); }
+}
+$("f-fx").onclick = makeFacturX;
 function facValues() {
   const date = $("f-date").value || todayISO(), delai = Math.max(0, Math.round(num($("f-delai").value)));
   const acompte = $("f-acpt-on").checked ? Math.min(r2(num($("f-acpt").value)), num(facRec.ttc)) : 0;
@@ -2708,7 +2775,7 @@ function facRecap() {
 $("f-acpt-on").onchange = facRecap;
 function commitFacture() {
   const v = facValues();
-  facRec.facture = Object.assign({}, facRec.facture || {}, v);
+  facRec.facture = Object.assign({}, facRec.facture || {}, v, { fx: fxValues() });
   if (facRec.statut !== "paye") facRec.statut = "facture";
   bumpFac(v.num); saveSuivi(); $("facm").hidden = true; renderClients();
   return facRec;
@@ -2828,7 +2895,7 @@ $("pt-reset").onclick = () => {
 };
 
 /* ================= Page « Entreprise » ================= */
-const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-assur": "assur", "p-taux": "taux", "p-forfait": "forfait", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
+const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-tvaintra": "tvaIntra", "p-assur": "assur", "p-taux": "taux", "p-forfait": "forfait", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
 Object.entries(PMAP).forEach(([id, k]) => {
   $(id).value = profil[k] ?? "";
   $(id).addEventListener("input", e => { profil[k] = e.target.value; save("cep_profil", profil); if (k === "taux" || k === "maj") buildCatalogue(); });

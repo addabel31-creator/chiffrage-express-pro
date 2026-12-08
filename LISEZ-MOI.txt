@@ -93,6 +93,11 @@ Suivi des devis, relances et factures
 - Devis accepté : « 🧾 Faire la facture ». Cochez l'acompte s'il a été
   versé, puis « ⬇ Télécharger la facture ». Quand le client a payé :
   « 💶 Marquer payée ».
+- Facture électronique : dans la fenêtre de la facture, remplissez le
+  cadre « ⚡ Pour la facture électronique » puis touchez
+  « ⚡ Facture électronique (PDF Factur-X) ». Déposez ce PDF sur votre
+  plateforme agréée. Il faut votre SIRET (et votre n° de TVA si vous
+  facturez la TVA) dans « 👤 Compte ». La première fois, il faut du réseau.
 
 Signatures
 ----------
