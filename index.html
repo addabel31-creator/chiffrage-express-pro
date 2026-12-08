@@ -395,7 +395,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <button type="button" data-s="1"><b>1</b><span>Client</span></button>
   <button type="button" data-s="2"><b>2</b><span>Prestations</span></button>
   <button type="button" data-s="3"><b>3</b><span>Vérifier</span></button>
-  <button type="button" data-s="4"><b>4</b><span>Envoi</span></button>
+  <button type="button" data-s="4"><b>4</b><span>Finaliser</span></button>
 </nav>
 <div class="wz-body">
   <div class="card" data-step="2">
@@ -414,7 +414,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   </div>
 
   <div class="card" data-step="3">
-    <h2><span class="n">3</span>Vérifiez les lignes du devis</h2>
+    <h2><span class="n">3</span>Vérifier le devis</h2>
     <p class="sub">Chaque ligne ci-dessous sera écrite sur le devis, dans cet ordre. Changez la quantité ou les prix si besoin.</p>
     <div class="allmat" id="allmat-w" hidden>
       <label class="chk"><input type="checkbox" id="allmat"> Le client fournit tout le matériel (je facture seulement la main-d'œuvre)</label>
@@ -444,7 +444,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   </div>
 
   <div class="card tot" data-step="4">
-    <h2><span class="n">4</span>Total et envoi</h2>
+    <h2><span class="n">4</span>Finaliser le devis</h2>
     <div class="row" style="margin-top:8px"><span class="lbl">Main-d'œuvre HT</span><span class="val" id="r-mo">0,00 €</span></div>
     <div class="row"><span class="lbl">Matériel HT</span><span class="val" id="r-f">0,00 €</span></div>
     <div class="row ht"><span class="lbl">Total HT</span><span class="val" id="r-ht">0,00 €</span></div>
@@ -523,7 +523,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <div class="page-head"><h1>👤 Compte</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
   <div class="acc-go">
     <button class="acc-b" data-go="p-clients"><span class="acc-i">📂</span><span><b>Suivi des devis</b><small>Devis envoyés, relances, factures, clients</small></span><span class="acc-a">›</span></button>
-    <button class="acc-b" data-go="p-liste"><span class="acc-i">💶</span><span><b>Tarification</b><small>Vos prix pour chaque élément</small></span><span class="acc-a">›</span></button>
+    <button class="acc-b" data-go="p-liste"><span class="acc-i">💶</span><span><b>Modifier la tarification</b><small>Changer vos prix, ajouter ou cacher un élément</small></span><span class="acc-a">›</span></button>
   </div>
   <h2 class="acc-t">🏢 Mon entreprise</h2>
   <div class="page-intro">À remplir une seule fois. Ces informations apparaissent en haut de chaque devis.</div>
@@ -595,7 +595,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 14</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 15</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -612,21 +612,21 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
   <div class="step"><div class="n">2</div><div>
     <h2>Le client, puis les prestations</h2>
-    <p>Dans <span class="ex">📝 Devis</span>, écrivez d'abord le nom du client (facultatif), puis touchez <b>Les prestations →</b>.</p>
+    <p>Dans <span class="ex">📝 Devis</span>, écrivez d'abord le nom du client (facultatif), puis touchez <b>Suivant : Prestations →</b>.</p>
     <p>Tapez quelques lettres dans la grande case, ou touchez une <b>catégorie</b>. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
     <p>Touchez le travail voulu : il s'ajoute au devis. Recommencez pour en ajouter d'autres.</p>
     <p class="hint">Vous ne trouvez pas ? Touchez <b>✏️ Écrire une ligne moi-même</b> et écrivez ce que vous voulez.</p>
   </div></div>
 
   <div class="step"><div class="n">3</div><div>
-    <h2>Vérifiez les lignes du devis</h2>
+    <h2>Vérifier le devis</h2>
     <p>Chaque ligne a <b>deux prix</b> : la <b>main-d'œuvre</b> et le <b>matériel</b>. Ils sont déjà remplis : touchez un prix pour le changer.</p>
     <p>Utilisez <span class="ex">−</span> et <span class="ex">+</span> pour la quantité.</p>
     <p>Le client a acheté son matériel ? Cochez <b>« Matériel fourni par le client »</b> : vous facturez seulement la main-d'œuvre.</p>
   </div></div>
 
   <div class="step"><div class="n">4</div><div>
-    <h2>Envoyez le devis</h2>
+    <h2>Finaliser le devis</h2>
     <p>Choisissez la TVA (0, 10 ou 20 %). Faites signer le client si besoin, puis touchez <span class="ex">⬇ Télécharger le devis</span>. Envoyez ce fichier au client par email (avec le trombone 📎).</p>
     <p>Le devis est enregistré dans vos <b>Téléchargements</b>. Joignez-le à un email ou à un message. Le client l'ouvre d'un simple clic et peut l'imprimer.</p>
     <p class="hint">Pour un autre client, touchez <b>➕ Nouveau devis</b>.</p>
@@ -645,7 +645,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
   <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Devis Volt apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
-  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Dans <b>👤 Compte</b>, touchez <b>💶 Tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
+  <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Dans <b>👤 Compte</b>, touchez <b>💶 Modifier la tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
   <details class="qa"><summary>Comment enlever une ligne du devis ?</summary><p>Touchez la croix <b>✕</b> à droite de la ligne.</p></details>
   <details class="qa"><summary>Comment faire un PDF ?</summary><p>Touchez <b>👁 Voir / Imprimer</b>, puis « 🖨 Imprimer / PDF », et choisissez « Enregistrer au format PDF ».</p></details>
@@ -1886,7 +1886,7 @@ function render() {
 
 /* ================= Étapes du devis ================= */
 let wzStep = 1;
-const WZ_NEXT = { 1: "Les prestations →", 2: "Vérifier les lignes →", 3: "Total et envoi →" };
+const WZ_NEXT = { 1: "Suivant : Prestations →", 2: "Suivant : Vérifier →", 3: "Suivant : Finaliser →" };
 function renderBasket(c) {
   const n = lines.length, b = $("basket");
   b.classList.toggle("full", n > 0);

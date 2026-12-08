@@ -72,7 +72,7 @@ En résumé : faire un devis
    3 Vérifier : chaque ligne du devis a deux prix, la main-d'œuvre et le
      matériel. Changez-les si besoin. Le client a son propre matériel ?
      Cochez « Matériel fourni par le client ».
-   4 Envoi : faites signer le client si besoin, puis touchez
+   4 Finaliser : faites signer le client si besoin, puis touchez
      « ⬇ Télécharger le devis ». Joignez le fichier à votre email
      avec le trombone.
 
