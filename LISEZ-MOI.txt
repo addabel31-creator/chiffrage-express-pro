@@ -1,4 +1,4 @@
-CHIFFRAGE EXPRESS PRO
+DEVIS VOLT
 =====================
 
 Le dossier contient l'application (index.html) et quelques petits
@@ -26,11 +26,11 @@ sur internet.
 1) Mettre en ligne (une seule fois, environ 5 minutes)
    a. Sur l'ordinateur, allez sur  app.netlify.com/drop
    b. Créez un compte gratuit (email + mot de passe, ou avec Google).
-   c. Glissez le dossier « Chiffrage-Express-Pro » (extrait du .zip)
+   c. Glissez le dossier « Devis-Volt » (extrait du .zip)
       dans la zone prévue sur la page.
    d. Netlify vous donne une adresse du type  xxxx.netlify.app
       Pour la rendre plus simple : « Site configuration » ->
-      « Change site name » (ex. chiffrage-dupont.netlify.app).
+      « Change site name » (ex. devis-volt-dupont.netlify.app).
    Coût : 0 €.
 
 2) Installer sur chaque appareil (une fois par appareil, avec réseau)
@@ -40,7 +40,7 @@ sur internet.
      (carré avec une flèche) -> « Sur l'écran d'accueil » -> « Ajouter ».
    - Ordinateur (Chrome ou Edge) : ouvrez l'adresse, touchez
      « 📲 Installer l'appli ».
-   L'icône ⚡ Chiffrage apparaît. Ensuite, l'application marche
+   L'icône ⚡ Devis Volt apparaît. Ensuite, l'application marche
    SANS RÉSEAU, même sur un chantier.
 
 3) Mettre à jour l'application plus tard

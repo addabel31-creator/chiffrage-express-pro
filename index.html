@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0b2545">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chiffrage">
+<meta name="apple-mobile-web-app-title" content="Devis Volt">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Chiffrage Express Pro</title>
+<title>Devis Volt</title>
 <style>
 /* ---------- Couleurs ---------- */
 :root,[data-theme="clair"]{
@@ -49,12 +49,15 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .install{appearance:none;border:0;background:#f6c344;color:#111;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;min-height:38px;margin-left:12px}
 .install[hidden]{display:none}
 .nav button{appearance:none;border:1.5px solid var(--navbd,rgba(255,255,255,.35));background:transparent;color:var(--headtx,#fff);font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:46px}
+.nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .nav button:hover{background:var(--navhov,rgba(255,255,255,.12))}
 .nav button.on{background:var(--navon,#fff);color:var(--navontx,#111);border-color:var(--navon,#fff)}
 @media (max-width:900px){
   .top-in{flex-wrap:wrap;padding:8px 10px}
   .nav{margin-left:0;width:100%}
-  .nav button{flex:1;padding:6px 4px;font-size:14px}
+  .nav button{flex:1;padding:6px 2px;font-size:13.5px;flex-direction:column;gap:2px;min-width:0}
+  .nav .ni{font-size:18px;line-height:1}
+  .nav .nt{white-space:nowrap}
 }
 
 main{max-width:1280px;margin:0 auto;padding:16px}
@@ -247,6 +250,10 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 .step h2{margin:2px 0 6px;font-size:19px;color:var(--ink)}
 .step p{margin:0 0 6px}
 .step .ex{display:inline-block;background:var(--sky);color:var(--ink);border-radius:6px;padding:1px 8px;font-weight:600}
+.legal h2{color:var(--ink);font-size:19px;margin:22px 0 8px}
+.legal p,.legal li{line-height:1.55}
+.legal ul{padding-left:20px;margin:6px 0 10px}
+mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-weight:700}
 .qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;margin-bottom:10px}
 .qa summary{cursor:pointer;font-weight:700;color:var(--ink);padding:12px 0;min-height:48px;display:flex;align-items:center}
 .qa p{margin:0 0 14px}
@@ -360,13 +367,13 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand" data-go="p-devis">Chiffrage Express Pro</div>
+    <div class="brand" data-go="p-devis">⚡ Devis Volt</div>
     <button id="btn-install" class="install" hidden>📲 Installer l'appli</button>
     <nav class="nav">
-      <button data-go="p-devis" class="on">📝 Devis</button>
-      <button data-go="p-liste">💶 Tarification</button>
-      <button data-go="p-clients">👥 Clients</button>
-      <button data-go="p-entreprise">⚙️ Entreprise</button>
+      <button data-go="p-devis" class="on"><span class="ni">📝</span><span class="nt">Devis</span></button>
+      <button data-go="p-liste"><span class="ni">💶</span><span class="nt">Tarification</span></button>
+      <button data-go="p-clients"><span class="ni">👥</span><span class="nt">Clients</span></button>
+      <button data-go="p-entreprise"><span class="ni">⚙️</span><span class="nt">Entreprise</span></button>
     </nav>
   </div>
 </header>
@@ -577,7 +584,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 11</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 12</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -626,7 +633,7 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👥 Clients</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
   <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
-  <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Chiffrage apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
+  <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Devis Volt apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
   <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Touchez <b>💶 Tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
   <details class="qa"><summary>Comment enlever une ligne du devis ?</summary><p>Touchez la croix <b>✕</b> à droite de la ligne.</p></details>
@@ -636,6 +643,8 @@ details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8p
   <div class="toolbar"><button class="btn" data-go="p-devis" style="max-width:360px">J'ai compris, je fais mon devis →</button></div>
 </div>
 </section>
+
+
 </main>
 
 <div class="preview" id="preview" hidden role="dialog" aria-label="Aperçu du devis">
@@ -1699,7 +1708,7 @@ function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.classNam
 /* ================= Pages ================= */
 function go(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || (id === "p-aide" && b.dataset.go === "p-entreprise")));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || ((id === "p-aide" || id === "p-legal") && b.dataset.go === "p-entreprise")));
   if (id === "p-liste") { fillSelects(); renderCatalogue(); }
   if (id === "p-clients") { renderClients(); bkInfo(); }
   if (id === "p-entreprise") bkInfo();
@@ -3176,7 +3185,7 @@ if ($("bk-file")) $("bk-file").addEventListener("change", e => {
   rd.onload = () => {
     let res;
     try { res = mergeBackup(JSON.parse(rd.result)); }
-    catch { return toast("Ce fichier n'est pas une sauvegarde de Chiffrage Express Pro", true); }
+    catch { return toast("Ce fichier n'est pas une sauvegarde de Devis Volt", true); }
     const msg = `Sauvegarde reprise ✓ ${res.added} devis ajouté${res.added > 1 ? "s" : ""}, ${res.updated} mis à jour`;
     try { sessionStorage.setItem("cep_bkmsg", msg); } catch {}
     location.reload();
@@ -3206,7 +3215,7 @@ if (enLigne) {
 }
 $("btn-install").onclick = async () => {
   if (installEvt) { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("btn-install").hidden = true; return; }
-  alert("Pour installer l'application sur l'iPhone ou l'iPad :\n\n1. Ouvrez cette page dans Safari.\n2. Touchez le bouton Partager (le carré avec une flèche vers le haut).\n3. Touchez « Sur l'écran d'accueil », puis « Ajouter ».\n\nL'icône ⚡ Chiffrage apparaît sur votre écran. Elle marche ensuite sans réseau.");
+  alert("Pour installer l'application sur l'iPhone ou l'iPad :\n\n1. Ouvrez cette page dans Safari.\n2. Touchez le bouton Partager (le carré avec une flèche vers le haut).\n3. Touchez « Sur l'écran d'accueil », puis « Ajouter ».\n\nL'icône ⚡ Devis Volt apparaît sur votre écran. Elle marche ensuite sans réseau.");
 };
 
 /* ================= Démarrage ================= */

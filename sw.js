@@ -1,8 +1,8 @@
-/* Chiffrage Express Pro : fonctionne sans réseau.
+/* Devis Volt : fonctionne sans réseau.
    - Avec réseau : la page est toujours prise en ligne (dernière version), et gardée pour plus tard.
    - Sans réseau (ou réseau trop lent, 4 s) : la page gardée sur l'appareil s'ouvre.
    Les clients, devis et factures ne passent JAMAIS par ici : ils restent sur l'appareil. */
-const CACHE = "cep-v11";
+const CACHE = "cep-v12";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

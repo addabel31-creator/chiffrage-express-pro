@@ -1,13 +1,13 @@
 {
-  "name": "Chiffrage Express Pro",
-  "short_name": "Chiffrage",
+  "name": "Devis Volt",
+  "short_name": "Devis Volt",
   "description": "Devis et factures d'électricité, même sans réseau.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b2545",
+  "background_color": "#1D4ED8",
   "theme_color": "#0b2545",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
