@@ -52,6 +52,8 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-i{font-size:26px;line-height:1}
 .acc-a{margin-left:auto;font-size:26px;color:var(--muted)}
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
+.sup-t{margin:14px 0 6px;font-weight:700;color:var(--ink);font-size:14.5px}
+.sup-b{display:flex;gap:10px}.sup-b .btn{flex:1}
 .brand{font-weight:700;font-size:19px;white-space:nowrap;cursor:pointer}
 .nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .install{appearance:none;border:0;background:#f6c344;color:#111;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;min-height:38px;margin-left:12px}
@@ -408,6 +410,8 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     </div>
     <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
     <button class="btn ghost" id="btn-free" style="width:100%;margin-top:10px">✏️ Écrire une ligne moi-même</button>
+    <div class="sup-t">Une prestation en plus, demandée par le client :</div>
+    <div class="sup-b"><button class="btn ghost" type="button" data-sup="h">⏱ À l'heure</button><button class="btn ghost" type="button" data-sup="forfait">📦 Au forfait</button></div>
     <h3 class="cat-h">📂 Ou choisissez une catégorie</h3>
     <div class="browse" id="browse"></div>
     <div class="basket" id="basket"></div>
@@ -539,7 +543,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
       <label class="f">Assurance décennale<input id="p-assur" type="text" placeholder="Assureur et n° de contrat"></label>
       <div class="f full">Logo (facultatif)
         <div class="toolbar" style="margin-top:0">
-          <label class="btn ghost sm" style="cursor:pointer">🖼 Choisir une image<input type="file" id="p-logo-file" accept="image/*" hidden></label>
+          <label class="btn ghost sm" style="cursor:pointer">＋ Choisir une image<input type="file" id="p-logo-file" accept="image/*" hidden></label>
           <button class="btn danger sm" id="p-logo-del" hidden>Retirer le logo</button>
         </div>
         <span id="logo-wrap"></span>
@@ -551,6 +555,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Ils servent seulement à <b>proposer</b> des prix. Vous pouvez toujours les changer dans le devis.</p>
     <div class="fields">
       <label class="f">Mon prix de l'heure<div class="unit"><input id="p-taux" inputmode="decimal"><span>€/h</span></div><span class="hint" style="font-weight:400">Pour proposer la main-d'œuvre</span></label>
+      <label class="f">Mon prix au forfait<div class="unit"><input id="p-forfait" inputmode="decimal"><span>€</span></div><span class="hint" style="font-weight:400">Pour une prestation en plus, facturée au forfait</span></label>
       <label class="f">Majoration du matériel<div class="unit"><input id="p-maj" inputmode="decimal"><span>%</span></div><span class="hint" style="font-weight:400">0 % = prix du matériel sans majoration</span></label>
       <label class="f">Frais de déplacement<div class="unit"><input id="p-dep" inputmode="decimal"><span>€</span></div><span class="hint" style="font-weight:400">Ajoutés à chaque nouveau devis (0 = non)</span></label>
     </div>
@@ -595,7 +600,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 15</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 16</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -1749,7 +1754,7 @@ const DEFAULT_MENTIONS = [
   "Tout travail supplémentaire non prévu au présent devis fera l'objet d'un devis complémentaire.",
   "Contrat conclu hors établissement : le client dispose d'un délai de rétractation de 14 jours (art. L221-18 du Code de la consommation)."
 ].join("\n");
-const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", assur: "", logo: "", taux: 48, maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
+const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", assur: "", logo: "", taux: 48, forfait: 50, maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
 let profil = Object.assign({}, DEFAULT_PROFIL, load("cep_profil", {}));
 const taux = () => num(profil.taux);
 const maj = () => num(profil.maj) / 100;
@@ -2001,6 +2006,16 @@ $("btn-free").onclick = () => {
   lines.push({ id: "", nom: "", unite: "forfait", q: 1, h: 0, mo: 0, f: 0, client: $("allmat").checked && lines.length > 0 });
   renderLines(); focusLine(lines.length - 1, "nom");
 };
+
+// Prestation en plus : une ligne à l'heure (prix de l'heure) ou au forfait (prix au forfait), à renommer
+document.querySelectorAll("[data-sup]").forEach(b => b.onclick = () => {
+  const h = b.dataset.sup === "h";
+  wz(3);
+  lines.push({ id: "", nom: "Prestation supplémentaire", unite: h ? "h" : "forfait", q: 1, h: 0, mo: h ? taux() : num(profil.forfait), f: 0, client: false });
+  renderLines(); focusLine(lines.length - 1, "nom");
+  const n = document.querySelector(`#lines .ln[data-i="${lines.length - 1}"] [data-k="nom"]`); if (n && n.select) n.select();
+  toast(h ? "Ligne à l'heure ajoutée : écrivez ce que c'est" : "Ligne au forfait ajoutée : écrivez ce que c'est");
+});
 
 /* ================= Recherche du devis ================= */
 let activeCat = "", suggItems = [], suggIdx = 0;
@@ -2813,7 +2828,7 @@ $("pt-reset").onclick = () => {
 };
 
 /* ================= Page « Entreprise » ================= */
-const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-assur": "assur", "p-taux": "taux", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
+const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-assur": "assur", "p-taux": "taux", "p-forfait": "forfait", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
 Object.entries(PMAP).forEach(([id, k]) => {
   $(id).value = profil[k] ?? "";
   $(id).addEventListener("input", e => { profil[k] = e.target.value; save("cep_profil", profil); if (k === "taux" || k === "maj") buildCatalogue(); });
