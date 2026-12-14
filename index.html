@@ -54,10 +54,14 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
 .freq{margin-top:12px}
 .dict{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sky)}
-.dict-b{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.dict-b{flex:none;align-self:flex-start;width:60px;height:60px;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.dict-b .mic-i{width:28px;height:28px}
+.mic-i{width:22px;height:22px;flex:none}
+.dict .dict-ex{margin-top:6px;color:var(--muted);font-size:13.5px}
+.dict span b{color:var(--ink)}
 .dict-b:active{background:var(--pri2)}
-.dict b{display:block;color:var(--ink);font-size:16.5px}
-.dict span{display:block;color:var(--text);font-size:14px;line-height:1.4;margin-top:2px}
+.dict>div>b{display:block;color:var(--ink);font-size:16.5px}
+.dict>div>span{display:block;color:var(--text);font-size:14px;line-height:1.4;margin-top:2px}
 .dv-bar{display:flex;gap:10px;margin-bottom:12px}
 .dv-bar .btn{flex:1;min-height:48px;font-size:15.5px;padding:8px 10px}
 #att-q{margin-bottom:12px}
@@ -328,7 +332,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 .logo-prev{max-height:60px;max-width:200px;display:block;margin-top:6px}
 .sigm{position:fixed;inset:0;z-index:70;background:rgba(10,15,25,.7);display:flex;align-items:center;justify-content:center;padding:12px}
 .sig-box{background:var(--card);border-radius:14px;padding:18px;width:min(720px,100%)}
-.dc-mic{width:100%;font-size:20px;min-height:64px}
+.dc-mic{width:100%;font-size:20px;min-height:64px;gap:10px}
 .dc-mic.on{background:#dc2626;border-color:#dc2626;animation:dcp 1.2s infinite}
 @keyframes dcp{50%{box-shadow:0 0 0 8px rgba(220,38,38,.18)}}
 .dc-st{margin:8px 0 0;font-weight:600;color:var(--muted);min-height:1.4em}
@@ -444,8 +448,8 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <h2><span class="n">2</span>Quelle prestation électrique ?</h2>
     <p class="sub">Cherchez ce que vous allez faire, puis touchez-le pour l'ajouter au devis. Vous pouvez en ajouter plusieurs.</p>
     <div class="dict">
-      <button type="button" class="dict-b" id="btn-dict" aria-label="Dicter mon devis à voix haute">🎤</button>
-      <div><b>Dictez votre devis</b><span>Touchez le micro et dites votre liste : «&nbsp;3 prises, 1 disjoncteur 20&nbsp;A&nbsp;». Vous vérifiez avant l'ajout.</span></div>
+      <button type="button" class="dict-b" id="btn-dict" aria-label="Dicter mon devis à voix haute"><svg class="mic-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+      <div><b>Dictez votre devis</b><span>Touchez le micro et dites vos travaux un par un. Pour passer à la ligne suivante, dites <b>«&nbsp;et&nbsp;»</b>, <b>«&nbsp;puis&nbsp;»</b>, <b>«&nbsp;ensuite&nbsp;»</b>, ou taisez-vous <b>3&nbsp;secondes</b>.</span><span class="dict-ex">Exemple : «&nbsp;3 prises <i>et</i> 1 disjoncteur 20&nbsp;A <i>puis</i> 10 mètres de câble 3G2,5&nbsp;»</span></div>
     </div>
     <div class="search">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -662,7 +666,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 23</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 24</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -712,7 +716,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👤 Compte → 📂 Suivi des devis</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
   <details class="qa"><summary>Je dois m'arrêter en plein devis, je fais comment ?</summary><p>En haut du devis, touchez <b>⏸ Mettre en attente</b> : le devis est gardé et un devis vide s’ouvre pour le client suivant. Vous le retrouvez dans <b>👤 Compte › ⏸ Devis incomplets</b>, en cherchant le nom du client. <b>➕ Nouveau devis</b> garde aussi le devis commencé.</p></details>
-  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, à l'étape <b>Prestations</b>, touchez le grand micro <b>🎤</b> tout en haut, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
+  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, à l'étape <b>Prestations</b>, touchez le micro tout en haut, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, en séparant chaque travail par « et », « puis », « ensuite », « après » ou « aussi », ou par un silence de 3 secondes : chacun devient une ligne. Le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Devis Volt apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
   <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Dans <b>👤 Compte</b>, touchez <b>💶 Modifier la tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
@@ -773,9 +777,9 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
 <div class="sigm" id="dictm" hidden role="dialog" aria-label="Dicter mon devis">
   <div class="sig-box" style="max-height:94vh;overflow:auto">
-    <h2 style="margin:0 0 4px;color:var(--ink)">🎤 Dicter mon devis</h2>
-    <p class="sub" style="margin:0 0 12px;color:var(--muted)">Touchez <b>Parler</b> et dites toute votre liste d'une traite, avec les quantités, par exemple : « 3 prises, un différentiel 63 A type A et 20 mètres de câble RJ45 ».</p>
-    <button class="btn big dc-mic" id="dc-mic">🎤 Parler</button>
+    <h2 style="margin:0 0 4px;color:var(--ink);display:flex;align-items:center;gap:8px"><svg class="mic-i" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>Dicter mon devis</h2>
+    <p class="sub" style="margin:0 0 12px;color:var(--muted)">Touchez <b>Parler</b> et dites vos travaux avec les quantités. <b>Une nouvelle ligne commence</b> quand vous dites «&nbsp;et&nbsp;», «&nbsp;puis&nbsp;», «&nbsp;ensuite&nbsp;», «&nbsp;après&nbsp;», «&nbsp;aussi&nbsp;», ou quand vous vous taisez <b>3&nbsp;secondes</b>. Exemple : «&nbsp;3 prises <i>et</i> un différentiel 63&nbsp;A type&nbsp;A <i>puis</i> 20 mètres de câble RJ45&nbsp;».</p>
+    <button class="btn big dc-mic" id="dc-mic"><svg class="mic-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg> Parler</button>
     <p class="dc-st" id="dc-st"></p>
     <div id="dc-res"></div>
     <details class="more" id="dc-more" style="margin-top:10px">
@@ -3229,7 +3233,7 @@ const DC_TECH_AFTER = new Set("a ma p kw w v va mm mm2 mm² rangee rangees rang�
 const DC_TECH_BEFORE = new Set("type courbe cat categorie catégorie ø diametre diamètre grade classe".split(" "));
 // On ne garde que les mots-clés de la liste des travaux, la quantité et l'unité.
 function dictParse(text) {
-  const SEP = /\s*(?:[,;]\s+|\.\s+|\n+|\s(?:et puis|et|puis|ensuite|aussi|plus)\s)\s*/i;
+  const SEP = /\s*(?:[,;]\s+|\.\s+|\n+|\s(?:et puis|et|puis|ensuite|après|apres|aussi|plus)\s)\s*/i;
   let s = " " + text.toLowerCase().replace(/[’`]/g, "'").replace(/[ \t]+/g, " ") + " ";
   // Mots techniques souvent mal entendus par le téléphone
   s = s.replace(/\brendez[- ]?vous\b/g, "r2v").replace(/\b(r|air|erre|ère|hair)[ -]?(2|deux|de)[ -]?(v|vé|vè|ve|vie)\b/g, "r2v")
@@ -3318,8 +3322,10 @@ $("dc-ok").onclick = () => {
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, recOn = false, dcWant = false, dcBase = "", dcSession = "", dcFails = 0, dcStartT = 0, dcLock = null;
 const DC_MAX_MS = 20 * 60 * 1000;   // sécurité : 20 minutes maximum
+const DC_PAUSE_MS = 3000;   // 3 secondes de silence = ligne suivante
 function dcStatus(t, err) { $("dc-st").textContent = t; $("dc-st").className = "dc-st" + (err ? " err" : ""); }
-function dcMicUI() { $("dc-mic").classList.toggle("on", dcWant); $("dc-mic").textContent = dcWant ? "⏹ J'ai fini de parler" : ($("dc-txt").value.trim() ? "🎤 Continuer à parler" : "🎤 Parler"); }
+function dcMicUI() { $("dc-mic").classList.toggle("on", dcWant); $("dc-mic").innerHTML = dcWant ? "⏹ J'ai fini de parler" : MIC_SVG + ($("dc-txt").value.trim() ? " Continuer à parler" : " Parler"); }
+const MIC_SVG = `<svg class="mic-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>`;
 async function dcAwake(on) {   // garde l'écran allumé pendant la dictée
   try {
     if (on && "wakeLock" in navigator && !dcLock) { dcLock = await navigator.wakeLock.request("screen"); dcLock.addEventListener("release", () => dcLock = null); }
@@ -3330,9 +3336,15 @@ function dcSessionStart() {
   if (!dcWant) return;
   dcBase = $("dc-txt").value.trim(); dcSession = "";
   rec = new SpeechRec(); rec.lang = "fr-FR"; rec.continuous = true; rec.interimResults = true;
+  const finAt = [], cut = [];   // moment où chaque morceau a fini d'être dit, et coupures après un silence
   rec.onresult = e => {
+    const now = Date.now();
+    for (let i = 0; i < e.results.length; i++) {
+      if (e.results[i].isFinal && !finAt[i]) finAt[i] = now;
+      if (i > 0 && cut[i - 1] == null && finAt[i - 1]) cut[i - 1] = now - finAt[i - 1] >= DC_PAUSE_MS;
+    }
     let t = "";
-    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + (e.results[i].isFinal ? " " : "");
+    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript.trim() + (e.results[i].isFinal ? (cut[i] ? ", " : " ") : "");
     dcSession = t.trim(); dcFails = 0;
     $("dc-txt").value = (dcBase && dcSession ? dcBase + ", " : dcBase) + dcSession;
     clearTimeout(dcT); dcT = setTimeout(dcRender, 250);
