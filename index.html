@@ -53,6 +53,15 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-a{margin-left:auto;font-size:26px;color:var(--muted)}
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
 .freq{margin-top:12px}
+details.cats{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+details.cats>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 14px;font-weight:700;color:var(--ink);cursor:pointer}
+details.cats>summary::-webkit-details-marker{display:none}
+details.cats>summary .chev{margin-left:auto;font-size:22px;color:var(--muted);transition:transform .15s}
+details.cats[open]>summary{border-bottom:1.5px solid var(--line)}
+details.cats[open]>summary .chev{transform:rotate(90deg)}
+details.cats[open]{padding-bottom:10px}
+details.cats .browse,details.cats #cats-x{margin-left:10px;margin-right:10px;width:auto}
+details.cats .browse{margin-top:10px}
 .freq-t{font-weight:700;color:var(--ink);font-size:14.5px;margin-bottom:6px}
 .freq-l{display:flex;flex-wrap:wrap;gap:8px}
 .freq-l button{appearance:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--sky);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;text-align:left;cursor:pointer;line-height:1.25}
@@ -228,6 +237,8 @@ a.btn{text-decoration:none}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
 details.more{margin-top:12px}
+input.bad,textarea.bad{border-color:var(--warn);background:var(--warnbg)}
+.cl-err{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-weight:700}
 details.more>summary{cursor:pointer;color:var(--link);font-weight:600;padding:8px 0;min-height:46px;display:flex;align-items:center}
 
 /* ---------- Liste des travaux ---------- */
@@ -421,10 +432,11 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <div class="freq" id="freq" hidden></div>
     <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
     <button class="btn ghost" id="btn-free" style="width:100%;margin-top:10px">✏️ Écrire une ligne moi-même</button>
-    <div class="sup-t">Une prestation en plus, demandée par le client :</div>
-    <div class="sup-b"><button class="btn ghost" type="button" data-sup="h">⏱ À l'heure</button><button class="btn ghost" type="button" data-sup="forfait">📦 Au forfait</button></div>
-    <h3 class="cat-h">📂 Ou choisissez une catégorie</h3>
-    <div class="browse" id="browse"></div>
+    <details class="cats" id="cats">
+      <summary>📁 Chercher dans les catégories<span class="chev">›</span></summary>
+      <div class="browse" id="browse"></div>
+      <button class="btn ghost" type="button" id="cats-x" style="margin-top:10px">Fermer les catégories</button>
+    </details>
     <div class="basket" id="basket"></div>
   </div>
 
@@ -433,29 +445,28 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Chaque ligne ci-dessous sera écrite sur le devis, dans cet ordre. Changez la quantité ou les prix si besoin.</p>
     <div class="allmat" id="allmat-w" hidden>
       <label class="chk"><input type="checkbox" id="allmat"> Le client fournit tout le matériel (je facture seulement la main-d'œuvre)</label>
-      <label class="mq-all">🏷️ Même marque pour tout le matériel <select id="mq-all"></select></label>
+      <label class="mq-all" hidden>🏷️ Même marque pour tout le matériel <select id="mq-all"></select></label>
     </div>
     <div class="lines" id="lines"></div>
     <button class="btn ghost" type="button" data-wz="2" style="margin-top:12px">➕ Ajouter une autre prestation</button>
+    <button class="btn ghost" type="button" id="btn-sup" style="margin-top:10px">➕ Prestation en plus demandée par le client</button>
+    <p class="hint" id="sup-hint" style="margin:6px 2px 0"></p>
     <div class="mini-tot"><span>Total HT</span><b id="r-ht2">0,00 €</b></div>
   </div>
 
   <div class="card" data-step="1">
-    <h2><span class="n">1</span>Le client <span class="hint" style="font-weight:400">(facultatif)</span></h2>
-    <div class="fields" style="margin-top:10px">
-      <label class="f">Nom du client<input id="c-nom" type="text" placeholder="Vous pouvez laisser vide" autocomplete="off"></label>
-      <label class="f">Email du client<input id="c-email" type="email" inputmode="email" placeholder="Facultatif" autocomplete="off"></label>
+    <h2><span class="n">1</span>Le client</h2>
+    <p class="sub">Tous les champs sont obligatoires.</p>
+    <div class="fields">
+      <label class="f full">Nom du client<input id="c-nom" type="text" required autocomplete="off"></label>
+      <label class="f full">Email du client<input id="c-email" type="email" inputmode="email" required autocomplete="off"></label>
+      <label class="f full">Adresse<textarea id="c-adresse" required></textarea></label>
+      <label class="f full">Objet des travaux<input id="c-objet" type="text" required placeholder="Exemple : Rénovation du tableau électrique"></label>
+      <label class="f full">Description du chantier<textarea id="c-desc" required></textarea></label>
+      <label class="f">N° de devis<input id="d-num" type="text" readonly></label>
+      <label class="f">Date<input id="d-date" type="date" required></label>
     </div>
-    <details class="more">
-      <summary>+ Adresse, chantier, date… (facultatif)</summary>
-      <div class="fields" style="margin-top:8px">
-        <label class="f full">Adresse<textarea id="c-adresse"></textarea></label>
-        <label class="f full">Objet des travaux<input id="c-objet" type="text" placeholder="Si vide : Travaux d'électricité"></label>
-        <label class="f full">Description du chantier<textarea id="c-desc"></textarea></label>
-        <label class="f">N° de devis<input id="d-num" type="text" readonly></label>
-        <label class="f">Date<input id="d-date" type="date"></label>
-      </div>
-    </details>
+    <p class="cl-err" id="cl-err" hidden></p>
   </div>
 
   <div class="card tot" data-step="4">
@@ -568,6 +579,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <div class="fields">
       <label class="f">Mon prix de l'heure<div class="unit"><input id="p-taux" inputmode="decimal"><span>€/h</span></div><span class="hint" style="font-weight:400">Pour proposer la main-d'œuvre</span></label>
       <label class="f">Mon prix au forfait<div class="unit"><input id="p-forfait" inputmode="decimal"><span>€</span></div><span class="hint" style="font-weight:400">Pour une prestation en plus, facturée au forfait</span></label>
+      <label class="f">Prestation en plus, facturée<select id="p-supmode"><option value="forfait">Au forfait</option><option value="h">À l'heure</option></select><span class="hint" style="font-weight:400">Ligne ajoutée avec « Prestation en plus » à l'étape Vérifier</span></label>
       <label class="f">Majoration du matériel<div class="unit"><input id="p-maj" inputmode="decimal"><span>%</span></div><span class="hint" style="font-weight:400">0 % = prix du matériel sans majoration</span></label>
       <label class="f">Frais de déplacement<div class="unit"><input id="p-dep" inputmode="decimal"><span>€</span></div><span class="hint" style="font-weight:400">Ajoutés à chaque nouveau devis (0 = non)</span></label>
     </div>
@@ -612,7 +624,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 18</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 19</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -629,8 +641,8 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 
   <div class="step"><div class="n">2</div><div>
     <h2>Le client, puis les prestations</h2>
-    <p>Dans <span class="ex">📝 Devis</span>, écrivez d'abord le nom du client (facultatif), puis touchez <b>Suivant : Prestations →</b>.</p>
-    <p>Tapez quelques lettres dans la grande case, ou touchez une <b>catégorie</b>. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
+    <p>Dans <span class="ex">📝 Devis</span>, remplissez la fiche du client (tous les champs sont obligatoires), puis touchez <b>Suivant : Prestations →</b>.</p>
+    <p>Tapez quelques lettres dans la grande case, ou ouvrez <b>📁 Chercher dans les catégories</b>. Exemple : tapez <span class="ex">pri</span> et les travaux de prises s'affichent.</p>
     <p>Touchez le travail voulu : il s'ajoute au devis. Recommencez pour en ajouter d'autres.</p>
     <p class="hint">Vous ne trouvez pas ? Touchez <b>✏️ Écrire une ligne moi-même</b> et écrivez ce que vous voulez.</p>
   </div></div>
@@ -1783,7 +1795,7 @@ const DEFAULT_MENTIONS = [
   "Tout travail supplémentaire non prévu au présent devis fera l'objet d'un devis complémentaire.",
   "Contrat conclu hors établissement : le client dispose d'un délai de rétractation de 14 jours (art. L221-18 du Code de la consommation)."
 ].join("\n");
-const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", tvaIntra: "", assur: "", logo: "", taux: 48, forfait: 50, maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
+const DEFAULT_PROFIL = { nom: "", adresse: "", tel: "", email: "", siret: "", tvaIntra: "", assur: "", logo: "", taux: 48, forfait: 50, supMode: "forfait", maj: 0, dep: 30, acompte: 30, validite: 90, relance: 7, delai: 30, iban: "", mentions: DEFAULT_MENTIONS };
 let profil = Object.assign({}, DEFAULT_PROFIL, load("cep_profil", {}));
 const taux = () => num(profil.taux);
 const maj = () => num(profil.maj) / 100;
@@ -1955,14 +1967,25 @@ function wz(n) {
   $("wz-next").textContent = WZ_NEXT[wzStep] || "";
   $("sugg").classList.remove("on");
   if (wzStep === 2) { renderBrowse(); renderFreq(); }
+  if (wzStep === 3) supHint();
   scrollTo(0, 0);
 }
+const CL_REQ = [["c-nom", "le nom"], ["c-email", "l'email"], ["c-adresse", "l'adresse"], ["c-objet", "l'objet des travaux"], ["c-desc", "la description du chantier"], ["d-date", "la date"]];
+function clientOK() {
+  const miss = CL_REQ.filter(([id]) => !$(id).value.trim() || (id === "c-email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($(id).value.trim())));
+  CL_REQ.forEach(([id]) => $(id).classList.toggle("bad", miss.some(m => m[0] === id)));
+  $("cl-err").hidden = !miss.length;
+  if (miss.length) { $("cl-err").textContent = "À remplir : " + miss.map(m => m[0] === "c-email" && $("c-email").value.trim() ? "un email valide" : m[1]).join(", ") + "."; $(miss[0][0]).focus(); }
+  return !miss.length;
+}
+CL_REQ.forEach(([id]) => $(id).addEventListener("input", () => { if ($(id).classList.contains("bad")) clientOK(); }));
 $("wz-next").onclick = () => {
+  if (wzStep === 1 && !clientOK()) return;
   if (wzStep === 2 && !lines.length) { toast("Ajoutez d'abord au moins une prestation", true); $("q").focus(); return; }
   wz(wzStep + 1);
 };
 $("wz-prev").onclick = () => wz(wzStep - 1);
-document.addEventListener("click", e => { const b = e.target.closest("#wiz [data-s], [data-wz]"); if (b) wz(+(b.dataset.s || b.dataset.wz)); });
+document.addEventListener("click", e => { const b = e.target.closest("#wiz [data-s], [data-wz]"); if (!b) return; const n = +(b.dataset.s || b.dataset.wz); if (wzStep === 1 && n > 1 && !clientOK()) return; wz(n); });
 
 /* ================= Marques ================= */
 const MARQUES = ["Legrand", "Schneider Electric", "Hager", "ABB", "Siemens", "Eaton", "Arnould", "Niko", "Debflex", "Wago", "Ingelec", "Blanc Architecture"];
@@ -2056,14 +2079,14 @@ $("btn-free").onclick = () => {
 };
 
 // Prestation en plus : une ligne à l'heure (prix de l'heure) ou au forfait (prix au forfait), à renommer
-document.querySelectorAll("[data-sup]").forEach(b => b.onclick = () => {
-  const h = b.dataset.sup === "h";
-  wz(3);
+function supHint() { $("sup-hint").textContent = profil.supMode === "h" ? "Facturée à l'heure (" + eur(taux()) + " / h). Pour changer : Compte › Mon entreprise." : "Facturée au forfait (" + eur(num(profil.forfait)) + "). Pour la facturer à l'heure : Compte › Mon entreprise."; }
+$("btn-sup").onclick = () => {
+  const h = profil.supMode === "h"; supHint();
   lines.push({ id: "", nom: "Prestation supplémentaire", unite: h ? "h" : "forfait", q: 1, h: 0, mo: h ? taux() : num(profil.forfait), f: 0, client: false });
   renderLines(); focusLine(lines.length - 1, "nom");
   const n = document.querySelector(`#lines .ln[data-i="${lines.length - 1}"] [data-k="nom"]`); if (n && n.select) n.select();
   toast(h ? "Ligne à l'heure ajoutée : écrivez ce que c'est" : "Ligne au forfait ajoutée : écrivez ce que c'est");
-});
+};
 
 /* ================= Recherche du devis ================= */
 let activeCat = "", suggItems = [], suggIdx = 0;
@@ -2079,6 +2102,7 @@ function renderFreq() {
   const box = $("freq"); box.hidden = !top.length;
   box.innerHTML = top.length ? `<div class="freq-t">⭐ Vos fréquents (touchez pour ajouter)</div><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div>` : "";
 }
+$("cats-x").onclick = () => { $("cats").open = false; $("cats").scrollIntoView({ block: "nearest" }); };
 $("freq").addEventListener("click", e => { const b = e.target.closest("[data-fid]"); const it = b && byId(b.dataset.fid); if (it) addLine(it); });
 function renderBrowse() {
   $("browse").innerHTML = allCats().map(c => {
@@ -2929,7 +2953,7 @@ $("pt-reset").onclick = () => {
 };
 
 /* ================= Page « Entreprise » ================= */
-const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-tvaintra": "tvaIntra", "p-assur": "assur", "p-taux": "taux", "p-forfait": "forfait", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
+const PMAP = { "p-nom": "nom", "p-signom": "signom", "p-adresse": "adresse", "p-tel": "tel", "p-email": "email", "p-siret": "siret", "p-tvaintra": "tvaIntra", "p-assur": "assur", "p-taux": "taux", "p-forfait": "forfait", "p-supmode": "supMode", "p-maj": "maj", "p-dep": "dep", "p-acompte": "acompte", "p-validite": "validite", "p-relance": "relance", "p-delai": "delai", "p-iban": "iban", "p-mentions": "mentions" };
 Object.entries(PMAP).forEach(([id, k]) => {
   $(id).value = profil[k] ?? "";
   $(id).addEventListener("input", e => { profil[k] = e.target.value; save("cep_profil", profil); if (k === "taux" || k === "maj") buildCatalogue(); });
