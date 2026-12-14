@@ -62,6 +62,12 @@ details.cats[open]>summary .chev{transform:rotate(90deg)}
 details.cats[open]{padding-bottom:10px}
 details.cats .browse,details.cats #cats-x{margin-left:10px;margin-right:10px;width:auto}
 details.cats .browse{margin-top:10px}
+details.cats.enc{margin:0 0 16px}
+.trash-l{display:grid;gap:8px;padding:10px 10px 0}
+.tr-i{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft)}
+.tr-i>span{flex:1;min-width:0;color:var(--text)}
+.tr-i small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.tr-i .ln-del{flex:none}
 .freq-t{font-weight:700;color:var(--ink);font-size:14.5px;margin-bottom:6px}
 .freq-l{display:flex;flex-wrap:wrap;gap:8px}
 .freq-l button{appearance:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--sky);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;text-align:left;cursor:pointer;line-height:1.25}
@@ -452,8 +458,17 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <button class="btn ghost" type="button" id="btn-sup" style="margin-top:10px">➕ Prestation en plus demandée par le client</button>
     <p class="hint" id="sup-hint" style="margin:6px 2px 0"></p>
     <div class="mini-tot"><span>Total HT</span><b id="r-ht2">0,00 €</b></div>
+    <details class="cats" id="trash" hidden>
+      <summary><span id="trash-t">🗑️ Lignes effacées</span><span class="chev">›</span></summary>
+      <div class="trash-l" id="trash-l"></div>
+    </details>
   </div>
 
+  <details class="cats enc" data-step="1" id="encours" hidden>
+    <summary><span id="enc-t">📂 Devis en cours</span><span class="chev">›</span></summary>
+    <p class="hint" style="margin:10px 14px 0">Devis commencés et mis de côté. Touchez « Reprendre » pour continuer : celui à l'écran sera gardé ici.</p>
+    <div class="trash-l" id="enc-l"></div>
+  </details>
   <div class="card" data-step="1">
     <h2><span class="n">1</span>Le client</h2>
     <p class="sub">Tous les champs sont obligatoires.</p>
@@ -624,7 +639,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 20</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 21</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -1911,6 +1926,7 @@ function highlight(name, toks) {
 let draft = load("cep_devis3", null);
 let lines = [];   // {id, nom, unite, q, mo, f, h, client}
 let tva = 10;
+let deleted = [];   // lignes effacées de ce devis, pour pouvoir les remettre
 function nextNumber() {
   const y = new Date().getFullYear();
   let c = load("cep_compteur", { y, n: 0 });
@@ -1946,6 +1962,7 @@ function render() {
   $("allmat-w").hidden = !lines.length; if (!$("mq-all").options.length) renderMqAll();
   all.checked = lines.length > 0 && nClient === lines.length;
   all.indeterminate = nClient > 0 && nClient < lines.length;
+  renderTrash();
   saveDraft();
 }
 
@@ -2067,7 +2084,7 @@ $("lines").addEventListener("change", e => {
 $("lines").addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const i = +b.closest(".ln").dataset.i, l = lines[i];
-  if (b.dataset.a === "del") { lines.splice(i, 1); renderLines(); return; }
+  if (b.dataset.a === "del") { deleted.unshift(lines.splice(i, 1)[0]); deleted = deleted.slice(0, 40); renderLines(); toast("Ligne effacée · à retrouver dans « Lignes effacées »"); return; }
   l.q = Math.max(0, r2(num(l.q) + (b.dataset.a === "plus" ? 1 : -1)));
   renderLines();
 });
@@ -2098,7 +2115,7 @@ function bItems(list) {
   }).join("")}</div>`;
 }
 function renderFreq() {
-  const top = Object.entries(usage).sort((a, b) => b[1] - a[1]).map(([id]) => byId(id)).filter(Boolean).slice(0, 6);
+  const top = Object.entries(usage).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([id]) => byId(id)).filter(Boolean).slice(0, 6);
   const box = $("freq"); box.hidden = !top.length;
   box.innerHTML = top.length ? `<div class="freq-t">⚡ Mes plus utilisés <span class="hint" style="font-weight:400">(touchez pour ajouter)</span></div><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div>` : "";
 }
@@ -2737,7 +2754,8 @@ $("cl-list").addEventListener("click", e => {
   if (a === "del") { if (!confirm(`Supprimer le devis ${r.num} (${r.client || "sans nom"}) du suivi des devis ?\nLes fichiers déjà téléchargés ne sont pas touchés.`)) return; suivi.splice(+card.dataset.i, 1); saveSuivi(); renderClients(); toast("Devis retiré de Clients"); }
 });
 function openRecord(r) {
-  if (lines.length > 1 && $("d-num").value !== r.num && !confirm(`Ouvrir le devis ${r.num} ? Le devis à l'écran sera remplacé.`)) return;
+  if ($("d-num").value !== r.num) stashCurrent();
+  deleted = [];
   const d = r.data || {};
   $("d-num").value = r.num; $("d-date").value = r.date || todayISO();
   $("c-nom").value = r.client || ""; $("c-email").value = r.email || ""; $("c-adresse").value = d.adresse || "";
@@ -2843,7 +2861,17 @@ $("f-dl").onclick = () => { const r = commitFacture(); downloadFile(docFile(r, r
 $("f-view").onclick = () => { const r = commitFacture(); showPreview(devisHTML(profilPublic(), r.data, r.facture), "Aperçu de la facture", () => downloadFile(docFile(r, r.facture))); };
 
 const FIELD_IDS = ["d-num", "d-date", "c-nom", "c-email", "c-adresse", "c-objet", "c-desc"];
-function saveDraft() { const o = { tva, lines, clientSig }; FIELD_IDS.forEach(id => o[id] = $(id).value); save("cep_devis3", o); }
+function renderTrash() {
+  $("trash").hidden = !deleted.length; if (!deleted.length) { $("trash").open = false; return; }
+  $("trash-t").textContent = `🗑️ Lignes effacées (${deleted.length})`;
+  $("trash-l").innerHTML = deleted.map((l, i) => `<div class="tr-i"><span>${esc(l.nom || "Ligne sans nom")}<small>${nf(num(l.q), 3)} ${esc(l.unite || "")}</small></span><button class="btn ghost sm" type="button" data-back="${i}">↩ Remettre</button></div>`).join("");
+}
+$("trash-l").addEventListener("click", e => {
+  const b = e.target.closest("[data-back]"); if (!b) return;
+  const l = deleted.splice(+b.dataset.back, 1)[0]; if (!l) return;
+  lines.push(l); renderLines(); toast("Ligne remise dans le devis ✓");
+});
+function saveDraft() { const o = { tva, lines, clientSig, del: deleted }; FIELD_IDS.forEach(id => o[id] = $(id).value); save("cep_devis3", o); }
 function setTva(v) { tva = v; document.querySelectorAll("#tva-seg button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.tva === v))); }
 function newDevis() {
   $("d-num").value = nextNumber(); $("d-date").value = todayISO();
@@ -2854,9 +2882,48 @@ function newDevis() {
   clientSig = null; renderCsig();
   setTva(10); renderLines();
 }
+let encours = load("cep_encours", []);
+function draftObj() { const o = { tva, lines, clientSig, del: deleted, savedAt: Date.now() }; FIELD_IDS.forEach(id => o[id] = $(id).value); return JSON.parse(JSON.stringify(o)); }
+function applyDraft(o) {
+  FIELD_IDS.forEach(id => $(id).value = o[id] ?? "");
+  lines = Array.isArray(o.lines) ? o.lines : [];
+  deleted = Array.isArray(o.del) ? o.del : [];
+  $("allmat").checked = false;
+  clientSig = o.clientSig || null; renderCsig();
+  setTva(o.tva ?? 10); renderLines();
+}
+function hasContent() { return ["c-nom", "c-email", "c-adresse", "c-objet", "c-desc"].some(id => $(id).value.trim()) || lines.length > 1; }
+// Met le devis de l'écran de côté (s'il contient quelque chose et qu'il n'est pas déjà enregistré tel quel dans le suivi)
+function stashCurrent() {
+  if (!hasContent()) return false;
+  const num = $("d-num").value, r = suivi.find(x => x.num === num);
+  if (r && JSON.stringify(r.lines || []) === JSON.stringify(lines)) return false;
+  encours = encours.filter(x => x["d-num"] !== num);
+  encours.unshift(draftObj()); save("cep_encours", encours); renderEncours();
+  return true;
+}
+function renderEncours() {
+  const w = $("encours"); w.hidden = !encours.length; if (!encours.length) { w.open = false; return; }
+  $("enc-t").textContent = `📂 Devis en cours (${encours.length})`;
+  $("enc-l").innerHTML = encours.map((o, i) => {
+    const n = (o.lines || []).length, d = new Date(o.savedAt || Date.now());
+    return `<div class="tr-i"><span><b>${esc(o["c-nom"] || "Client sans nom")}</b><small>${esc(o["d-num"] || "")} · ${n} ligne${n > 1 ? "s" : ""} · mis de côté le ${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small></span><button class="btn sm" type="button" data-enc="${i}">Reprendre</button><button class="ln-del" type="button" data-encdel="${i}" aria-label="Supprimer ce devis en cours">✕</button></div>`;
+  }).join("");
+}
+$("enc-l").addEventListener("click", e => {
+  const b = e.target.closest("[data-enc]"), x = e.target.closest("[data-encdel]");
+  if (x) { const o = encours[+x.dataset.encdel]; if (!o || !confirm(`Supprimer le devis en cours de « ${o["c-nom"] || "Client sans nom"} » ? Il ne pourra pas être récupéré.`)) return; encours.splice(+x.dataset.encdel, 1); save("cep_encours", encours); renderEncours(); return; }
+  if (!b) return;
+  const o = encours.splice(+b.dataset.enc, 1)[0]; if (!o) return;
+  save("cep_encours", encours);
+  const mis = stashCurrent();
+  applyDraft(o); renderEncours(); wz(1);
+  toast(`Devis de ${o["c-nom"] || "client sans nom"} repris${mis ? " · l'autre est gardé dans « Devis en cours »" : ""}`);
+});
 $("btn-new").onclick = () => {
-  if (lines.length > 1 && !confirm("Commencer un nouveau devis ? Le devis actuel sera effacé de l'écran (pensez à le télécharger avant).")) return;
-  newDevis(); wz(1); toast(`Nouveau devis ${$("d-num").value}`);
+  const mis = stashCurrent();
+  newDevis(); deleted = []; renderLines(); wz(1);
+  toast(mis ? `Nouveau devis ${$("d-num").value} · le précédent est gardé dans « Devis en cours »` : `Nouveau devis ${$("d-num").value}`);
 };
 FIELD_IDS.forEach(id => $(id).addEventListener("input", render));
 document.querySelectorAll("#tva-seg button").forEach(b => b.onclick = () => { setTva(+b.dataset.tva); render(); });
@@ -3281,7 +3348,7 @@ function bkInfo() {
 }
 function backupData() {
   return { app: BK_APP, version: 1, date: new Date().toISOString(), data: {
-    cep_profil: profil, cep_over: over, cep_hidden: hidden, cep_custom: custom, cep_usage: usage, cep_suivi: suivi,
+    cep_profil: profil, cep_over: over, cep_hidden: hidden, cep_custom: custom, cep_usage: usage, cep_suivi: suivi, cep_encours: encours,
     cep_compteur: load("cep_compteur", null), cep_fcompteur: load("cep_fcompteur", null)
   } };
 }
@@ -3325,6 +3392,8 @@ function mergeBackup(o) {
     const loc = load(k, null);
     if (!loc || inc.y > loc.y) save(k, inc); else if (inc.y === loc.y && inc.n > loc.n) save(k, inc);
   });
+  (d.cep_encours || []).forEach(o => { if (o && o["d-num"] && !encours.some(x => x["d-num"] === o["d-num"]) && !suivi.some(r => r.num === o["d-num"])) encours.push(o); });
+  save("cep_encours", encours); renderEncours();
   snapSuivi();
   save("cep_suivi", suivi); save("cep_profil", profil); save("cep_over", over); save("cep_hidden", hidden); save("cep_custom", custom); save("cep_usage", usage);
   return { added, updated };
@@ -3375,11 +3444,12 @@ $("btn-install").onclick = async () => {
   if (draft && draft["d-num"]) {
     FIELD_IDS.forEach(id => { if (draft[id] != null) $(id).value = draft[id]; });
     lines = Array.isArray(draft.lines) ? draft.lines : [];
+    deleted = Array.isArray(draft.del) ? draft.del : [];
     clientSig = draft.clientSig || null; renderCsig();
     setTva(draft.tva ?? 10);
     renderLines();
   } else newDevis();
-  snapSuivi(); bkInfo();
+  snapSuivi(); bkInfo(); renderEncours();
   let bkMsg = null; try { bkMsg = sessionStorage.getItem("cep_bkmsg"); sessionStorage.removeItem("cep_bkmsg"); } catch {}
   if (bkMsg) { go("p-clients"); toast(bkMsg); }
   else if (!load("cep_guide_vu", false)) { save("cep_guide_vu", true); go("p-aide"); }
