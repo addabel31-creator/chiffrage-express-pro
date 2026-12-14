@@ -13,9 +13,9 @@
 <style>
 /* ---------- Couleurs ---------- */
 :root,[data-theme="clair"]{
-  --head:#ffffff; --headtx:#123a6b; --navbd:#d5deeb; --navhov:#eef3fb; --navon:#2563eb; --navontx:#fff; --toast:#1e293b;
-  --pri:#2563eb; --pri2:#1d4fd8; --ink:#16325c; --link:#1d5fc4; --sky:#eaf1fd;
-  --bg:#f7f9fc; --card:#fff; --text:#1a2333; --muted:#5b6678; --line:#dde4ee; --soft:#f1f5fa;
+  --head:#ffffff; --headtx:#0f2a52; --navbd:#aebbd0; --navhov:#eef3fb; --navon:#2563eb; --navontx:#fff; --toast:#1e293b;
+  --pri:#1d4ed8; --pri2:#1e40af; --ink:#0f2a52; --link:#1747b0; --sky:#e3ecfc;
+  --bg:#eef2f7; --card:#fff; --text:#0f172a; --muted:#3d4757; --line:#aebbd0; --soft:#eef2f7;
 }
 [data-theme="marine"]{
   --head:#0b2545; --pri:#0b2545; --pri2:#13315c; --ink:#0b2545; --link:#1d4e89; --sky:#e8eef7;
@@ -52,6 +52,11 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-i{font-size:26px;line-height:1}
 .acc-a{margin-left:auto;font-size:26px;color:var(--muted)}
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
+.freq{margin-top:12px}
+.freq-t{font-weight:700;color:var(--ink);font-size:14.5px;margin-bottom:6px}
+.freq-l{display:flex;flex-wrap:wrap;gap:8px}
+.freq-l button{appearance:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--sky);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;text-align:left;cursor:pointer;line-height:1.25}
+.freq-l button:active{background:var(--pri);color:#fff}
 .sup-t{margin:14px 0 6px;font-weight:700;color:var(--ink);font-size:14.5px}
 .sup-b{display:flex;gap:10px}.sup-b .btn{flex:1}
 .fx-box{margin-top:14px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
@@ -81,11 +86,14 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 @media (max-width:980px){.side{position:static}}
 @media (max-width:700px){main{padding:10px}}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.07)}
 .card h2{margin:0 0 4px;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:10px}
 .card h2 .n{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-size:16px}
 .card .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
-.hint{font-size:14px;color:var(--muted)}
+.hint{font-size:14.5px;color:var(--muted)}
+::selection{background:color-mix(in srgb,var(--pri) 25%,transparent)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .page-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .page-head h1{margin:0;font-size:24px;color:var(--ink);flex:1}
 .page-intro{background:var(--sky);color:var(--ink);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;font-size:16px}
@@ -410,6 +418,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
       <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Exemple : pri, tableau, borne…" aria-label="Rechercher un travail">
       <div class="sugg" id="sugg" role="listbox"></div>
     </div>
+    <div class="freq" id="freq" hidden></div>
     <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
     <button class="btn ghost" id="btn-free" style="width:100%;margin-top:10px">✏️ Écrire une ligne moi-même</button>
     <div class="sup-t">Une prestation en plus, demandée par le client :</div>
@@ -603,7 +612,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 17</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 18</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -1805,7 +1814,7 @@ function buildCatalogue() {
   const hid = new Set(hidden);
   CAT = custom.map(c => Object.assign({ kw: "", mine: true, pop: 10, h: 0, f: 0, mo: null, cat: MY_CAT }, c))
     .concat(BASE.filter(b => !hid.has(b.id)).map(b => Object.assign({}, b, over[b.id] || {}, { mod: !!over[b.id] })));
-  CAT.forEach(it => { it.nn = norm(it.nom); it.cn = norm(it.cat); it.hay = norm(it.cat + " " + (it.sub || "") + " " + it.kw); });
+  CAT.forEach(it => { it.nn = norm(it.nom); it.cn = norm(it.cat); it.hay = norm(it.cat + " " + (it.sub || "") + " " + it.kw); it.words = it.nn.split(/[^a-z0-9²]+/).filter(w => w.length >= 4); });
 }
 const byId = id => CAT.find(x => x.id === id);
 const allCats = () => (custom.length ? [MY_CAT] : []).concat(CATS);
@@ -1814,15 +1823,34 @@ const itemMO = it => isBlank(it.mo) ? r2(num(it.h) * taux()) : num(it.mo);
 const itemF = it => r2(num(it.f) * (1 + maj()));
 
 /* Recherche : chaque mot tapé doit correspondre ; priorité au début des mots */
-const SYN = { rg45: "rj45", rg: "rj", pc: "prise", id: "differentiel", interdiff: "differentiel", ve: "borne", irve: "borne", wallbox: "borne", clim: "climatisation", cumulus: "chauffe", ballon: "chauffe", ups: "onduleur", lumiere: "eclairage", ssi: "incendie", ge: "groupe", td: "divisionnaire", boitier: "boite", wago: "connecteur", domino: "barrette", platre: "placo", parpaing: "brique", mono: "monophase", tri: "triphase" };
+const SYN = { rg45: "rj45", rg: "rj", pc: "prise", id: "differentiel", interdiff: "differentiel", ve: "borne", irve: "borne", wallbox: "borne", clim: "climatisation", cumulus: "chauffe", ballon: "chauffe", ups: "onduleur", lumiere: "eclairage", ssi: "incendie", ge: "groupe", td: "divisionnaire", boitier: "boite", wago: "connecteur", domino: "barrette", platre: "placo", parpaing: "brique", mono: "monophase", tri: "triphase", dj: "disjoncteur", disj: "disjoncteur", diff: "differentiel", ddr: "differentiel", jn: "jour", hc: "jour", tetrapolaire: "tetra", quadri: "tetra", "4p": "tetra", bipolaire: "2p", vv: "va", poussoir: "bouton", ecl: "eclairage", pl: "lumineux" };
 function wordStart(s, t) { let i = s.indexOf(t); while (i !== -1) { if (i === 0 || !/[a-z0-9]/.test(s[i - 1])) return i; i = s.indexOf(t, i + 1); } return -1; }
-function tokens(q) { return norm(q).split(/[^a-z0-9²]+/).filter(Boolean); }
+function tokens(q) {
+  return norm(q).replace(/(\d),(\d)/g, "$1.$2").split(/[^a-z0-9².]+/).flatMap(t => {
+    const m = /^(\d+(?:\.\d+)?)(a|ma|kw|kva|w|v|mm|mm²|m|m²|ml)$/.exec(t);
+    if (m) return [m[1].replace(".", ","), m[2]];
+    return t.split(".").length === 2 && /^\d+\.\d+$/.test(t) ? [t.replace(".", ",")] : t.split(".");
+  }).map(t => t.replace(/,/g, ",")).filter(Boolean);
+}
+// Une faute de frappe (une lettre en trop, en moins, changée ou inversée) est tolérée sur les mots de 5 lettres et plus
+function near(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, d = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++d > 1) return false;
+    if (a[i + 1] === b[j] && a[i] === b[j + 1]) { i += 2; j += 2; continue; }
+    if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+  }
+  return d + (a.length - i) + (b.length - j) <= 1;
+}
 function tokScore(it, t) {
   let s;
   if (it.nn.startsWith(t)) s = 51;
   else if (wordStart(it.nn, t) >= 0) s = 50;
   else if (t.length > 1 && it.nn.includes(t)) s = 20;
   else if (wordStart(it.hay, t) >= 0 || (t.length > 2 && it.hay.includes(t))) s = 5;
+  else if (t.length >= 5 && it.words.some(w => near(t, w) || (w.length > t.length && near(t, w.slice(0, t.length))))) s = 30;
   else return -1;
   if (wordStart(it.cn, t) >= 0) s += 10;
   if (wholeWord(it.nn, t)) s += 7;   // mot exact (ex. « type a » avant « type ac »)
@@ -1926,7 +1954,7 @@ function wz(n) {
   $("wz-next").hidden = wzStep === 4;
   $("wz-next").textContent = WZ_NEXT[wzStep] || "";
   $("sugg").classList.remove("on");
-  if (wzStep === 2) renderBrowse();
+  if (wzStep === 2) { renderBrowse(); renderFreq(); }
   scrollTo(0, 0);
 }
 $("wz-next").onclick = () => {
@@ -1990,7 +2018,7 @@ function addLine(it) {
     lines.push({ id: it.id, nom: it.nom, unite: it.unite, q: 1, h: it.h, mo: itemMO(it), f: itemF(it), client: $("allmat").checked && lines.length > 0, marque: lastMarque[it.id] || "" });
     toast("Ajouté ✓ " + it.nom);
   }
-  usage[it.id] = (usage[it.id] || 0) + 1; save("cep_usage", usage);
+  usage[it.id] = (usage[it.id] || 0) + 1; save("cep_usage", usage); renderFreq();
   renderLines();
 }
 function focusLine(i, k) { const el = document.querySelector(`#lines .ln[data-i="${i}"] [data-k="${k}"]`); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }
@@ -2046,6 +2074,12 @@ function bItems(list) {
     return `<button class="bi${q ? " in" : ""}" data-id="${esc(it.id)}"><span class="bi-t"><span class="bi-n">${esc(it.nom)}</span><span class="bi-m">Main-d'œuvre ${eur(itemMO(it))} · Matériel ${eur(itemF(it))}</span></span><span class="bi-a" aria-label="Ajouter">${q ? "✓ " + nf(q) : "+"}</span></button>`;
   }).join("")}</div>`;
 }
+function renderFreq() {
+  const top = Object.entries(usage).sort((a, b) => b[1] - a[1]).map(([id]) => byId(id)).filter(Boolean).slice(0, 6);
+  const box = $("freq"); box.hidden = !top.length;
+  box.innerHTML = top.length ? `<div class="freq-t">⭐ Vos fréquents (touchez pour ajouter)</div><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div>` : "";
+}
+$("freq").addEventListener("click", e => { const b = e.target.closest("[data-fid]"); const it = b && byId(b.dataset.fid); if (it) addLine(it); });
 function renderBrowse() {
   $("browse").innerHTML = allCats().map(c => {
     const its = CAT.filter(it => it.cat === c), open = c === openCat;
@@ -2191,7 +2225,7 @@ function devisHTML(P, D, F) {
     ${P.iban ? `<div>IBAN : <strong>${esc(P.iban)}</strong></div>` : ""}
     <div>Merci d'indiquer le n° de facture <strong>${esc(F.num)}</strong> avec votre paiement.</div></div>` : "";
 
-  const rows = D.lignes.map((l, i) => `<tr><td class="i">${i + 1}</td><td>${esc(l.lib)}</td><td class="n">${nf(l.qte, 3)} ${esc(l.unite)}</td><td class="n">${eur(l.mo)}</td><td class="n">${l.client ? `<span class="fc">Fourni par le client</span>` : eur(l.f)}</td><td class="n b">${eur(l.total)}</td></tr>`).join("")
+  const rows = D.lignes.filter(l => String(l.lib || "").trim() || l.total).map((l, i) => `<tr><td class="i">${i + 1}</td><td>${esc(l.lib)}</td><td class="n">${nf(l.qte, 3)} ${esc(l.unite)}</td><td class="n">${l.mo ? eur(l.mo) : ""}</td><td class="n">${l.client ? `<span class="fc">Fourni par le client</span>` : l.f ? eur(l.f) : ""}</td><td class="n b">${eur(l.total)}</td></tr>`).join("")
     || `<tr><td colspan="6" style="color:#888">Aucune ligne.</td></tr>`;
   const contact = [P.tel && `Tél. ${esc(P.tel)}`, P.email && esc(P.email)].filter(Boolean).join(" · ");
   const foot = [esc(P.nom), P.siret && `SIRET ${esc(P.siret)}`, P.adresse && esc(P.adresse.replace(/\n/g, ", "))].filter(Boolean).join(" · ");
@@ -2265,10 +2299,10 @@ table.l th,.tot .g td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     <table>${head}</table>
   </div>
 </header>
-<div class="blocks">
-  <div class="blk"><h2>Client</h2><strong>${esc(D.client || "—")}</strong>${D.adresse ? `<div>${nl2br(D.adresse)}</div>` : ""}${D.email ? `<div>${esc(D.email)}</div>` : ""}</div>
-  <div class="blk"><h2>Chantier</h2>${D.desc ? nl2br(D.desc) : "—"}</div>
-</div>
+${D.client || D.adresse || D.email || D.desc ? `<div class="blocks">
+  ${D.client || D.adresse || D.email ? `<div class="blk"><h2>Client</h2>${D.client ? `<strong>${esc(D.client)}</strong>` : ""}${D.adresse ? `<div>${nl2br(D.adresse)}</div>` : ""}${D.email ? `<div>${esc(D.email)}</div>` : ""}</div>` : ""}
+  ${D.desc ? `<div class="blk"><h2>Chantier</h2>${nl2br(D.desc)}</div>` : ""}
+</div>` : ""}
 <div class="sec"><h2>Objet</h2><div class="obj">${esc(D.objet)}</div></div>
 <table class="l"><thead><tr><th>N°</th><th>Désignation</th><th class="n">Qté</th><th class="n">Main-d'œuvre<br>unit. HT</th><th class="n">Matériel<br>unit. HT</th><th class="n">Total HT</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="end">
@@ -2279,8 +2313,8 @@ ${F ? payBox : `<div class="sign">
     : `<i>Date et signature, précédées de « Bon pour accord »</i><button class="sbtn nop" onclick="sigOpen()">✍️ Signer ce devis</button>`}</div>
 </div>`}
 <table class="tot">
-  <tr><td>Total main-d'œuvre HT</td><td>${eur(D.moT)}</td></tr>
-  <tr><td>Total matériel HT</td><td>${eur(D.fT)}</td></tr>
+  ${D.moT ? `<tr><td>Total main-d'œuvre HT</td><td>${eur(D.moT)}</td></tr>` : ""}
+  ${D.fT ? `<tr><td>Total matériel HT</td><td>${eur(D.fT)}</td></tr>` : ""}
   <tr class="s"><td>Total HT</td><td>${eur(D.ht)}</td></tr>
   <tr><td>TVA ${D.tva} %</td><td>${eur(D.tvaAmt)}</td></tr>
   ${due}
