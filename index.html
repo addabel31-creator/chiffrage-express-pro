@@ -53,6 +53,14 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-a{margin-left:auto;font-size:26px;color:var(--muted)}
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
 .freq{margin-top:12px}
+.dict{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sky)}
+.dict-b{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.dict-b:active{background:var(--pri2)}
+.dict b{display:block;color:var(--ink);font-size:16.5px}
+.dict span{display:block;color:var(--text);font-size:14px;line-height:1.4;margin-top:2px}
+.dv-bar{display:flex;gap:10px;margin-bottom:12px}
+.dv-bar .btn{flex:1;min-height:48px;font-size:15.5px;padding:8px 10px}
+#att-q{margin-bottom:12px}
 #freq-in{padding:10px 12px 0}
 #freq-in .freq-x{display:block;margin:10px 0 0;color:var(--muted);font-size:14px}
 details.cats{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
@@ -421,6 +429,10 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <span>👋 Première fois ? Commencez par écrire le nom de votre entreprise : il apparaîtra en haut de vos devis.</span>
     <button class="btn sm" data-go="p-entreprise">Compte</button>
   </div>
+<div class="dv-bar">
+  <button class="btn ghost" type="button" id="btn-wait">⏸ Mettre en attente</button>
+  <button class="btn ghost" type="button" id="btn-new2">➕ Nouveau devis</button>
+</div>
 <nav class="wiz" id="wiz" aria-label="Étapes du devis">
   <button type="button" data-s="1"><b>1</b><span>Client</span></button>
   <button type="button" data-s="2"><b>2</b><span>Prestations</span></button>
@@ -431,6 +443,10 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <div class="card" data-step="2">
     <h2><span class="n">2</span>Quelle prestation électrique ?</h2>
     <p class="sub">Cherchez ce que vous allez faire, puis touchez-le pour l'ajouter au devis. Vous pouvez en ajouter plusieurs.</p>
+    <div class="dict">
+      <button type="button" class="dict-b" id="btn-dict" aria-label="Dicter mon devis à voix haute">🎤</button>
+      <div><b>Dictez votre devis</b><span>Touchez le micro et dites votre liste : «&nbsp;3 prises, 1 disjoncteur 20&nbsp;A&nbsp;». Vous vérifiez avant l'ajout.</span></div>
+    </div>
     <div class="search">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Exemple : pri, tableau, borne…" aria-label="Rechercher un travail">
@@ -440,7 +456,6 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
       <summary>⚡ Mes plus utilisés<span class="chev">›</span></summary>
       <div id="freq-in"></div>
     </details>
-    <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
     <button class="btn ghost" id="btn-free" style="width:100%;margin-top:10px">✏️ Écrire une ligne moi-même</button>
     <details class="cats" id="cats">
       <summary>📁 Chercher dans les catégories<span class="chev">›</span></summary>
@@ -468,11 +483,6 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     </details>
   </div>
 
-  <details class="cats enc" data-step="1" id="encours" hidden>
-    <summary><span id="enc-t">📂 Devis en cours</span><span class="chev">›</span></summary>
-    <p class="hint" style="margin:10px 14px 0">Devis commencés et mis de côté. Touchez « Reprendre » pour continuer : celui à l'écran sera gardé ici.</p>
-    <div class="trash-l" id="enc-l"></div>
-  </details>
   <div class="card" data-step="1">
     <h2><span class="n">1</span>Le client</h2>
     <p class="sub">Tous les champs sont obligatoires.</p>
@@ -534,6 +544,14 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
 </section>
 
 <!-- =================== LISTE DES TRAVAUX =================== -->
+<section class="page" id="p-attente">
+  <div class="page-head"><h1>⏸ Devis incomplets</h1><button class="btn sm" data-go="p-entreprise">← Compte</button></div>
+  <div class="page-intro">Les devis commencés puis mis en attente arrivent ici tout seuls. Cherchez le nom du client et touchez <b>Reprendre</b> pour continuer.</div>
+  <div class="card">
+    <input id="att-q" type="search" placeholder="🔍 Chercher un client, une adresse, un n° de devis…" autocomplete="off" aria-label="Chercher un devis incomplet">
+    <div class="trash-l" id="enc-l" style="padding:0"></div>
+  </div>
+</section>
 <section class="page" id="p-liste">
   <div class="page-head"><h1>💶 Tarification</h1><button class="btn sm" data-go="p-entreprise">← Compte</button></div>
   <div class="page-intro">Ici, vous réglez <b>vos tarifs une fois pour toutes</b>. Changez un prix : il sera proposé dans <b>tous vos prochains devis</b>. Vous pouvez aussi <b>ajouter</b> ce qui manque, ou <b>cacher</b> ce que vous ne faites pas.</div>
@@ -568,6 +586,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <div class="page-head"><h1>👤 Compte</h1><button class="btn sm" data-go="p-devis">← Retour au devis</button></div>
   <div class="acc-go">
     <button class="acc-b" data-go="p-clients"><span class="acc-i">📂</span><span><b>Suivi des devis</b><small>Devis envoyés, relances, factures, clients</small></span><span class="acc-a">›</span></button>
+    <button class="acc-b" data-go="p-attente"><span class="acc-i">⏸</span><span><b>Devis incomplets <span id="att-n"></span></b><small>Devis mis en attente, à reprendre</small></span><span class="acc-a">›</span></button>
     <button class="acc-b" data-go="p-liste"><span class="acc-i">💶</span><span><b>Modifier la tarification</b><small>Changer vos prix, ajouter ou cacher un élément</small></span><span class="acc-a">›</span></button>
   </div>
   <h2 class="acc-t">🏢 Mon entreprise</h2>
@@ -643,7 +662,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 22</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 23</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -692,7 +711,8 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
   <details class="qa"><summary>Et la facture électronique ?</summary><p>Dans la fenêtre de la facture, remplissez le cadre <b>⚡ Pour la facture électronique</b> (particulier ou entreprise, SIREN du client si c&#39;est une entreprise), puis touchez <b>⚡ Facture électronique (PDF Factur-X)</b>. Le fichier PDF contient aussi les données de la facture, lisibles par les plateformes agréées : déposez-le sur la vôtre. Il faut votre n° SIRET dans 👤 Compte, et votre n° de TVA intracommunautaire si vous facturez la TVA.</p></details>
   <details class="qa"><summary>Comment modifier un devis déjà envoyé ?</summary><p>Dans <b>👤 Compte → 📂 Suivi des devis</b>, touchez <b>✏️ Ouvrir le devis</b>. Il revient dans « Devis » : changez ce qu'il faut, puis retéléchargez-le. Il garde le même numéro.</p></details>
   <details class="qa"><summary>Faut-il internet ?</summary><p>Non. L'application marche sans réseau, même au fond d'une cave. Si elle a été installée depuis son adresse internet, elle se met à jour toute seule quand il y a du réseau (la nouvelle version arrive à l'ouverture suivante).</p></details>
-  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, touchez <b>🎤 Dicter mon devis à voix haute</b>, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
+  <details class="qa"><summary>Je dois m'arrêter en plein devis, je fais comment ?</summary><p>En haut du devis, touchez <b>⏸ Mettre en attente</b> : le devis est gardé et un devis vide s’ouvre pour le client suivant. Vous le retrouvez dans <b>👤 Compte › ⏸ Devis incomplets</b>, en cherchant le nom du client. <b>➕ Nouveau devis</b> garde aussi le devis commencé.</p></details>
+  <details class="qa"><summary>Comment dicter un devis à voix haute ?</summary><p>Dans <b>📝 Devis</b>, à l'étape <b>Prestations</b>, touchez le grand micro <b>🎤</b> tout en haut, puis <b>Parler</b>. Dites vos travaux avec les quantités : « je veux 3 prises, 20 mètres de câble RJ45 et un différentiel 63 A type A ». Dites <b>toute la liste d'une traite</b>, séparée par « et », « puis » ou des pauses : le micro reste allumé (même plusieurs minutes, même si vous vous arrêtez pour mesurer) jusqu'à ce que vous touchiez <b>J'ai fini</b>, et l'écran ne s'éteint pas.<br>L'application ne garde que les <b>travaux de votre liste</b>, avec leur <b>quantité</b> et leur unité (u, ml…). Ce qui n'est pas dans la liste est simplement ignoré. Pour changer un travail, touchez son nom. Puis touchez <b>✓ Ajouter au devis</b>.<br>La dictée a besoin de <b>réseau</b> (c'est le téléphone qui écoute). Sans réseau, touchez « Écrire au lieu de parler » et utilisez le micro 🎤 de votre clavier.<br>La première fois, le téléphone demande l'autorisation d'utiliser le micro : touchez « Autoriser ».</p></details>
   <details class="qa"><summary>Comment l'avoir sur mon téléphone ou ma tablette ?</summary><p>Ouvrez l'adresse de l'application une fois, avec du réseau.<br><b>Android</b> (Chrome) : touchez <b>📲 Installer l'appli</b> en haut, ou le menu ⋮ puis « Installer l'application ».<br><b>iPhone / iPad</b> (Safari) : touchez le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».<br>L'icône ⚡ Devis Volt apparaît sur l'écran. Ensuite, elle marche sans réseau.</p></details>
   <details class="qa"><summary>Comment changer les prix proposés pour la prochaine fois ?</summary><p>Dans <b>👤 Compte</b>, touchez <b>💶 Modifier la tarification</b>, tapez le nom du travail, puis changez son prix. Il sera proposé comme ça dans vos prochains devis.</p></details>
   <details class="qa"><summary>Comment ajouter un travail qui n'est pas dans la liste ?</summary><p>Tapez son nom dans la recherche du devis, puis touchez <b>« + Ajouter … à ma liste »</b>. Il sera proposé la prochaine fois.</p></details>
@@ -1784,9 +1804,10 @@ function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.classNam
 /* ================= Pages ================= */
 function go(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || (["p-aide","p-legal","p-clients","p-liste"].includes(id) && b.dataset.go === "p-entreprise")));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id || (["p-aide","p-legal","p-clients","p-liste","p-attente"].includes(id) && b.dataset.go === "p-entreprise")));
   if (id === "p-liste") { fillSelects(); renderCatalogue(); }
   if (id === "p-clients") { renderClients(); bkInfo(); }
+  if (id === "p-attente") { $("att-q").value = ""; renderEncours(); }
   if (id === "p-entreprise") bkInfo();
   if (id === "p-devis") { renderLines(); $("first-banner").hidden = !!profil.nom.trim(); }
   scrollTo(0, 0);
@@ -2908,27 +2929,40 @@ function stashCurrent() {
   return true;
 }
 function renderEncours() {
-  const w = $("encours"); w.hidden = !encours.length; if (!encours.length) { w.open = false; return; }
-  $("enc-t").textContent = `📂 Devis en cours (${encours.length})`;
-  $("enc-l").innerHTML = encours.map((o, i) => {
+  $("att-n").textContent = encours.length ? `(${encours.length})` : "";
+  const q = norm($("att-q").value.trim());
+  const list = encours.map((o, i) => [o, i]).filter(([o]) => !q || norm([o["c-nom"], o["c-adresse"], o["c-email"], o["d-num"], o["c-objet"]].join(" ")).includes(q));
+  $("enc-l").innerHTML = !encours.length ? `<p class="hint" style="margin:0">Aucun devis en attente. Touchez « ⏸ Mettre en attente » en haut d'un devis pour le garder ici.</p>`
+    : !list.length ? `<p class="hint" style="margin:0">Aucun devis incomplet ne correspond.</p>`
+    : list.map(([o, i]) => {
     const n = (o.lines || []).length, d = new Date(o.savedAt || Date.now());
-    return `<div class="tr-i"><span><b>${esc(o["c-nom"] || "Client sans nom")}</b><small>${esc(o["d-num"] || "")} · ${n} ligne${n > 1 ? "s" : ""} · mis de côté le ${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small></span><button class="btn sm" type="button" data-enc="${i}">Reprendre</button><button class="ln-del" type="button" data-encdel="${i}" aria-label="Supprimer ce devis en cours">✕</button></div>`;
+    return `<div class="tr-i"><span><b>${esc(o["c-nom"] || "Client sans nom")}</b><small>${o["c-adresse"] ? esc(o["c-adresse"].split("\n")[0]) + "<br>" : ""}${esc(o["d-num"] || "")} · ${n} ligne${n > 1 ? "s" : ""} · mis en attente le ${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small></span><button class="btn sm" type="button" data-enc="${i}">Reprendre</button><button class="ln-del" type="button" data-encdel="${i}" aria-label="Supprimer ce devis incomplet">✕</button></div>`;
   }).join("");
 }
+$("att-q").addEventListener("input", renderEncours);
 $("enc-l").addEventListener("click", e => {
   const b = e.target.closest("[data-enc]"), x = e.target.closest("[data-encdel]");
-  if (x) { const o = encours[+x.dataset.encdel]; if (!o || !confirm(`Supprimer le devis en cours de « ${o["c-nom"] || "Client sans nom"} » ? Il ne pourra pas être récupéré.`)) return; encours.splice(+x.dataset.encdel, 1); save("cep_encours", encours); renderEncours(); return; }
+  if (x) { const o = encours[+x.dataset.encdel]; if (!o || !confirm(`Supprimer le devis incomplet de « ${o["c-nom"] || "Client sans nom"} » ? Il ne pourra pas être récupéré.`)) return; encours.splice(+x.dataset.encdel, 1); save("cep_encours", encours); renderEncours(); return; }
   if (!b) return;
   const o = encours.splice(+b.dataset.enc, 1)[0]; if (!o) return;
   save("cep_encours", encours);
   const mis = stashCurrent();
-  applyDraft(o); renderEncours(); wz(1);
-  toast(`Devis de ${o["c-nom"] || "client sans nom"} repris${mis ? " · l'autre est gardé dans « Devis en cours »" : ""}`);
+  applyDraft(o); renderEncours(); go("p-devis"); wz(1);
+  toast(`Devis de ${o["c-nom"] || "client sans nom"} repris${mis ? " · l'autre est mis en attente" : ""}`);
 });
-$("btn-new").onclick = () => {
+function startNew() {
   const mis = stashCurrent();
   newDevis(); deleted = []; renderLines(); wz(1);
-  toast(mis ? `Nouveau devis ${$("d-num").value} · le précédent est gardé dans « Devis en cours »` : `Nouveau devis ${$("d-num").value}`);
+  toast(mis ? `Nouveau devis ${$("d-num").value} · le précédent est dans Compte › Devis incomplets` : `Nouveau devis ${$("d-num").value}`);
+}
+$("btn-new").onclick = startNew;
+$("btn-new2").onclick = startNew;
+$("btn-wait").onclick = () => {
+  if (!hasContent()) { toast("Ce devis est vide : rien à mettre en attente", true); return; }
+  const nom = $("c-nom").value.trim() || "client sans nom";
+  if (!stashCurrent()) { toast("Ce devis est déjà enregistré dans le Suivi des devis", true); return; }
+  newDevis(); deleted = []; renderLines(); wz(1);
+  toast(`Devis de ${nom} mis en attente · Compte › Devis incomplets`);
 };
 FIELD_IDS.forEach(id => $(id).addEventListener("input", render));
 document.querySelectorAll("#tva-seg button").forEach(b => b.onclick = () => { setTva(+b.dataset.tva); render(); });
