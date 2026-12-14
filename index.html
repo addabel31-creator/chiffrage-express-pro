@@ -624,7 +624,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 19</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 20</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -2100,7 +2100,7 @@ function bItems(list) {
 function renderFreq() {
   const top = Object.entries(usage).sort((a, b) => b[1] - a[1]).map(([id]) => byId(id)).filter(Boolean).slice(0, 6);
   const box = $("freq"); box.hidden = !top.length;
-  box.innerHTML = top.length ? `<div class="freq-t">⭐ Vos fréquents (touchez pour ajouter)</div><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div>` : "";
+  box.innerHTML = top.length ? `<div class="freq-t">⚡ Mes plus utilisés <span class="hint" style="font-weight:400">(touchez pour ajouter)</span></div><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div>` : "";
 }
 $("cats-x").onclick = () => { $("cats").open = false; $("cats").scrollIntoView({ block: "nearest" }); };
 $("freq").addEventListener("click", e => { const b = e.target.closest("[data-fid]"); const it = b && byId(b.dataset.fid); if (it) addLine(it); });
