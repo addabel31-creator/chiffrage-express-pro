@@ -235,6 +235,7 @@ a.btn{text-decoration:none}
 .mq.set select{border-color:var(--link);background:var(--sky)}
 .mq-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-weight:600;color:var(--ink)}
 .ln-foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding-left:38px;margin-top:4px}
+.tarif-b{width:100%;margin-top:10px;font-size:15px;color:var(--link);border-color:var(--link)}
 .ln-foot .est{font-size:13px;color:var(--muted)}
 @media (max-width:900px){
   .ln-body{grid-template-columns:1fr 1fr;padding-left:0}
@@ -666,7 +667,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 24</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 25</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -2076,9 +2077,23 @@ function renderLines() {
       <div class="ln-foot">
         <label class="chk small"><input type="checkbox" data-k="client" ${l.client ? "checked" : ""}> Matériel fourni par le client</label>
       </div>
+      ${priceChanged(l) ? `<button type="button" class="btn ghost sm tarif-b" data-a="tarif">💾 Enregistrer ce prix dans ma tarification</button>` : ""}
     </div>`).join("");
   }
   render();
+}
+// Prix d'un article de la liste changé sur la ligne : on peut l'enregistrer dans la tarification
+function priceChanged(l) {
+  const it = l.id && l.id.startsWith("b:") && byId(l.id); if (!it) return false;
+  return Math.abs(num(l.mo) - itemMO(it)) > 0.009 || (!l.client && Math.abs(num(l.f) - itemF(it)) > 0.009);
+}
+function saveTarif(l) {
+  const it = byId(l.id); if (!it) return;
+  const o = { mo: num(l.mo) };
+  if (!l.client) o.f = num(l.f) / (1 + maj());   // la tarification garde le prix d'achat, sans la majoration
+  over[l.id] = Object.assign({}, over[l.id] || {}, o); save("cep_over", over);
+  buildCatalogue(); renderLines();
+  toast(`Enregistré ✓ « ${it.nom} » aura ce prix dans vos prochains devis`);
 }
 function addLine(it) {
   const ex = lines.find(l => it.id && l.id === it.id);
@@ -2108,11 +2123,12 @@ $("lines").addEventListener("change", e => {
     renderLines(); return;
   }
   if (e.target.dataset.k === "client") { lines[+e.target.closest(".ln").dataset.i].client = e.target.checked; renderLines(); }
-  else if (e.target.dataset.k === "q" || e.target.dataset.k === "f") renderLines();
+  else if (["q", "f", "mo"].includes(e.target.dataset.k)) renderLines();
 });
 $("lines").addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const i = +b.closest(".ln").dataset.i, l = lines[i];
+  if (b.dataset.a === "tarif") { saveTarif(l); return; }
   if (b.dataset.a === "del") { deleted.unshift(lines.splice(i, 1)[0]); deleted = deleted.slice(0, 40); renderLines(); toast("Ligne effacée · à retrouver dans « Lignes effacées »"); return; }
   l.q = Math.max(0, r2(num(l.q) + (b.dataset.a === "plus" ? 1 : -1)));
   renderLines();
