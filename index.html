@@ -53,6 +53,8 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;co
 .acc-a{margin-left:auto;font-size:26px;color:var(--muted)}
 .acc-t{margin:0 0 6px;color:var(--ink);font-size:18px}
 .freq{margin-top:12px}
+#freq-in{padding:10px 12px 0}
+#freq-in .freq-x{display:block;margin:10px 0 0;color:var(--muted);font-size:14px}
 details.cats{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
 details.cats>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 14px;font-weight:700;color:var(--ink);cursor:pointer}
 details.cats>summary::-webkit-details-marker{display:none}
@@ -68,7 +70,6 @@ details.cats.enc{margin:0 0 16px}
 .tr-i>span{flex:1;min-width:0;color:var(--text)}
 .tr-i small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .tr-i .ln-del{flex:none}
-.freq-t{font-weight:700;color:var(--ink);font-size:14.5px;margin-bottom:6px}
 .freq-l{display:flex;flex-wrap:wrap;gap:8px}
 .freq-l button{appearance:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--sky);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;text-align:left;cursor:pointer;line-height:1.25}
 .freq-l button:active{background:var(--pri);color:#fff}
@@ -435,7 +436,10 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
       <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Exemple : pri, tableau, borne…" aria-label="Rechercher un travail">
       <div class="sugg" id="sugg" role="listbox"></div>
     </div>
-    <div class="freq" id="freq" hidden></div>
+    <details class="cats freq" id="freq" hidden>
+      <summary>⚡ Mes plus utilisés<span class="chev">›</span></summary>
+      <div id="freq-in"></div>
+    </details>
     <button class="btn ghost" id="btn-dict" style="width:100%;margin-top:12px">🎤 Dicter mon devis à voix haute</button>
     <button class="btn ghost" id="btn-free" style="width:100%;margin-top:10px">✏️ Écrire une ligne moi-même</button>
     <details class="cats" id="cats">
@@ -639,7 +643,7 @@ mark.todo{background:#fff3b0;color:#7a5b00;padding:0 4px;border-radius:4px;font-
     <p class="sub">Comment faire un devis, dicter à voix haute, relancer un client, faire une facture, installer l'appli sur le téléphone…</p>
     <div class="toolbar"><button class="btn" data-go="p-aide">❓ Ouvrir le mode d'emploi</button></div>
   </div>
-  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 21</b></p>
+  <p class="hint">Tout est enregistré automatiquement sur cet appareil. · <b>Version 22</b></p>
 </section>
 
 <!-- =================== MODE D'EMPLOI =================== -->
@@ -2116,11 +2120,12 @@ function bItems(list) {
 }
 function renderFreq() {
   const top = Object.entries(usage).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([id]) => byId(id)).filter(Boolean).slice(0, 6);
-  const box = $("freq"); box.hidden = !top.length;
-  box.innerHTML = top.length ? `<div class="freq-t">⚡ Mes plus utilisés <span class="hint" style="font-weight:400">(touchez pour ajouter)</span></div><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div>` : "";
+  const box = $("freq"); box.hidden = !top.length; if (!top.length) box.open = false;
+  $("freq-in").innerHTML = top.length ? `<p class="hint" style="margin:0 0 8px">Les travaux que vous ajoutez le plus souvent. Touchez pour ajouter.</p><div class="freq-l">${top.map(it => `<button type="button" data-fid="${esc(it.id)}">＋ ${esc(it.nom)}</button>`).join("")}</div><button type="button" class="linkbtn freq-x" id="freq-x">Vider cette liste</button>` : "";
 }
 $("cats-x").onclick = () => { $("cats").open = false; $("cats").scrollIntoView({ block: "nearest" }); };
-$("freq").addEventListener("click", e => { const b = e.target.closest("[data-fid]"); const it = b && byId(b.dataset.fid); if (it) addLine(it); });
+$("freq").addEventListener("click", e => {
+  if (e.target.closest("#freq-x")) { if (!confirm("Vider la liste « Mes plus utilisés » ? Elle se remplira de nouveau au fil de vos devis.")) return; usage = {}; save("cep_usage", usage); renderFreq(); toast("Liste vidée"); return; } const b = e.target.closest("[data-fid]"); const it = b && byId(b.dataset.fid); if (it) addLine(it); });
 function renderBrowse() {
   $("browse").innerHTML = allCats().map(c => {
     const its = CAT.filter(it => it.cat === c), open = c === openCat;
